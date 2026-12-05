@@ -1,6 +1,3 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (C) 2026 Inner Light
-
 // FROZEN COPY of the pre-export next.config.js redirects()/headers() definitions.
 // Source of truth for scripts/generate-static-routing.cjs, which emits
 // public/_redirects and public/_headers. next.config.js no longer carries these.
@@ -227,6 +224,13 @@ const nextConfig = {
       },
       { source: "/choghadiya", destination: "/panchang/choghadiya", permanent: true },
       { source: "/choghadiya/", destination: "/panchang/choghadiya", permanent: true },
+      { source: "/astrology/calendar-2027", destination: "/astrology/2027-calendar", permanent: true },
+      { source: "/astrology/calendar-2027/", destination: "/astrology/2027-calendar", permanent: true },
+      {
+        source: "/astrology/calendar-2027.ics",
+        destination: "/astrology/2027-calendar.ics",
+        permanent: true,
+      },
       // Legacy /astrology/panchang paths → current /panchang tree (preserve equity).
       { source: "/astrology/panchang", destination: "/panchang", permanent: true },
       { source: "/astrology/panchang/", destination: "/panchang", permanent: true },

@@ -1,6 +1,3 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (C) 2026 Inner Light
-
 import type { Metadata } from "next";
 import Link from "next/link";
 
@@ -13,12 +10,14 @@ import {
   LIFE_PATH_EMBED,
   MOON_PHASE_EMBED,
   RETROGRADES_EMBED,
+  SKY_STATUS_EMBED,
   compatibilityEmbedCode,
   festivalEmbedCode,
   horoscopeEmbedCode,
   lifePathEmbedCode,
   moonPhaseEmbedCode,
   retrogradesEmbedCode,
+  skyStatusEmbedCode,
 } from "@/features/widgets/embedCode";
 import { JsonLd } from "@/lib/seo/JsonLdTag";
 import {
@@ -35,7 +34,7 @@ export function generateMetadata(): Metadata {
   return pageMetadata({
     title: "Free Astrology Widgets for Your Website (HTML Embed)",
     description:
-      "Free HTML iframe astrology widgets for blogs and sites: moon phase, daily horoscope, Mercury retrograde, festival countdown, sun-sign compatibility, and Life Path — no signup, no ads, Swiss Ephemeris data, updates daily.",
+      "Free HTML iframe astrology widgets for blogs and sites: moon phase, moon + Mercury status, daily horoscope, Mercury retrograde, festival countdown, sun-sign compatibility, and Life Path — no signup, no ads, Swiss Ephemeris data, updates daily.",
     canonical: "/widgets",
   });
 }
@@ -165,6 +164,7 @@ export default function WidgetsPage() {
   const festivalCode = festivalEmbedCode();
   const compatibilityCode = compatibilityEmbedCode();
   const lifePathCode = lifePathEmbedCode();
+  const skyStatusCode = skyStatusEmbedCode();
 
   const hub = pageUrl("/widgets");
   const jsonLd = jsonLdDocument([
@@ -185,6 +185,7 @@ export default function WidgetsPage() {
       url: hub,
       items: [
         { name: "Moon Phase", url: `${hub}#moon-phase` },
+        { name: "Moon Phase and Mercury Status", url: `${hub}#sky-status` },
         { name: "Daily Horoscope", url: `${hub}#daily-horoscope` },
         { name: "Retrogrades Today", url: `${hub}#retrogrades` },
         { name: "Next Festival", url: `${hub}#next-festival` },
@@ -207,7 +208,7 @@ export default function WidgetsPage() {
         </h1>
         <p className="max-w-3xl text-body-md leading-relaxed text-on-surface-variant md:text-[1.0625rem] md:leading-7">
           Paste a short HTML iframe into WordPress, Ghost, Substack, Wix, Webflow, or any CMS Custom
-          HTML block. Six modules — moon phase, daily horoscope, Mercury retrograde, next festival,
+          HTML block. Seven modules — moon phase, a combined moon and Mercury status panel, daily horoscope, Mercury retrograde, next festival,
           sun-sign compatibility, and Life Path — update from Swiss Ephemeris sky data each UTC day.
           No API key, no ads inside the embed, no account required. Keep the attribution link under
           the iframe; that is the only license condition.
@@ -317,11 +318,27 @@ export default function WidgetsPage() {
             </h2>
           </div>
           <p className="hidden shrink-0 font-mono text-body-sm text-secondary sm:block">
-            06 MODULES CURRENTLY SERVING REAL-TIME DATA
+            07 MODULES CURRENTLY SERVING REAL-TIME DATA
           </p>
         </div>
 
         <div className="grid min-w-0 grid-cols-1 gap-8 lg:grid-cols-2">
+          <ShowcaseCard
+            id="sky-status"
+            moduleId="sky-status"
+            suits="Suits: Astrology Blogs, Wellness Sites & Newsletters"
+            title="Moon Phase + Mercury Status Widget"
+            body="One compact panel: today's moon phase with illumination, plus whether Mercury is retrograde or direct and the date of its next station. Add ?theme=dark for the dark palette. Full instructions and attribution rules are on the embed guide."
+            previewLabel="Live Widget Preview (320px)"
+            previewNote="MOON + MERCURY"
+            previewSrc="/widgets/sky-status"
+            previewTitle="Moon phase and Mercury status by Inner Light"
+            width={SKY_STATUS_EMBED.width}
+            height={SKY_STATUS_EMBED.height}
+            code={skyStatusCode}
+            toolHref="/embed"
+            toolLabel="Embed guide and live preview"
+          />
           <ShowcaseCard
             id="moon-phase"
             moduleId="chandra-kala"
@@ -650,6 +667,8 @@ export default function WidgetsPage() {
         title="Related tools and guides"
         exclude="/widgets"
         links={[
+          { href: "/embed", label: "Embed the moon + Mercury widget" },
+          { href: "/astrology/2027-calendar", label: "2027 astrology calendar" },
           { href: "/astrology/horoscope", label: "Today's horoscope" },
           { href: "/astrology/synastry", label: "Synastry calculator" },
           { href: "/numerology/life-path-calculator", label: "Life Path calculator" },

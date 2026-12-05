@@ -1,6 +1,3 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (C) 2026 Inner Light
-
 import { site } from "@/shared/config/site";
 import { widgetCreditHref } from "@/features/widgets/widgetParams";
 
@@ -10,7 +7,8 @@ export type WidgetEmbedPath =
   | "/widgets/retrogrades"
   | "/widgets/festival"
   | "/widgets/compatibility"
-  | "/widgets/life-path";
+  | "/widgets/life-path"
+  | "/widgets/sky-status";
 
 export function widgetEmbedSrc(path: WidgetEmbedPath, query?: string): string {
   const base = `${site.url}${path}`;
@@ -28,6 +26,8 @@ export const RETROGRADES_EMBED = { width: 320, height: 370 } as const;
 export const FESTIVAL_EMBED = { width: 320, height: 250 } as const;
 export const COMPATIBILITY_EMBED = { width: 320, height: 470 } as const;
 export const LIFE_PATH_EMBED = { width: 320, height: 360 } as const;
+/** Moon phase + Mercury status; estimated ≈ 380 at width 320 (retrograde case, 3-line station note) plus cushion. */
+export const SKY_STATUS_EMBED = { width: 320, height: 420 } as const;
 
 function iframeAndCredit(opts: {
   src: string;
@@ -104,5 +104,19 @@ export function lifePathEmbedCode(): string {
     ...LIFE_PATH_EMBED,
     creditHref: widgetCreditHref(`${site.url}/numerology/life-path-calculator`, "life-path"),
     creditLabel: "Life Path calculator by Inner Light",
+  });
+}
+
+/**
+ * Combined moon phase + Mercury retrograde/direct status.
+ * Pass `theme: "dark"` for the dark palette; light is the default and omitted from the URL.
+ */
+export function skyStatusEmbedCode(opts: { theme?: "light" | "dark" } = {}): string {
+  return iframeAndCredit({
+    src: widgetEmbedSrc("/widgets/sky-status", opts.theme === "dark" ? "theme=dark" : undefined),
+    title: "Moon phase and Mercury status by Inner Light",
+    ...SKY_STATUS_EMBED,
+    creditHref: widgetCreditHref(`${site.url}/embed`, "sky-status"),
+    creditLabel: "Moon phase and Mercury status by Inner Light",
   });
 }

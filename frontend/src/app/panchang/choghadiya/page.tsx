@@ -1,6 +1,3 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (C) 2026 Inner Light
-
 import type { Metadata } from "next";
 import { fitTitle } from "@/lib/seo/fitTitle";
 import { pageMetadata } from "@/lib/seo/pageMetadata";
@@ -8,6 +5,8 @@ import { ChoghadiyaEducation } from "@/features/choghadiya/components/Choghadiya
 import { ChoghadiyaView } from "@/features/choghadiya/components/ChoghadiyaView";
 import { PageFaq } from "@/features/content/components/PageFaq";
 import { CHOGHADIYA_FAQS } from "@/features/content/lib/toolFaqs";
+import { CoreEnrichment } from "@/features/content/recoveryEnrichment/CoreEnrichment";
+import { CHOGHADIYA_HUB_ENRICHMENT } from "@/features/content/recoveryEnrichment/content/choghadiya";
 import type { PanchangFormValue } from "@/features/panchang/components/PanchangForm";
 import { loadCityChoghadiya } from "@/features/panchang/lib/fetchCityAlmanac";
 import { getAlmanacCity } from "@/shared/config/cities";
@@ -54,7 +53,7 @@ export default async function ChoghadiyaPage() {
 
   return (
     <main className="mx-auto flex min-h-screen w-full max-w-6xl flex-col gap-10 px-4 py-8">
-      <JsonLd data={choghadiyaJsonLd(CHOGHADIYA_FAQS)} />
+      <JsonLd data={choghadiyaJsonLd([...CHOGHADIYA_FAQS, ...CHOGHADIYA_HUB_ENRICHMENT.faqs])} />
       <ChoghadiyaView
         defaults={defaults}
         todayIso={today}
@@ -63,6 +62,7 @@ export default async function ChoghadiyaPage() {
         <ChoghadiyaEducation />
       </ChoghadiyaView>
       <PageFaq items={CHOGHADIYA_FAQS} includeJsonLd={false} />
+      <CoreEnrichment content={CHOGHADIYA_HUB_ENRICHMENT} faqJsonLd={false} />
     </main>
   );
 }

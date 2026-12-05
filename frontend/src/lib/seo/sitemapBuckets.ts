@@ -1,6 +1,3 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (C) 2026 Inner Light
-
 import fs from "node:fs";
 import path from "node:path";
 
@@ -12,7 +9,6 @@ import { loadSkyEvents } from "@/features/sky/lib/skyEvents";
 import { skyEventsCatalogMtimeIso } from "@/features/sky/lib/skyStationsCatalog";
 import { CANONICAL_ORIGIN } from "@/lib/seo/pageMetadata";
 import { todayUtcDate } from "@/features/sky/lib/today";
-import { getContentRoot } from "@/shared/lib/contentRoot";
 
 export const SITEMAP_BUCKET_IDS = [
   "core",
@@ -52,7 +48,7 @@ export function bucketForPath(path: string): SitemapBucketId {
 }
 
 function blogUpdatedIso(slug: string): string | null {
-  const dir = path.join(getContentRoot(), "content", "blog");
+  const dir = path.join(process.cwd(), "content", "blog");
   if (!fs.existsSync(dir)) return null;
   for (const name of fs.readdirSync(dir)) {
     if (!name.endsWith(".md") && !name.endsWith(".mdx")) continue;
@@ -78,7 +74,7 @@ const LEGAL_LASTMOD_PATHS = new Set([
 const SKY_CATALOG_PATHS = new Set([
   "/astrology/moon-phase",
   "/astrology/retrogrades-today",
-  "/astrology/calendar-2027",
+  "/astrology/2027-calendar",
   "/astrology/transit-calendar",
 ]);
 

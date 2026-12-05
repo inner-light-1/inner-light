@@ -1,6 +1,3 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (C) 2026 Inner Light
-
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
@@ -10,6 +7,8 @@ import { cityPageCopy } from "@/shared/config/cityPageCopy";
 import { ChoghadiyaView } from "@/features/choghadiya/components/ChoghadiyaView";
 import { ChoghadiyaExplainerBody } from "@/features/choghadiya/components/ChoghadiyaExplainerBody";
 import { CHOGHADIYA_EXPLAINER_HEADING } from "@/features/choghadiya/lib/explainer";
+import { CoreEnrichment } from "@/features/content/recoveryEnrichment/CoreEnrichment";
+import { getCoreEnrichment } from "@/features/content/recoveryEnrichment/registry";
 import { AlmanacCityFrame } from "@/features/marketing/components/AlmanacCityFrame";
 import {
   cityAlmanacBasePath,
@@ -74,6 +73,7 @@ export default async function ChoghadiyaCityPage({ params: paramsPromise }: City
   const yearStats = periods ? await loadCityYearAlmanacStats(city, year) : null;
   const copy = cityPageCopy("Choghadiya", city, date);
   const faq = periods ? choghadiyaCityFaqs(city, date, periods) : [];
+  const enrichment = getCoreEnrichment(basePath);
   const placeSection = <CityAlmanacPlaceSection current="choghadiya" city={city} stats={yearStats} />;
 
   return (
@@ -86,6 +86,11 @@ export default async function ChoghadiyaCityPage({ params: paramsPromise }: City
       explainerBody={<ChoghadiyaExplainerBody citySlug={city.slug} />}
       faq={faq}
       placeSection={placeSection}
+      enrichment={
+        enrichment ? (
+          <CoreEnrichment content={enrichment} faqJsonLd={!periods} />
+        ) : undefined
+      }
       jsonLd={
         periods
           ? choghadiyaCityJsonLd({
@@ -97,7 +102,7 @@ export default async function ChoghadiyaCityPage({ params: paramsPromise }: City
               latitude: city.latitude,
               longitude: city.longitude,
               description: `${copy.blurb} ${copy.fact}`,
-              faq,
+              faq: enrichment ? [...faq, ...enrichment.faqs] : faq,
             })
           : undefined
       }

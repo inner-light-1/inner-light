@@ -1,6 +1,3 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (C) 2026 Inner Light
-
 import type { NavLink } from "@/features/marketing/lib/nav";
 import {
   ABHIJIT_HREF,
@@ -65,6 +62,7 @@ export const FOOTER_ASTROLOGY: NavLink[] = [
 export const FOOTER_HOROSCOPES: NavLink[] = [
   { href: "/astrology/moon-phase", label: "Moon Phase" },
   { href: "/astrology/retrogrades-today", label: "Retrogrades Today" },
+  { href: "/astrology/2027-calendar", label: "Astrology calendar 2027" },
   { href: "/astrology/transit-calendar", label: "Transit calendar 2026-2028" },
   { href: "/astrology/horoscope", label: "Daily Horoscope" },
   { href: "/astrology/horoscope#tomorrow", label: "Tomorrow's Horoscope" },
@@ -121,23 +119,6 @@ export const FOOTER_BRAND_LINKS: NavLink[] = [
   { href: "/terms-of-service", label: "Terms of Service" },
   { href: "/data-usage", label: "Data Usage" },
 ];
-
-/**
- * Public URL of the AGPL-3.0-or-later Corresponding Source: the monorepo with
- * the website, application API, and calculation service.
- * Empty string hides the footer "Source code" link.
- */
-export function getSourceCodeUrl(): string {
-  const raw = process.env.NEXT_PUBLIC_SOURCE_CODE_URL?.trim() ?? "";
-  if (!raw) return "";
-  try {
-    const u = new URL(raw);
-    if (u.protocol !== "https:" && u.protocol !== "http:") return "";
-    return u.toString().replace(/\/$/, "");
-  } catch {
-    return "";
-  }
-}
 
 /** Link columns only (brand block is rendered separately). Horoscopes stays its own column. */
 export const FOOTER_SECTIONS: FooterSection[] = [

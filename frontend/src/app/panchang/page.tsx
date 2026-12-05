@@ -1,6 +1,3 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (C) 2026 Inner Light
-
 import type { Metadata } from "next";
 import { fitTitle } from "@/lib/seo/fitTitle";
 import { pageMetadata } from "@/lib/seo/pageMetadata";
@@ -11,6 +8,8 @@ import { PanchangView } from "@/features/panchang/components/PanchangView";
 import type { PanchangFormValue } from "@/features/panchang/components/PanchangForm";
 import { PageFaq } from "@/features/content/components/PageFaq";
 import { PANCHANG_FAQS } from "@/features/content/lib/toolFaqs";
+import { CoreEnrichment } from "@/features/content/recoveryEnrichment/CoreEnrichment";
+import { PANCHANG_HUB_ENRICHMENT } from "@/features/content/recoveryEnrichment/content/panchang";
 import { loadCityPanchang } from "@/features/panchang/lib/fetchCityAlmanac";
 import { getAlmanacCity } from "@/shared/config/cities";
 import { todayInKolkata } from "@/features/sky/lib/today";
@@ -55,12 +54,13 @@ export default async function PanchangPage() {
 
   return (
     <main className="mx-auto flex min-h-screen w-full max-w-6xl flex-col gap-10 px-4 py-8">
-      <JsonLd data={panchangJsonLd(PANCHANG_FAQS)} />
+      <JsonLd data={panchangJsonLd([...PANCHANG_FAQS, ...PANCHANG_HUB_ENRICHMENT.faqs])} />
       <PanchangView defaults={defaults} todayIso={today} initialResult={seedData ?? undefined}>
         <PanchangEducation />
       </PanchangView>
       <FestivalHubCard />
       <PageFaq items={PANCHANG_FAQS} includeJsonLd={false} />
+      <CoreEnrichment content={PANCHANG_HUB_ENRICHMENT} faqJsonLd={false} />
     </main>
   );
 }

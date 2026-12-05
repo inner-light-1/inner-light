@@ -1,6 +1,3 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (C) 2026 Inner Light
-
 import Link from "next/link";
 
 import { CardLink } from "@/features/content/components/CardLink";
@@ -110,28 +107,20 @@ export function ToolDirectory() {
           Moon nakshatra by date
         </Link>
         ,{" "}
-        <Link href="/tools/sidereal-sun-moon" className="text-primary hover:underline">
-          Sidereal Sun and Moon
-        </Link>
-        ,{" "}
         <Link href="/tools/vimshottari-dasha" className="text-primary hover:underline">
           Vimshottari from birth details
-        </Link>
-        ,{" "}
-        <Link href="/numerology/chaldean" className="text-primary hover:underline">
-          Chaldean numerology
         </Link>
         ,{" "}
         <Link href="/panchang" className="text-primary hover:underline">
           Panchang
         </Link>
         ,{" "}
-        <Link href="/astrology/synastry" className="text-primary hover:underline">
-          Synastry
+        <Link href="/panchang/choghadiya" className="text-primary hover:underline">
+          Choghadiya
         </Link>
-        , the{" "}
-        <Link href="/love-calculator" className="text-primary hover:underline">
-          Love Calculator
+        ,{" "}
+        <Link href="/astrology/compatibility" className="text-primary hover:underline">
+          Zodiac compatibility
         </Link>
         , and free{" "}
         <Link href="/widgets" className="text-primary hover:underline">

@@ -287,3 +287,36 @@
   --w-surface-container-lowest: #31302f;
   color-scheme: dark;
 }
+
+/* Sky status (moon + Mercury) */
+.widget-divider {
+  margin-top: 1rem;
+  border-top: 1px solid var(--w-outline-variant);
+  padding-top: 0.75rem;
+}
+
+.widget-badge {
+  display: inline-block;
+  margin-top: 0.5rem;
+  border: 1px solid var(--w-outline-variant);
+  padding: 0.125rem 0.625rem;
+  font-family: var(--font-jetbrains), ui-monospace, monospace;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--w-on-surface-variant);
+  background: var(--w-surface-container-lowest);
+}
+
+.widget-badge-rx {
+  border-color: var(--w-primary);
+  color: var(--w-primary);
+}
+
+.widget-compact-line {
+  margin-top: 0.25rem;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: var(--w-on-surface-variant);
+}

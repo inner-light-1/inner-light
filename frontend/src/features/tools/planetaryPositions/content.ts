@@ -1,6 +1,3 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (C) 2026 Inner Light
-
 import type { FaqItem } from "@/lib/seo/jsonld";
 import type { EditorialSection } from "@/features/content/components/EditorialSections";
 import type { RelatedLink } from "@/features/content/components/RelatedLinks";
@@ -50,6 +47,7 @@ export const PLANETARY_POSITIONS_RELATED: RelatedLink[] = [
   { href: "/tools/degrees-to-nakshatra", label: "Degrees to Nakshatra" },
   { href: "/astrology/birth-chart", label: "Vedic Birth Chart (Kundli)" },
   { href: "/astrology/transit-calendar", label: "Transit calendar" },
+  { href: "/astrology/2027-calendar", label: "Astrology calendar 2027" },
   { href: "/learn/sidereal-vs-tropical", label: "Sidereal vs tropical" },
   { href: "/learn/lahiri-ayanamsha", label: "Lahiri ayanamsha" },
   { href: "/learn/grahas", label: "The nine Grahas" },

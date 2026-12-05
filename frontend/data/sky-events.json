@@ -1,14 +1,1088 @@
 {
-  "updated": "2026-10-07",
-  "year": 2026,
+  "updated": "2026-12-05",
+  "year": 2027,
   "events": [
     {
       "id": "mercury-rx-scorpio-2026-pre-shadow",
       "kind": "retrograde",
-      "title": "Sample sky event",
-      "summary": "Sample summary. Production events live in the private content package.",
+      "title": "Mercury pre-shadow in Scorpio",
+      "summary": "Mercury enters the degrees it will revisit during the Scorpio retrograde.",
       "startsAt": "2026-10-04T09:09:00.000Z",
       "href": "/blog/mercury-retrograde-scorpio-each-sign"
+    },
+    {
+      "id": "new-moon-2026-10-10",
+      "kind": "moon",
+      "title": "New Moon",
+      "summary": "New Moon on 10 October 2026 at 15:50 UTC.",
+      "startsAt": "2026-10-10T15:50:00.000Z",
+      "bodySign": "libra",
+      "href": "/astrology/moon-phase"
+    },
+    {
+      "id": "navratri-2026",
+      "kind": "festival",
+      "title": "Navratri 2026 begins",
+      "summary": "Sharad Navratri starts 11 October with city Ghatasthapana windows through Dussehra.",
+      "startsAt": "2026-10-11T00:00:00.000Z",
+      "endsAt": "2026-10-20T23:59:59.000Z",
+      "href": "/blog/navratri-2026-dates-ghatasthapana-by-city"
+    },
+    {
+      "id": "sun-enters-scorpio-2026",
+      "kind": "other",
+      "title": "Sun enters Scorpio",
+      "summary": "The Sun crosses into Scorpio on 23 October 2026 at 09:38 UTC.",
+      "startsAt": "2026-10-23T09:38:00.000Z",
+      "bodySign": "scorpio",
+      "href": "/blog/scorpio-season-2026"
+    },
+    {
+      "id": "mercury-rx-scorpio-2026",
+      "kind": "retrograde",
+      "title": "Mercury retrograde in Scorpio",
+      "summary": "Mercury stations retrograde in Scorpio, then stations direct.",
+      "startsAt": "2026-10-24T07:12:00.000Z",
+      "endsAt": "2026-11-13T15:53:00.000Z",
+      "href": "/blog/mercury-retrograde-scorpio-each-sign"
+    },
+    {
+      "id": "venus-enters-libra-rx-2026",
+      "kind": "retrograde",
+      "title": "Venus retrograde back into Libra",
+      "summary": "Venus moves back into Libra while retrograde on 25 October 2026.",
+      "startsAt": "2026-10-25T09:09:00.000Z",
+      "href": "/astrology/retrogrades-today"
+    },
+    {
+      "id": "full-moon-2026-10-26",
+      "kind": "moon",
+      "title": "Full Moon",
+      "summary": "Full Moon (Hunter Moon) on 26 October 2026 at 04:11 UTC, Moon in Taurus.",
+      "startsAt": "2026-10-26T04:11:00.000Z",
+      "bodySign": "taurus",
+      "href": "/astrology/moon-phase"
+    },
+    {
+      "id": "diwali-2026",
+      "kind": "festival",
+      "title": "Diwali 2026",
+      "summary": "Lakshmi Puja on 8 November with city windows for the USA, UK, UAE, Australia and India.",
+      "startsAt": "2026-11-08T00:00:00.000Z",
+      "href": "/blog/diwali-2026-lakshmi-puja-time-by-city"
+    },
+    {
+      "id": "new-moon-2026-11-09",
+      "kind": "moon",
+      "title": "New Moon",
+      "summary": "New Moon on 9 November 2026 at 07:02 UTC.",
+      "startsAt": "2026-11-09T07:02:00.000Z",
+      "bodySign": "scorpio",
+      "href": "/astrology/moon-phase"
+    },
+    {
+      "id": "venus-direct-2026-11-14",
+      "kind": "retrograde",
+      "title": "Venus stations direct",
+      "summary": "Venus turns direct on 14 November 2026 at 00:27 UTC.",
+      "startsAt": "2026-11-14T00:27:00.000Z",
+      "href": "/astrology/retrogrades-today"
+    },
+    {
+      "id": "mercury-rx-scorpio-2026-post-shadow-end",
+      "kind": "retrograde",
+      "title": "Mercury post-shadow ends",
+      "summary": "Mercury leaves the Scorpio retrograde shadow.",
+      "startsAt": "2026-11-30T06:16:00.000Z",
+      "href": "/blog/mercury-retrograde-scorpio-each-sign"
+    },
+    {
+      "id": "new-moon-2026-12-09",
+      "kind": "moon",
+      "title": "New Moon in Sagittarius",
+      "summary": "New Moon in Sagittarius on 9 December 2026 at 00:52 UTC.",
+      "startsAt": "2026-12-09T00:52:00.000Z",
+      "href": "/astrology/moon-phase",
+      "zones": {
+        "usEastern": "Tue 8 Dec 2026, 7:52 PM EST",
+        "usPacific": "Tue 8 Dec 2026, 4:52 PM PST",
+        "uk": "Wed 9 Dec 2026, 12:52 AM GMT",
+        "australiaEastern": "Wed 9 Dec 2026, 11:52 AM AEDT"
+      },
+      "bodySign": "sagittarius"
+    },
+    {
+      "id": "saturn-direct-2026-12-10",
+      "kind": "retrograde",
+      "title": "Saturn stations direct",
+      "summary": "Saturn stations direct at 7°55′ Aries on 10 December 2026 at 23:31 UTC. Next retrograde station: 9 August 2027.",
+      "startsAt": "2026-12-10T23:31:00.000Z",
+      "href": "/astrology/retrogrades-today",
+      "zones": {
+        "usEastern": "Thu 10 Dec 2026, 6:31 PM EST",
+        "usPacific": "Thu 10 Dec 2026, 3:31 PM PST",
+        "uk": "Thu 10 Dec 2026, 11:31 PM GMT",
+        "australiaEastern": "Fri 11 Dec 2026, 10:31 AM AEDT"
+      },
+      "bodySign": "aries"
+    },
+    {
+      "id": "neptune-direct-2026-12-12",
+      "kind": "retrograde",
+      "title": "Neptune stations direct",
+      "summary": "Neptune stations direct at 1°36′ Aries on 12 December 2026 at 22:17 UTC. Next retrograde station: 9 July 2027.",
+      "startsAt": "2026-12-12T22:17:00.000Z",
+      "href": "/astrology/retrogrades-today",
+      "zones": {
+        "usEastern": "Sat 12 Dec 2026, 5:17 PM EST",
+        "usPacific": "Sat 12 Dec 2026, 2:17 PM PST",
+        "uk": "Sat 12 Dec 2026, 10:17 PM GMT",
+        "australiaEastern": "Sun 13 Dec 2026, 9:17 AM AEDT"
+      },
+      "bodySign": "aries"
+    },
+    {
+      "id": "jupiter-rx-2026-12-13",
+      "kind": "retrograde",
+      "title": "Jupiter stations retrograde",
+      "summary": "Jupiter stations retrograde at 27°01′ Leo on 13 December 2026 at 00:57 UTC. It turns direct on 13 April 2027 at 16°59′ Leo.",
+      "startsAt": "2026-12-13T00:57:00.000Z",
+      "href": "/astrology/retrogrades-today",
+      "zones": {
+        "usEastern": "Sat 12 Dec 2026, 7:57 PM EST",
+        "usPacific": "Sat 12 Dec 2026, 4:57 PM PST",
+        "uk": "Sun 13 Dec 2026, 12:57 AM GMT",
+        "australiaEastern": "Sun 13 Dec 2026, 11:57 AM AEDT"
+      },
+      "bodySign": "leo"
+    },
+    {
+      "id": "december-solstice-2026",
+      "kind": "other",
+      "title": "December solstice 2026",
+      "summary": "The Sun reaches 0° Capricorn: shortest day in the Northern Hemisphere, longest in the Southern. Exact moment: 21 December 2026 at 20:50 UTC.",
+      "startsAt": "2026-12-21T20:50:00.000Z",
+      "href": "/astrology/2027-calendar#december-solstice-2026",
+      "zones": {
+        "usEastern": "Mon 21 Dec 2026, 3:50 PM EST",
+        "usPacific": "Mon 21 Dec 2026, 12:50 PM PST",
+        "uk": "Mon 21 Dec 2026, 8:50 PM GMT",
+        "australiaEastern": "Tue 22 Dec 2026, 7:50 AM AEDT"
+      },
+      "bodySign": "capricorn"
+    },
+    {
+      "id": "full-moon-2026-12-24",
+      "kind": "moon",
+      "title": "Full Moon in Cancer (Cold Moon)",
+      "summary": "Full Moon (Cold Moon) in Cancer on 24 December 2026 at 01:28 UTC.",
+      "startsAt": "2026-12-24T01:28:00.000Z",
+      "href": "/astrology/moon-phase",
+      "zones": {
+        "usEastern": "Wed 23 Dec 2026, 8:28 PM EST",
+        "usPacific": "Wed 23 Dec 2026, 5:28 PM PST",
+        "uk": "Thu 24 Dec 2026, 1:28 AM GMT",
+        "australiaEastern": "Thu 24 Dec 2026, 12:28 PM AEDT"
+      },
+      "bodySign": "cancer"
+    },
+    {
+      "id": "new-moon-2027-01-07",
+      "kind": "moon",
+      "title": "New Moon in Capricorn",
+      "summary": "New Moon in Capricorn on 7 January 2027 at 20:24 UTC.",
+      "startsAt": "2027-01-07T20:24:00.000Z",
+      "href": "/astrology/moon-phase",
+      "zones": {
+        "usEastern": "Thu 7 Jan 2027, 3:24 PM EST",
+        "usPacific": "Thu 7 Jan 2027, 12:24 PM PST",
+        "uk": "Thu 7 Jan 2027, 8:24 PM GMT",
+        "australiaEastern": "Fri 8 Jan 2027, 7:24 AM AEDT"
+      },
+      "bodySign": "capricorn"
+    },
+    {
+      "id": "mars-rx-2027-01-10",
+      "kind": "retrograde",
+      "title": "Mars stations retrograde",
+      "summary": "Mars stations retrograde at 10°25′ Virgo on 10 January 2027 at 12:59 UTC. It turns direct on 1 April 2027 at 20°55′ Leo.",
+      "startsAt": "2027-01-10T12:59:00.000Z",
+      "href": "/astrology/retrogrades-today",
+      "zones": {
+        "usEastern": "Sun 10 Jan 2027, 7:59 AM EST",
+        "usPacific": "Sun 10 Jan 2027, 4:59 AM PST",
+        "uk": "Sun 10 Jan 2027, 12:59 PM GMT",
+        "australiaEastern": "Sun 10 Jan 2027, 11:59 PM AEDT"
+      },
+      "bodySign": "virgo"
+    },
+    {
+      "id": "makar-sankranti-2027",
+      "kind": "festival",
+      "title": "Makar Sankranti 2027",
+      "summary": "The Sun enters sidereal Capricorn (Lahiri); punya kaal falls on 15 January 2027. Computed for New Delhi; check your city panchang, as diaspora dates can shift by a day.",
+      "startsAt": "2027-01-15T00:00:00.000Z",
+      "href": "/festivals",
+      "zones": {
+        "usEastern": "Fri 15 Jan 2027 (Delhi panchang)",
+        "usPacific": "Fri 15 Jan 2027 (Delhi panchang)",
+        "uk": "Fri 15 Jan 2027 (Delhi panchang)",
+        "australiaEastern": "Fri 15 Jan 2027 (Delhi panchang)"
+      }
+    },
+    {
+      "id": "full-moon-2027-01-22",
+      "kind": "moon",
+      "title": "Full Moon in Leo (Wolf Moon)",
+      "summary": "Full Moon (Wolf Moon) in Leo on 22 January 2027 at 12:17 UTC.",
+      "startsAt": "2027-01-22T12:17:00.000Z",
+      "href": "/astrology/moon-phase",
+      "zones": {
+        "usEastern": "Fri 22 Jan 2027, 7:17 AM EST",
+        "usPacific": "Fri 22 Jan 2027, 4:17 AM PST",
+        "uk": "Fri 22 Jan 2027, 12:17 PM GMT",
+        "australiaEastern": "Fri 22 Jan 2027, 11:17 PM AEDT"
+      },
+      "bodySign": "leo"
+    },
+    {
+      "id": "new-moon-2027-02-06",
+      "kind": "moon",
+      "title": "New Moon in Aquarius",
+      "summary": "New Moon in Aquarius on 6 February 2027 at 15:56 UTC.",
+      "startsAt": "2027-02-06T15:56:00.000Z",
+      "href": "/astrology/moon-phase",
+      "zones": {
+        "usEastern": "Sat 6 Feb 2027, 10:56 AM EST",
+        "usPacific": "Sat 6 Feb 2027, 7:56 AM PST",
+        "uk": "Sat 6 Feb 2027, 3:56 PM GMT",
+        "australiaEastern": "Sun 7 Feb 2027, 2:56 AM AEDT"
+      },
+      "bodySign": "aquarius"
+    },
+    {
+      "id": "solar-eclipse-annular-2027-02-06",
+      "kind": "eclipse",
+      "title": "Annular solar eclipse in Aquarius",
+      "summary": "Annular solar eclipse on 6 February 2027. Greatest eclipse at 16:00 UTC near 31.3°S 48.5°W (magnitude 0.964); partial phases worldwide 12:57–19:01 UTC.",
+      "startsAt": "2027-02-06T16:00:00.000Z",
+      "endsAt": "2027-02-06T19:02:00.000Z",
+      "href": "/blog/eclipses-2027-dates-visibility",
+      "zones": {
+        "usEastern": "Sat 6 Feb 2027, 11:00 AM EST",
+        "usPacific": "Sat 6 Feb 2027, 8:00 AM PST",
+        "uk": "Sat 6 Feb 2027, 4:00 PM GMT",
+        "australiaEastern": "Sun 7 Feb 2027, 3:00 AM AEDT"
+      },
+      "bodySign": "aquarius"
+    },
+    {
+      "id": "ramadan-begins-2027",
+      "kind": "festival",
+      "title": "Ramadan 2027 begins",
+      "summary": "First fast of Ramadan 1448 expected on 8 February 2027. Umm al-Qura-style astronomical estimate for Mecca; local moon sighting can move it by a day.",
+      "startsAt": "2027-02-08T00:00:00.000Z",
+      "endsAt": "2027-03-08T23:59:59.000Z",
+      "href": "/festivals",
+      "zones": {
+        "usEastern": "Mon 8 Feb 2027 (expected)",
+        "usPacific": "Mon 8 Feb 2027 (expected)",
+        "uk": "Mon 8 Feb 2027 (expected)",
+        "australiaEastern": "Mon 8 Feb 2027 (expected)"
+      }
+    },
+    {
+      "id": "uranus-direct-2027-02-08",
+      "kind": "retrograde",
+      "title": "Uranus stations direct",
+      "summary": "Uranus stations direct at 1°40′ Gemini on 8 February 2027 at 12:29 UTC. Next retrograde station: 15 September 2027.",
+      "startsAt": "2027-02-08T12:29:00.000Z",
+      "href": "/astrology/retrogrades-today",
+      "zones": {
+        "usEastern": "Mon 8 Feb 2027, 7:29 AM EST",
+        "usPacific": "Mon 8 Feb 2027, 4:29 AM PST",
+        "uk": "Mon 8 Feb 2027, 12:29 PM GMT",
+        "australiaEastern": "Mon 8 Feb 2027, 11:29 PM AEDT"
+      },
+      "bodySign": "gemini"
+    },
+    {
+      "id": "mercury-rx-2027-02-09",
+      "kind": "retrograde",
+      "title": "Mercury stations retrograde",
+      "summary": "Mercury stations retrograde at 5°58′ Pisces on 9 February 2027 at 17:36 UTC. It turns direct on 3 March 2027 at 20°55′ Aquarius.",
+      "startsAt": "2027-02-09T17:36:00.000Z",
+      "href": "/blog/mercury-retrograde-2027",
+      "zones": {
+        "usEastern": "Tue 9 Feb 2027, 12:36 PM EST",
+        "usPacific": "Tue 9 Feb 2027, 9:36 AM PST",
+        "uk": "Tue 9 Feb 2027, 5:36 PM GMT",
+        "australiaEastern": "Wed 10 Feb 2027, 4:36 AM AEDT"
+      },
+      "bodySign": "pisces"
+    },
+    {
+      "id": "lunar-eclipse-penumbral-2027-02-20",
+      "kind": "eclipse",
+      "title": "Penumbral lunar eclipse in Virgo",
+      "summary": "Penumbral lunar eclipse on 20 February 2027. Greatest eclipse at 23:13 UTC (penumbral magnitude 0.926); penumbral phase 21:12–01:13 UTC.",
+      "startsAt": "2027-02-20T23:13:00.000Z",
+      "endsAt": "2027-02-21T01:13:00.000Z",
+      "href": "/blog/eclipses-2027-dates-visibility",
+      "zones": {
+        "usEastern": "Sat 20 Feb 2027, 6:13 PM EST",
+        "usPacific": "Sat 20 Feb 2027, 3:13 PM PST",
+        "uk": "Sat 20 Feb 2027, 11:13 PM GMT",
+        "australiaEastern": "Sun 21 Feb 2027, 10:13 AM AEDT"
+      },
+      "bodySign": "virgo"
+    },
+    {
+      "id": "full-moon-2027-02-20",
+      "kind": "moon",
+      "title": "Full Moon in Virgo (Snow Moon)",
+      "summary": "Full Moon (Snow Moon) in Virgo on 20 February 2027 at 23:24 UTC.",
+      "startsAt": "2027-02-20T23:24:00.000Z",
+      "href": "/astrology/moon-phase",
+      "zones": {
+        "usEastern": "Sat 20 Feb 2027, 6:24 PM EST",
+        "usPacific": "Sat 20 Feb 2027, 3:24 PM PST",
+        "uk": "Sat 20 Feb 2027, 11:24 PM GMT",
+        "australiaEastern": "Sun 21 Feb 2027, 10:24 AM AEDT"
+      },
+      "bodySign": "virgo"
+    },
+    {
+      "id": "mercury-direct-2027-03-03",
+      "kind": "retrograde",
+      "title": "Mercury stations direct",
+      "summary": "Mercury stations direct at 20°55′ Aquarius on 3 March 2027 at 12:32 UTC. Next retrograde station: 10 June 2027.",
+      "startsAt": "2027-03-03T12:32:00.000Z",
+      "href": "/blog/mercury-retrograde-2027",
+      "zones": {
+        "usEastern": "Wed 3 Mar 2027, 7:32 AM EST",
+        "usPacific": "Wed 3 Mar 2027, 4:32 AM PST",
+        "uk": "Wed 3 Mar 2027, 12:32 PM GMT",
+        "australiaEastern": "Wed 3 Mar 2027, 11:32 PM AEDT"
+      },
+      "bodySign": "aquarius"
+    },
+    {
+      "id": "maha-shivaratri-2027",
+      "kind": "festival",
+      "title": "Maha Shivaratri 2027",
+      "summary": "Phalguna Krishna Chaturdashi prevails at nishita (midnight) on 6 March 2027. Computed for New Delhi; check your city panchang, as diaspora dates can shift by a day.",
+      "startsAt": "2027-03-06T00:00:00.000Z",
+      "href": "/festivals",
+      "zones": {
+        "usEastern": "Sat 6 Mar 2027 (Delhi panchang)",
+        "usPacific": "Sat 6 Mar 2027 (Delhi panchang)",
+        "uk": "Sat 6 Mar 2027 (Delhi panchang)",
+        "australiaEastern": "Sat 6 Mar 2027 (Delhi panchang)"
+      }
+    },
+    {
+      "id": "new-moon-2027-03-08",
+      "kind": "moon",
+      "title": "New Moon in Pisces",
+      "summary": "New Moon in Pisces on 8 March 2027 at 09:29 UTC.",
+      "startsAt": "2027-03-08T09:29:00.000Z",
+      "href": "/astrology/moon-phase",
+      "zones": {
+        "usEastern": "Mon 8 Mar 2027, 4:29 AM EST",
+        "usPacific": "Mon 8 Mar 2027, 1:29 AM PST",
+        "uk": "Mon 8 Mar 2027, 9:29 AM GMT",
+        "australiaEastern": "Mon 8 Mar 2027, 8:29 PM AEDT"
+      },
+      "bodySign": "pisces"
+    },
+    {
+      "id": "eid-al-fitr-2027",
+      "kind": "festival",
+      "title": "Eid al-Fitr 2027",
+      "summary": "Eid al-Fitr (1 Shawwal 1448) expected on 9 March 2027. Umm al-Qura-style astronomical estimate for Mecca; local moon sighting can move it by a day.",
+      "startsAt": "2027-03-09T00:00:00.000Z",
+      "href": "/festivals",
+      "zones": {
+        "usEastern": "Tue 9 Mar 2027 (expected)",
+        "usPacific": "Tue 9 Mar 2027 (expected)",
+        "uk": "Tue 9 Mar 2027 (expected)",
+        "australiaEastern": "Tue 9 Mar 2027 (expected)"
+      }
+    },
+    {
+      "id": "march-equinox-2027",
+      "kind": "other",
+      "title": "March equinox 2027",
+      "summary": "The Sun reaches 0° Aries: spring begins in the Northern Hemisphere and autumn in the Southern. Exact moment: 20 March 2027 at 20:25 UTC.",
+      "startsAt": "2027-03-20T20:25:00.000Z",
+      "href": "/astrology/2027-calendar#march-equinox-2027",
+      "zones": {
+        "usEastern": "Sat 20 Mar 2027, 4:25 PM EDT",
+        "usPacific": "Sat 20 Mar 2027, 1:25 PM PDT",
+        "uk": "Sat 20 Mar 2027, 8:25 PM GMT",
+        "australiaEastern": "Sun 21 Mar 2027, 7:25 AM AEDT"
+      },
+      "bodySign": "aries"
+    },
+    {
+      "id": "holi-2027",
+      "kind": "festival",
+      "title": "Holi 2027",
+      "summary": "Holika Dahan on the evening of 21 March 2027 (Phalguna Purnima at sunset), Rangwali Holi on 22 March 2027. Computed for New Delhi; check your city panchang, as diaspora dates can shift by a day.",
+      "startsAt": "2027-03-22T00:00:00.000Z",
+      "href": "/festivals",
+      "zones": {
+        "usEastern": "Mon 22 Mar 2027 (Delhi panchang)",
+        "usPacific": "Mon 22 Mar 2027 (Delhi panchang)",
+        "uk": "Mon 22 Mar 2027 (Delhi panchang)",
+        "australiaEastern": "Mon 22 Mar 2027 (Delhi panchang)"
+      }
+    },
+    {
+      "id": "full-moon-2027-03-22",
+      "kind": "moon",
+      "title": "Full Moon in Libra (Worm Moon)",
+      "summary": "Full Moon (Worm Moon) in Libra on 22 March 2027 at 10:44 UTC.",
+      "startsAt": "2027-03-22T10:44:00.000Z",
+      "href": "/astrology/moon-phase",
+      "zones": {
+        "usEastern": "Mon 22 Mar 2027, 6:44 AM EDT",
+        "usPacific": "Mon 22 Mar 2027, 3:44 AM PDT",
+        "uk": "Mon 22 Mar 2027, 10:44 AM GMT",
+        "australiaEastern": "Mon 22 Mar 2027, 9:44 PM AEDT"
+      },
+      "bodySign": "libra"
+    },
+    {
+      "id": "mars-direct-2027-04-01",
+      "kind": "retrograde",
+      "title": "Mars stations direct",
+      "summary": "Mars stations direct at 20°55′ Leo on 1 April 2027 at 14:08 UTC.",
+      "startsAt": "2027-04-01T14:08:00.000Z",
+      "href": "/astrology/retrogrades-today",
+      "zones": {
+        "usEastern": "Thu 1 Apr 2027, 10:08 AM EDT",
+        "usPacific": "Thu 1 Apr 2027, 7:08 AM PDT",
+        "uk": "Thu 1 Apr 2027, 3:08 PM BST",
+        "australiaEastern": "Fri 2 Apr 2027, 1:08 AM AEDT"
+      },
+      "bodySign": "leo"
+    },
+    {
+      "id": "new-moon-2027-04-06",
+      "kind": "moon",
+      "title": "New Moon in Aries",
+      "summary": "New Moon in Aries on 6 April 2027 at 23:51 UTC.",
+      "startsAt": "2027-04-06T23:51:00.000Z",
+      "href": "/astrology/moon-phase",
+      "zones": {
+        "usEastern": "Tue 6 Apr 2027, 7:51 PM EDT",
+        "usPacific": "Tue 6 Apr 2027, 4:51 PM PDT",
+        "uk": "Wed 7 Apr 2027, 12:51 AM BST",
+        "australiaEastern": "Wed 7 Apr 2027, 9:51 AM AEST"
+      },
+      "bodySign": "aries"
+    },
+    {
+      "id": "jupiter-direct-2027-04-13",
+      "kind": "retrograde",
+      "title": "Jupiter stations direct",
+      "summary": "Jupiter stations direct at 16°59′ Leo on 13 April 2027 at 02:11 UTC. Next retrograde station: 12 January 2028.",
+      "startsAt": "2027-04-13T02:11:00.000Z",
+      "href": "/astrology/retrogrades-today",
+      "zones": {
+        "usEastern": "Mon 12 Apr 2027, 10:11 PM EDT",
+        "usPacific": "Mon 12 Apr 2027, 7:11 PM PDT",
+        "uk": "Tue 13 Apr 2027, 3:11 AM BST",
+        "australiaEastern": "Tue 13 Apr 2027, 12:11 PM AEST"
+      },
+      "bodySign": "leo"
+    },
+    {
+      "id": "full-moon-2027-04-20",
+      "kind": "moon",
+      "title": "Full Moon in Scorpio (Pink Moon)",
+      "summary": "Full Moon (Pink Moon) in Scorpio on 20 April 2027 at 22:27 UTC.",
+      "startsAt": "2027-04-20T22:27:00.000Z",
+      "href": "/astrology/moon-phase",
+      "zones": {
+        "usEastern": "Tue 20 Apr 2027, 6:27 PM EDT",
+        "usPacific": "Tue 20 Apr 2027, 3:27 PM PDT",
+        "uk": "Tue 20 Apr 2027, 11:27 PM BST",
+        "australiaEastern": "Wed 21 Apr 2027, 8:27 AM AEST"
+      },
+      "bodySign": "scorpio"
+    },
+    {
+      "id": "new-moon-2027-05-06",
+      "kind": "moon",
+      "title": "New Moon in Taurus",
+      "summary": "New Moon in Taurus on 6 May 2027 at 10:59 UTC.",
+      "startsAt": "2027-05-06T10:59:00.000Z",
+      "href": "/astrology/moon-phase",
+      "zones": {
+        "usEastern": "Thu 6 May 2027, 6:59 AM EDT",
+        "usPacific": "Thu 6 May 2027, 3:59 AM PDT",
+        "uk": "Thu 6 May 2027, 11:59 AM BST",
+        "australiaEastern": "Thu 6 May 2027, 8:59 PM AEST"
+      },
+      "bodySign": "taurus"
+    },
+    {
+      "id": "pluto-rx-2027-05-08",
+      "kind": "retrograde",
+      "title": "Pluto stations retrograde",
+      "summary": "Pluto stations retrograde at 7°10′ Aquarius on 8 May 2027 at 12:54 UTC. It turns direct on 18 October 2027 at 4°44′ Aquarius.",
+      "startsAt": "2027-05-08T12:54:00.000Z",
+      "href": "/astrology/retrogrades-today",
+      "zones": {
+        "usEastern": "Sat 8 May 2027, 8:54 AM EDT",
+        "usPacific": "Sat 8 May 2027, 5:54 AM PDT",
+        "uk": "Sat 8 May 2027, 1:54 PM BST",
+        "australiaEastern": "Sat 8 May 2027, 10:54 PM AEST"
+      },
+      "bodySign": "aquarius"
+    },
+    {
+      "id": "eid-al-adha-2027",
+      "kind": "festival",
+      "title": "Eid al-Adha 2027",
+      "summary": "Eid al-Adha (10 Dhu al-Hijjah 1448) expected on 16 May 2027. Umm al-Qura-style astronomical estimate for Mecca; local moon sighting can move it by a day.",
+      "startsAt": "2027-05-16T00:00:00.000Z",
+      "href": "/festivals",
+      "zones": {
+        "usEastern": "Sun 16 May 2027 (expected)",
+        "usPacific": "Sun 16 May 2027 (expected)",
+        "uk": "Sun 16 May 2027 (expected)",
+        "australiaEastern": "Sun 16 May 2027 (expected)"
+      }
+    },
+    {
+      "id": "full-moon-2027-05-20",
+      "kind": "moon",
+      "title": "Full Moon in Scorpio (Flower Moon)",
+      "summary": "Full Moon (Flower Moon) in Scorpio on 20 May 2027 at 10:59 UTC.",
+      "startsAt": "2027-05-20T10:59:00.000Z",
+      "href": "/astrology/moon-phase",
+      "zones": {
+        "usEastern": "Thu 20 May 2027, 6:59 AM EDT",
+        "usPacific": "Thu 20 May 2027, 3:59 AM PDT",
+        "uk": "Thu 20 May 2027, 11:59 AM BST",
+        "australiaEastern": "Thu 20 May 2027, 8:59 PM AEST"
+      },
+      "bodySign": "scorpio"
+    },
+    {
+      "id": "new-moon-2027-06-04",
+      "kind": "moon",
+      "title": "New Moon in Gemini",
+      "summary": "New Moon in Gemini on 4 June 2027 at 19:40 UTC.",
+      "startsAt": "2027-06-04T19:40:00.000Z",
+      "href": "/astrology/moon-phase",
+      "zones": {
+        "usEastern": "Fri 4 Jun 2027, 3:40 PM EDT",
+        "usPacific": "Fri 4 Jun 2027, 12:40 PM PDT",
+        "uk": "Fri 4 Jun 2027, 8:40 PM BST",
+        "australiaEastern": "Sat 5 Jun 2027, 5:40 AM AEST"
+      },
+      "bodySign": "gemini"
+    },
+    {
+      "id": "mercury-rx-2027-06-10",
+      "kind": "retrograde",
+      "title": "Mercury stations retrograde",
+      "summary": "Mercury stations retrograde at 6°21′ Cancer on 10 June 2027 at 18:15 UTC. It turns direct on 4 July 2027 at 27°28′ Gemini.",
+      "startsAt": "2027-06-10T18:15:00.000Z",
+      "href": "/blog/mercury-retrograde-2027",
+      "zones": {
+        "usEastern": "Thu 10 Jun 2027, 2:15 PM EDT",
+        "usPacific": "Thu 10 Jun 2027, 11:15 AM PDT",
+        "uk": "Thu 10 Jun 2027, 7:15 PM BST",
+        "australiaEastern": "Fri 11 Jun 2027, 4:15 AM AEST"
+      },
+      "bodySign": "cancer"
+    },
+    {
+      "id": "full-moon-2027-06-19",
+      "kind": "moon",
+      "title": "Full Moon in Sagittarius (Strawberry Moon)",
+      "summary": "Full Moon (Strawberry Moon) in Sagittarius on 19 June 2027 at 00:44 UTC.",
+      "startsAt": "2027-06-19T00:44:00.000Z",
+      "href": "/astrology/moon-phase",
+      "zones": {
+        "usEastern": "Fri 18 Jun 2027, 8:44 PM EDT",
+        "usPacific": "Fri 18 Jun 2027, 5:44 PM PDT",
+        "uk": "Sat 19 Jun 2027, 1:44 AM BST",
+        "australiaEastern": "Sat 19 Jun 2027, 10:44 AM AEST"
+      },
+      "bodySign": "sagittarius"
+    },
+    {
+      "id": "june-solstice-2027",
+      "kind": "other",
+      "title": "June solstice 2027",
+      "summary": "The Sun reaches 0° Cancer: longest day in the Northern Hemisphere, shortest in the Southern. Exact moment: 21 June 2027 at 14:11 UTC.",
+      "startsAt": "2027-06-21T14:11:00.000Z",
+      "href": "/astrology/2027-calendar#june-solstice-2027",
+      "zones": {
+        "usEastern": "Mon 21 Jun 2027, 10:11 AM EDT",
+        "usPacific": "Mon 21 Jun 2027, 7:11 AM PDT",
+        "uk": "Mon 21 Jun 2027, 3:11 PM BST",
+        "australiaEastern": "Tue 22 Jun 2027, 12:11 AM AEST"
+      },
+      "bodySign": "cancer"
+    },
+    {
+      "id": "new-moon-2027-07-04",
+      "kind": "moon",
+      "title": "New Moon in Cancer",
+      "summary": "New Moon in Cancer on 4 July 2027 at 03:02 UTC.",
+      "startsAt": "2027-07-04T03:02:00.000Z",
+      "href": "/astrology/moon-phase",
+      "zones": {
+        "usEastern": "Sat 3 Jul 2027, 11:02 PM EDT",
+        "usPacific": "Sat 3 Jul 2027, 8:02 PM PDT",
+        "uk": "Sun 4 Jul 2027, 4:02 AM BST",
+        "australiaEastern": "Sun 4 Jul 2027, 1:02 PM AEST"
+      },
+      "bodySign": "cancer"
+    },
+    {
+      "id": "mercury-direct-2027-07-04",
+      "kind": "retrograde",
+      "title": "Mercury stations direct",
+      "summary": "Mercury stations direct at 27°28′ Gemini on 4 July 2027 at 19:39 UTC. Next retrograde station: 7 October 2027.",
+      "startsAt": "2027-07-04T19:39:00.000Z",
+      "href": "/blog/mercury-retrograde-2027",
+      "zones": {
+        "usEastern": "Sun 4 Jul 2027, 3:39 PM EDT",
+        "usPacific": "Sun 4 Jul 2027, 12:39 PM PDT",
+        "uk": "Sun 4 Jul 2027, 8:39 PM BST",
+        "australiaEastern": "Mon 5 Jul 2027, 5:39 AM AEST"
+      },
+      "bodySign": "gemini"
+    },
+    {
+      "id": "neptune-rx-2027-07-09",
+      "kind": "retrograde",
+      "title": "Neptune stations retrograde",
+      "summary": "Neptune stations retrograde at 6°39′ Aries on 9 July 2027 at 22:41 UTC. It turns direct on 15 December 2027 at 3°51′ Aries.",
+      "startsAt": "2027-07-09T22:41:00.000Z",
+      "href": "/astrology/retrogrades-today",
+      "zones": {
+        "usEastern": "Fri 9 Jul 2027, 6:41 PM EDT",
+        "usPacific": "Fri 9 Jul 2027, 3:41 PM PDT",
+        "uk": "Fri 9 Jul 2027, 11:41 PM BST",
+        "australiaEastern": "Sat 10 Jul 2027, 8:41 AM AEST"
+      },
+      "bodySign": "aries"
+    },
+    {
+      "id": "full-moon-2027-07-18",
+      "kind": "moon",
+      "title": "Full Moon in Capricorn (Buck Moon)",
+      "summary": "Full Moon (Buck Moon) in Capricorn on 18 July 2027 at 15:45 UTC.",
+      "startsAt": "2027-07-18T15:45:00.000Z",
+      "href": "/astrology/moon-phase",
+      "zones": {
+        "usEastern": "Sun 18 Jul 2027, 11:45 AM EDT",
+        "usPacific": "Sun 18 Jul 2027, 8:45 AM PDT",
+        "uk": "Sun 18 Jul 2027, 4:45 PM BST",
+        "australiaEastern": "Mon 19 Jul 2027, 1:45 AM AEST"
+      },
+      "bodySign": "capricorn"
+    },
+    {
+      "id": "lunar-eclipse-penumbral-2027-07-18",
+      "kind": "eclipse",
+      "title": "Penumbral lunar eclipse in Capricorn",
+      "summary": "Penumbral lunar eclipse on 18 July 2027. Greatest eclipse at 16:03 UTC (penumbral magnitude 0.001); penumbral phase 15:57–16:08 UTC.",
+      "startsAt": "2027-07-18T16:03:00.000Z",
+      "endsAt": "2027-07-18T16:09:00.000Z",
+      "href": "/blog/eclipses-2027-dates-visibility",
+      "zones": {
+        "usEastern": "Sun 18 Jul 2027, 12:03 PM EDT",
+        "usPacific": "Sun 18 Jul 2027, 9:03 AM PDT",
+        "uk": "Sun 18 Jul 2027, 5:03 PM BST",
+        "australiaEastern": "Mon 19 Jul 2027, 2:03 AM AEST"
+      },
+      "bodySign": "capricorn"
+    },
+    {
+      "id": "new-moon-2027-08-02",
+      "kind": "moon",
+      "title": "New Moon in Leo",
+      "summary": "New Moon in Leo on 2 August 2027 at 10:05 UTC.",
+      "startsAt": "2027-08-02T10:05:00.000Z",
+      "href": "/astrology/moon-phase",
+      "zones": {
+        "usEastern": "Mon 2 Aug 2027, 6:05 AM EDT",
+        "usPacific": "Mon 2 Aug 2027, 3:05 AM PDT",
+        "uk": "Mon 2 Aug 2027, 11:05 AM BST",
+        "australiaEastern": "Mon 2 Aug 2027, 8:05 PM AEST"
+      },
+      "bodySign": "leo"
+    },
+    {
+      "id": "solar-eclipse-total-2027-08-02",
+      "kind": "eclipse",
+      "title": "Total solar eclipse in Leo",
+      "summary": "Total solar eclipse on 2 August 2027. Greatest eclipse at 10:07 UTC near 25.5°N 33.2°E (magnitude 1.040); partial phases worldwide 07:30–12:43 UTC.",
+      "startsAt": "2027-08-02T10:07:00.000Z",
+      "endsAt": "2027-08-02T12:43:00.000Z",
+      "href": "/blog/eclipses-2027-dates-visibility",
+      "zones": {
+        "usEastern": "Mon 2 Aug 2027, 6:07 AM EDT",
+        "usPacific": "Mon 2 Aug 2027, 3:07 AM PDT",
+        "uk": "Mon 2 Aug 2027, 11:07 AM BST",
+        "australiaEastern": "Mon 2 Aug 2027, 8:07 PM AEST"
+      },
+      "bodySign": "leo"
+    },
+    {
+      "id": "saturn-rx-2027-08-09",
+      "kind": "retrograde",
+      "title": "Saturn stations retrograde",
+      "summary": "Saturn stations retrograde at 27°52′ Aries on 9 August 2027 at 18:06 UTC. It turns direct on 24 December 2027 at 21°01′ Aries.",
+      "startsAt": "2027-08-09T18:06:00.000Z",
+      "href": "/astrology/retrogrades-today",
+      "zones": {
+        "usEastern": "Mon 9 Aug 2027, 2:06 PM EDT",
+        "usPacific": "Mon 9 Aug 2027, 11:06 AM PDT",
+        "uk": "Mon 9 Aug 2027, 7:06 PM BST",
+        "australiaEastern": "Tue 10 Aug 2027, 4:06 AM AEST"
+      },
+      "bodySign": "aries"
+    },
+    {
+      "id": "lunar-eclipse-penumbral-2027-08-17",
+      "kind": "eclipse",
+      "title": "Penumbral lunar eclipse in Aquarius",
+      "summary": "Penumbral lunar eclipse on 17 August 2027. Greatest eclipse at 07:14 UTC (penumbral magnitude 0.546); penumbral phase 05:24–09:03 UTC.",
+      "startsAt": "2027-08-17T07:14:00.000Z",
+      "endsAt": "2027-08-17T09:03:00.000Z",
+      "href": "/blog/eclipses-2027-dates-visibility",
+      "zones": {
+        "usEastern": "Tue 17 Aug 2027, 3:14 AM EDT",
+        "usPacific": "Tue 17 Aug 2027, 12:14 AM PDT",
+        "uk": "Tue 17 Aug 2027, 8:14 AM BST",
+        "australiaEastern": "Tue 17 Aug 2027, 5:14 PM AEST"
+      },
+      "bodySign": "aquarius"
+    },
+    {
+      "id": "full-moon-2027-08-17",
+      "kind": "moon",
+      "title": "Full Moon in Aquarius (Sturgeon Moon)",
+      "summary": "Full Moon (Sturgeon Moon) in Aquarius on 17 August 2027 at 07:29 UTC.",
+      "startsAt": "2027-08-17T07:29:00.000Z",
+      "href": "/astrology/moon-phase",
+      "zones": {
+        "usEastern": "Tue 17 Aug 2027, 3:29 AM EDT",
+        "usPacific": "Tue 17 Aug 2027, 12:29 AM PDT",
+        "uk": "Tue 17 Aug 2027, 8:29 AM BST",
+        "australiaEastern": "Tue 17 Aug 2027, 5:29 PM AEST"
+      },
+      "bodySign": "aquarius"
+    },
+    {
+      "id": "new-moon-2027-08-31",
+      "kind": "moon",
+      "title": "New Moon in Virgo",
+      "summary": "New Moon in Virgo on 31 August 2027 at 17:41 UTC.",
+      "startsAt": "2027-08-31T17:41:00.000Z",
+      "href": "/astrology/moon-phase",
+      "zones": {
+        "usEastern": "Tue 31 Aug 2027, 1:41 PM EDT",
+        "usPacific": "Tue 31 Aug 2027, 10:41 AM PDT",
+        "uk": "Tue 31 Aug 2027, 6:41 PM BST",
+        "australiaEastern": "Wed 1 Sep 2027, 3:41 AM AEST"
+      },
+      "bodySign": "virgo"
+    },
+    {
+      "id": "uranus-rx-2027-09-15",
+      "kind": "retrograde",
+      "title": "Uranus stations retrograde",
+      "summary": "Uranus stations retrograde at 9°57′ Gemini on 15 September 2027 at 09:10 UTC. It turns direct on 12 February 2028 at 5°55′ Gemini.",
+      "startsAt": "2027-09-15T09:10:00.000Z",
+      "href": "/astrology/retrogrades-today",
+      "zones": {
+        "usEastern": "Wed 15 Sep 2027, 5:10 AM EDT",
+        "usPacific": "Wed 15 Sep 2027, 2:10 AM PDT",
+        "uk": "Wed 15 Sep 2027, 10:10 AM BST",
+        "australiaEastern": "Wed 15 Sep 2027, 7:10 PM AEST"
+      },
+      "bodySign": "gemini"
+    },
+    {
+      "id": "full-moon-2027-09-15",
+      "kind": "moon",
+      "title": "Full Moon in Pisces (Harvest Moon)",
+      "summary": "Full Moon (Harvest Moon) in Pisces on 15 September 2027 at 23:04 UTC.",
+      "startsAt": "2027-09-15T23:04:00.000Z",
+      "href": "/astrology/moon-phase",
+      "zones": {
+        "usEastern": "Wed 15 Sep 2027, 7:04 PM EDT",
+        "usPacific": "Wed 15 Sep 2027, 4:04 PM PDT",
+        "uk": "Thu 16 Sep 2027, 12:04 AM BST",
+        "australiaEastern": "Thu 16 Sep 2027, 9:04 AM AEST"
+      },
+      "bodySign": "pisces"
+    },
+    {
+      "id": "september-equinox-2027",
+      "kind": "other",
+      "title": "September equinox 2027",
+      "summary": "The Sun reaches 0° Libra: autumn begins in the Northern Hemisphere and spring in the Southern. Exact moment: 23 September 2027 at 06:02 UTC.",
+      "startsAt": "2027-09-23T06:02:00.000Z",
+      "href": "/astrology/2027-calendar#september-equinox-2027",
+      "zones": {
+        "usEastern": "Thu 23 Sep 2027, 2:02 AM EDT",
+        "usPacific": "Wed 22 Sep 2027, 11:02 PM PDT",
+        "uk": "Thu 23 Sep 2027, 7:02 AM BST",
+        "australiaEastern": "Thu 23 Sep 2027, 4:02 PM AEST"
+      },
+      "bodySign": "libra"
+    },
+    {
+      "id": "navratri-2027",
+      "kind": "festival",
+      "title": "Sharad Navratri begins 2027",
+      "summary": "Ashvina Shukla Pratipada falls on 30 September 2027: Ghatasthapana day. Navratri runs to Dussehra. Computed for New Delhi; check your city panchang, as diaspora dates can shift by a day.",
+      "startsAt": "2027-09-30T00:00:00.000Z",
+      "href": "/festivals",
+      "zones": {
+        "usEastern": "Thu 30 Sep 2027 (Delhi panchang)",
+        "usPacific": "Thu 30 Sep 2027 (Delhi panchang)",
+        "uk": "Thu 30 Sep 2027 (Delhi panchang)",
+        "australiaEastern": "Thu 30 Sep 2027 (Delhi panchang)"
+      },
+      "endsAt": "2027-10-08T23:59:59.000Z"
+    },
+    {
+      "id": "new-moon-2027-09-30",
+      "kind": "moon",
+      "title": "New Moon in Libra",
+      "summary": "New Moon in Libra on 30 September 2027 at 02:36 UTC.",
+      "startsAt": "2027-09-30T02:36:00.000Z",
+      "href": "/astrology/moon-phase",
+      "zones": {
+        "usEastern": "Wed 29 Sep 2027, 10:36 PM EDT",
+        "usPacific": "Wed 29 Sep 2027, 7:36 PM PDT",
+        "uk": "Thu 30 Sep 2027, 3:36 AM BST",
+        "australiaEastern": "Thu 30 Sep 2027, 12:36 PM AEST"
+      },
+      "bodySign": "libra"
+    },
+    {
+      "id": "mercury-rx-2027-10-07",
+      "kind": "retrograde",
+      "title": "Mercury stations retrograde",
+      "summary": "Mercury stations retrograde at 4°55′ Scorpio on 7 October 2027 at 14:37 UTC. It turns direct on 28 October 2027 at 19°18′ Libra.",
+      "startsAt": "2027-10-07T14:37:00.000Z",
+      "href": "/blog/mercury-retrograde-2027",
+      "zones": {
+        "usEastern": "Thu 7 Oct 2027, 10:37 AM EDT",
+        "usPacific": "Thu 7 Oct 2027, 7:37 AM PDT",
+        "uk": "Thu 7 Oct 2027, 3:37 PM BST",
+        "australiaEastern": "Fri 8 Oct 2027, 1:37 AM AEDT"
+      },
+      "bodySign": "scorpio"
+    },
+    {
+      "id": "dussehra-2027",
+      "kind": "festival",
+      "title": "Dussehra (Vijayadashami) 2027",
+      "summary": "Ashvina Shukla Dashami prevails in the afternoon (aparahna) of 9 October 2027. Computed for New Delhi; check your city panchang, as diaspora dates can shift by a day.",
+      "startsAt": "2027-10-09T00:00:00.000Z",
+      "href": "/festivals",
+      "zones": {
+        "usEastern": "Sat 9 Oct 2027 (Delhi panchang)",
+        "usPacific": "Sat 9 Oct 2027 (Delhi panchang)",
+        "uk": "Sat 9 Oct 2027 (Delhi panchang)",
+        "australiaEastern": "Sat 9 Oct 2027 (Delhi panchang)"
+      }
+    },
+    {
+      "id": "full-moon-2027-10-15",
+      "kind": "moon",
+      "title": "Full Moon in Aries (Hunter's Moon)",
+      "summary": "Full Moon (Hunter's Moon) in Aries on 15 October 2027 at 13:47 UTC.",
+      "startsAt": "2027-10-15T13:47:00.000Z",
+      "href": "/astrology/moon-phase",
+      "zones": {
+        "usEastern": "Fri 15 Oct 2027, 9:47 AM EDT",
+        "usPacific": "Fri 15 Oct 2027, 6:47 AM PDT",
+        "uk": "Fri 15 Oct 2027, 2:47 PM BST",
+        "australiaEastern": "Sat 16 Oct 2027, 12:47 AM AEDT"
+      },
+      "bodySign": "aries"
+    },
+    {
+      "id": "pluto-direct-2027-10-18",
+      "kind": "retrograde",
+      "title": "Pluto stations direct",
+      "summary": "Pluto stations direct at 4°44′ Aquarius on 18 October 2027 at 03:52 UTC. Next retrograde station: 9 May 2028.",
+      "startsAt": "2027-10-18T03:52:00.000Z",
+      "href": "/astrology/retrogrades-today",
+      "zones": {
+        "usEastern": "Sun 17 Oct 2027, 11:52 PM EDT",
+        "usPacific": "Sun 17 Oct 2027, 8:52 PM PDT",
+        "uk": "Mon 18 Oct 2027, 4:52 AM BST",
+        "australiaEastern": "Mon 18 Oct 2027, 2:52 PM AEDT"
+      },
+      "bodySign": "aquarius"
+    },
+    {
+      "id": "mercury-direct-2027-10-28",
+      "kind": "retrograde",
+      "title": "Mercury stations direct",
+      "summary": "Mercury stations direct at 19°18′ Libra on 28 October 2027 at 14:11 UTC. Next retrograde station: 24 January 2028.",
+      "startsAt": "2027-10-28T14:11:00.000Z",
+      "href": "/blog/mercury-retrograde-2027",
+      "zones": {
+        "usEastern": "Thu 28 Oct 2027, 10:11 AM EDT",
+        "usPacific": "Thu 28 Oct 2027, 7:11 AM PDT",
+        "uk": "Thu 28 Oct 2027, 3:11 PM BST",
+        "australiaEastern": "Fri 29 Oct 2027, 1:11 AM AEDT"
+      },
+      "bodySign": "libra"
+    },
+    {
+      "id": "diwali-2027",
+      "kind": "festival",
+      "title": "Diwali (Lakshmi Puja) 2027",
+      "summary": "Kartika Amavasya prevails at sunset (pradosh) on 29 October 2027, the Lakshmi Puja evening. Computed for New Delhi; check your city panchang, as diaspora dates can shift by a day.",
+      "startsAt": "2027-10-29T00:00:00.000Z",
+      "href": "/festivals",
+      "zones": {
+        "usEastern": "Fri 29 Oct 2027 (Delhi panchang)",
+        "usPacific": "Fri 29 Oct 2027 (Delhi panchang)",
+        "uk": "Fri 29 Oct 2027 (Delhi panchang)",
+        "australiaEastern": "Fri 29 Oct 2027 (Delhi panchang)"
+      }
+    },
+    {
+      "id": "new-moon-2027-10-29",
+      "kind": "moon",
+      "title": "New Moon in Scorpio",
+      "summary": "New Moon in Scorpio on 29 October 2027 at 13:37 UTC.",
+      "startsAt": "2027-10-29T13:37:00.000Z",
+      "href": "/astrology/moon-phase",
+      "zones": {
+        "usEastern": "Fri 29 Oct 2027, 9:37 AM EDT",
+        "usPacific": "Fri 29 Oct 2027, 6:37 AM PDT",
+        "uk": "Fri 29 Oct 2027, 2:37 PM BST",
+        "australiaEastern": "Sat 30 Oct 2027, 12:37 AM AEDT"
+      },
+      "bodySign": "scorpio"
+    },
+    {
+      "id": "full-moon-2027-11-14",
+      "kind": "moon",
+      "title": "Full Moon in Taurus (Beaver Moon)",
+      "summary": "Full Moon (Beaver Moon) in Taurus on 14 November 2027 at 03:26 UTC.",
+      "startsAt": "2027-11-14T03:26:00.000Z",
+      "href": "/astrology/moon-phase",
+      "zones": {
+        "usEastern": "Sat 13 Nov 2027, 10:26 PM EST",
+        "usPacific": "Sat 13 Nov 2027, 7:26 PM PST",
+        "uk": "Sun 14 Nov 2027, 3:26 AM GMT",
+        "australiaEastern": "Sun 14 Nov 2027, 2:26 PM AEDT"
+      },
+      "bodySign": "taurus"
+    },
+    {
+      "id": "new-moon-2027-11-28",
+      "kind": "moon",
+      "title": "New Moon in Sagittarius",
+      "summary": "New Moon in Sagittarius on 28 November 2027 at 03:24 UTC.",
+      "startsAt": "2027-11-28T03:24:00.000Z",
+      "href": "/astrology/moon-phase",
+      "zones": {
+        "usEastern": "Sat 27 Nov 2027, 10:24 PM EST",
+        "usPacific": "Sat 27 Nov 2027, 7:24 PM PST",
+        "uk": "Sun 28 Nov 2027, 3:24 AM GMT",
+        "australiaEastern": "Sun 28 Nov 2027, 2:24 PM AEDT"
+      },
+      "bodySign": "sagittarius"
+    },
+    {
+      "id": "full-moon-2027-12-13",
+      "kind": "moon",
+      "title": "Full Moon in Gemini (Cold Moon)",
+      "summary": "Full Moon (Cold Moon) in Gemini on 13 December 2027 at 16:09 UTC.",
+      "startsAt": "2027-12-13T16:09:00.000Z",
+      "href": "/astrology/moon-phase",
+      "zones": {
+        "usEastern": "Mon 13 Dec 2027, 11:09 AM EST",
+        "usPacific": "Mon 13 Dec 2027, 8:09 AM PST",
+        "uk": "Mon 13 Dec 2027, 4:09 PM GMT",
+        "australiaEastern": "Tue 14 Dec 2027, 3:09 AM AEDT"
+      },
+      "bodySign": "gemini"
+    },
+    {
+      "id": "neptune-direct-2027-12-15",
+      "kind": "retrograde",
+      "title": "Neptune stations direct",
+      "summary": "Neptune stations direct at 3°51′ Aries on 15 December 2027 at 09:06 UTC. Next retrograde station: 11 July 2028.",
+      "startsAt": "2027-12-15T09:06:00.000Z",
+      "href": "/astrology/retrogrades-today",
+      "zones": {
+        "usEastern": "Wed 15 Dec 2027, 4:06 AM EST",
+        "usPacific": "Wed 15 Dec 2027, 1:06 AM PST",
+        "uk": "Wed 15 Dec 2027, 9:06 AM GMT",
+        "australiaEastern": "Wed 15 Dec 2027, 8:06 PM AEDT"
+      },
+      "bodySign": "aries"
+    },
+    {
+      "id": "december-solstice-2027",
+      "kind": "other",
+      "title": "December solstice 2027",
+      "summary": "The Sun reaches 0° Capricorn: shortest day in the Northern Hemisphere, longest in the Southern. Exact moment: 22 December 2027 at 02:42 UTC.",
+      "startsAt": "2027-12-22T02:42:00.000Z",
+      "href": "/astrology/2027-calendar#december-solstice-2027",
+      "zones": {
+        "usEastern": "Tue 21 Dec 2027, 9:42 PM EST",
+        "usPacific": "Tue 21 Dec 2027, 6:42 PM PST",
+        "uk": "Wed 22 Dec 2027, 2:42 AM GMT",
+        "australiaEastern": "Wed 22 Dec 2027, 1:42 PM AEDT"
+      },
+      "bodySign": "capricorn"
+    },
+    {
+      "id": "saturn-direct-2027-12-24",
+      "kind": "retrograde",
+      "title": "Saturn stations direct",
+      "summary": "Saturn stations direct at 21°01′ Aries on 24 December 2027 at 02:47 UTC. Next retrograde station: 22 August 2028.",
+      "startsAt": "2027-12-24T02:47:00.000Z",
+      "href": "/astrology/retrogrades-today",
+      "zones": {
+        "usEastern": "Thu 23 Dec 2027, 9:47 PM EST",
+        "usPacific": "Thu 23 Dec 2027, 6:47 PM PST",
+        "uk": "Fri 24 Dec 2027, 2:47 AM GMT",
+        "australiaEastern": "Fri 24 Dec 2027, 1:47 PM AEDT"
+      },
+      "bodySign": "aries"
+    },
+    {
+      "id": "new-moon-2027-12-27",
+      "kind": "moon",
+      "title": "New Moon in Capricorn",
+      "summary": "New Moon in Capricorn on 27 December 2027 at 20:12 UTC.",
+      "startsAt": "2027-12-27T20:12:00.000Z",
+      "href": "/astrology/moon-phase",
+      "zones": {
+        "usEastern": "Mon 27 Dec 2027, 3:12 PM EST",
+        "usPacific": "Mon 27 Dec 2027, 12:12 PM PST",
+        "uk": "Mon 27 Dec 2027, 8:12 PM GMT",
+        "australiaEastern": "Tue 28 Dec 2027, 7:12 AM AEDT"
+      },
+      "bodySign": "capricorn"
     }
   ]
 }

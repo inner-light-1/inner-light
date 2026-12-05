@@ -1,6 +1,3 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (C) 2026 Inner Light
-
 import Link from "next/link";
 
 import { AuthorByline } from "@/features/marketing/components/AuthorByline";
@@ -17,7 +14,7 @@ import {
   stationsByPlanetForYear,
   TRANSIT_CALENDAR_YEARS,
 } from "@/features/sky/lib/transitCalendar";
-import { skyEventsFileExists } from "@/features/sky/lib/skyEvents";
+import { CALENDAR_2027_PATH, skyEventsFileExists } from "@/features/sky/lib/skyEvents";
 import { PageAd } from "@/shared/components/PageAd";
 import { JsonLd } from "@/lib/seo/JsonLdTag";
 import { transitCalendarJsonLd } from "@/lib/seo/jsonld";
@@ -90,8 +87,8 @@ export function TransitCalendarView({
             <>
               {" "}
               or the{" "}
-              <Link href="/astrology/calendar-2027" className="text-primary hover:text-primary-container">
-                2027 festival and eclipse calendar
+              <Link href={CALENDAR_2027_PATH} className="text-primary hover:text-primary-container">
+                2027 astrology calendar with eclipses and festivals
               </Link>
             </>
           ) : null}

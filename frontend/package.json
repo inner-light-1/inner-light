@@ -2,11 +2,9 @@
   "name": "inner-light-frontend",
   "version": "0.1.0",
   "private": true,
-  "license": "AGPL-3.0-or-later",
-  "author": "Inner Light <aanukul@inner-light.live>",
   "scripts": {
     "dev": "next dev",
-    "prebuild": "node scripts/prebuild.mjs",
+    "prebuild": "node scripts/generate-static-routing.cjs && npx --yes tsx@4 scripts/check-legal-placeholders.ts && npx --yes tsx@4 scripts/check-blog-frontmatter.ts && npx --yes tsx@4 scripts/check-festival-dates.ts && npx --yes tsx@4 scripts/check-blog-engine-tables.ts && npx --yes tsx@4 scripts/check-indexable.ts && npx --yes tsx@4 scripts/check-city-depth-uniqueness.ts && npx --yes tsx@4 scripts/check-horoscope-bank.ts && npx --yes tsx@4 scripts/check-sky-events-coverage.ts && npx --yes tsx@4 scripts/generate-seo-files.ts",
     "seo:generate": "npx --yes tsx@4 scripts/generate-seo-files.ts",
     "prebuild:almanac": "npx --yes tsx@4 scripts/prebuild-almanac-window.ts",
     "check:blog-engine": "npx --yes tsx@4 scripts/check-blog-engine-tables.ts",
@@ -22,13 +20,14 @@
     "lint": "next lint",
     "preview:horoscopes": "npx --yes tsx@4 scripts/preview-horoscopes.ts",
     "preview:social": "npx --yes tsx@4 scripts/preview-social-feed.ts",
+    "social:kit": "node scripts/social-kit/build.mjs",
+    "social:kit:svg": "node scripts/social-kit/build.mjs --svg-only",
     "check:legal": "npx --yes tsx@4 scripts/check-legal-placeholders.ts",
     "check:blog": "npx --yes tsx@4 scripts/check-blog-frontmatter.ts",
     "check:indexable": "npx --yes tsx@4 scripts/check-indexable.ts",
     "smoke:googlebot": "npx --yes tsx@4 scripts/smoke-googlebot.ts",
     "submit:indexnow": "npx --yes tsx@4 scripts/submit-indexnow.ts",
     "preview:static": "npm run build && wrangler dev -c wrangler.static.jsonc",
-    "content:apply": "node scripts/apply-private-content.mjs",
     "deploy:cf": "npm run prebuild:almanac && npm run build && wrangler deploy -c wrangler.static.jsonc"
   },
   "dependencies": {

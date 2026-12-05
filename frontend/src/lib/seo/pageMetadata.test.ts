@@ -1,6 +1,3 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (C) 2026 Inner Light
-
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
@@ -51,6 +48,46 @@ describe("canonical query stripping", () => {
       canonical: "/panchang/delhi?date=2026-11-01",
     });
     assert.equal(meta.alternates?.canonical, "https://inner-light.live/panchang/delhi");
+  });
+});
+
+describe("recovery core canonical parent", () => {
+  it("points noindexed non-core pages at their core parent hub", () => {
+    const city = pageMetadata({
+      title: "Agra Panchang",
+      description: "Daily panchang.",
+      canonical: "/panchang/agra",
+    });
+    assert.equal(city.alternates?.canonical, "https://inner-light.live/panchang");
+    assert.deepEqual(city.robots, { index: false, follow: true });
+
+    const legacyCalendar = pageMetadata({
+      title: "Calendar 2027",
+      description: "Sky calendar.",
+      canonical: "/astrology/calendar-2027",
+    });
+    assert.equal(
+      legacyCalendar.alternates?.canonical,
+      "https://inner-light.live/astrology/2027-calendar",
+    );
+  });
+
+  it("keeps a self canonical on core pages and on explicit noindex:false", () => {
+    const core = pageMetadata({
+      title: "Sharjah Choghadiya",
+      description: "Choghadiya windows.",
+      canonical: "/panchang/choghadiya/sharjah",
+    });
+    assert.equal(core.alternates?.canonical, "https://inner-light.live/panchang/choghadiya/sharjah");
+    assert.equal(core.robots, undefined);
+
+    const forced = pageMetadata({
+      title: "Synastry",
+      description: "Two charts.",
+      canonical: "/astrology/synastry",
+      noindex: false,
+    });
+    assert.equal(forced.alternates?.canonical, "https://inner-light.live/astrology/synastry");
   });
 });
 

@@ -1,6 +1,3 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (C) 2026 Inner Light
-
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo/pageMetadata";
 
@@ -8,6 +5,8 @@ import { CalculatorHero, ReservedExplainer } from "@/features/content/components
 import { EditorialSections } from "@/features/content/components/EditorialSections";
 import { FaqList } from "@/features/content/components/FaqList";
 import { RelatedLinks } from "@/features/content/components/RelatedLinks";
+import { CoreEnrichment } from "@/features/content/recoveryEnrichment/CoreEnrichment";
+import { LIFE_PATH_ENRICHMENT } from "@/features/content/recoveryEnrichment/content/lifePath";
 import { PageAd } from "@/shared/components/PageAd";
 import { NumerologyView } from "@/features/numerology/components/NumerologyView";
 import {
@@ -34,7 +33,7 @@ export function generateMetadata(): Metadata {
 export default function LifePathCalculatorPage() {
   return (
     <main className="mx-auto flex min-h-screen w-full max-w-6xl flex-col gap-10 px-4 py-8">
-      <JsonLd data={lifePathJsonLd(LIFE_PATH_FAQS)} />
+      <JsonLd data={lifePathJsonLd([...LIFE_PATH_FAQS, ...LIFE_PATH_ENRICHMENT.faqs])} />
       <CalculatorHero kicker="Numerology" title="Life Path" />
       <ReservedExplainer heading="What is a Life Path number?" body={LIFE_PATH_EXPLAINER_BODY} />
       <NumerologyView variant="life-path">
@@ -45,6 +44,7 @@ export default function LifePathCalculatorPage() {
         <PageAd slot="lower" />
         <RelatedLinks links={LIFE_PATH_RELATED} page="lifePath" exclude="/numerology/life-path-calculator" />
       </NumerologyView>
+      <CoreEnrichment content={LIFE_PATH_ENRICHMENT} faqJsonLd={false} />
     </main>
   );
 }

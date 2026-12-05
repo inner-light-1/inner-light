@@ -1,6 +1,3 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (C) 2026 Inner Light
-
 import type { Metadata } from "next";
 
 import { site } from "@/shared/config/site";
@@ -9,6 +6,7 @@ import { shouldIndex } from "@/lib/seo/indexPolicy";
 import { clampMetaDescription, clampMetaTitle } from "@/lib/seo/metaLength";
 import { pageUrl } from "@/lib/seo/jsonld";
 import { ogImageUrl, ogPortraitUrl } from "@/lib/seo/ogUrls";
+import { recoveryCanonicalPath } from "@/lib/seo/recoveryCore";
 
 export { ogImageUrl, ogPortraitUrl } from "@/lib/seo/ogUrls";
 
@@ -26,6 +24,7 @@ type PageMetadataInput = {
    * Path or absolute URL for this page. Normalized to a self-referencing
    * absolute https://inner-light.live canonical (no trailing slash, no query).
    * Yesterday/tomorrow paths are rewritten to the today URL and forced noindex.
+   * Noindexed paths outside the recovery core use recoveryCanonicalParent instead.
    */
   canonical: string;
   ogType?: "website" | "article";
@@ -127,17 +126,20 @@ export function pageMetadata(input: PageMetadataInput): Metadata {
   const ogTitle = displayTitle(title);
   const shortTitle = titleForOg(title);
   const resolved = resolveCanonicalPath(input.canonical);
-  // Public canonical always uses the live https origin so local/preview builds
-  // do not emit localhost (or http) link[rel=canonical].
-  const url = absoluteCanonicalUrl(resolved.path);
   // Explicit noindex wins (day pages pass shouldIndex on the day URL).
   // Otherwise forceNoindex (horoscope day variants) or shouldIndex(canonical path).
   const noindex =
     input.noindex === true ||
     resolved.forceNoindex ||
     (input.noindex !== false && !shouldIndex(resolved.path));
+  // Recovery core mode: a noindexed non-core page points its canonical at the
+  // core parent hub (e.g. /panchang/agra → /panchang) instead of itself.
+  const canonicalPath = noindex ? recoveryCanonicalPath(resolved.path) : resolved.path;
+  // Public canonical always uses the live https origin so local/preview builds
+  // do not emit localhost (or http) link[rel=canonical].
+  const url = absoluteCanonicalUrl(canonicalPath);
   // OG url may still track the configured site.url for local previews.
-  const ogUrl = pageUrl(resolved.path);
+  const ogUrl = pageUrl(canonicalPath);
   const landscapeImage = {
     url: ogImageUrl(shortTitle, description.slice(0, 120)),
     width: 1200,

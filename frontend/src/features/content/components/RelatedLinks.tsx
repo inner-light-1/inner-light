@@ -1,8 +1,6 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (C) 2026 Inner Light
-
 import { ContinueReading, type ContinueReadingLink } from "@/features/content/components/ContinueReading";
-import type { NextActionKey } from "@/features/discovery/catalog";
+import { mergeExploreItems, type NextActionKey } from "@/features/discovery/catalog";
+import { filterCoreLinks } from "@/lib/seo/recoveryCore";
 
 export type RelatedLink = ContinueReadingLink;
 
@@ -15,7 +13,11 @@ type RelatedLinksProps = {
   exclude?: string | string[];
 };
 
-/** @deprecated Prefer ContinueReading — kept as a thin alias for existing call sites. */
-export function RelatedLinks(props: RelatedLinksProps) {
-  return <ContinueReading {...props} />;
+/**
+ * @deprecated Prefer ContinueReading — kept as a thin alias for existing call sites.
+ * Cards (including `page` next actions) are limited to recovery core paths so
+ * related grids never send link equity to noindexed URLs.
+ */
+export function RelatedLinks({ links, page, ...rest }: RelatedLinksProps) {
+  return <ContinueReading {...rest} links={filterCoreLinks(mergeExploreItems(links, page))} />;
 }

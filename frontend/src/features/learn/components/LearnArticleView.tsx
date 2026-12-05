@@ -1,6 +1,3 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (C) 2026 Inner Light
-
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { MDXRemote } from "next-mdx-remote/rsc";
@@ -23,6 +20,7 @@ import {
   faqPageJsonLd,
   jsonLdDocument,
   pageUrl,
+  type FaqItem,
 } from "@/lib/seo/jsonld";
 
 const PUBLISHED = "2026-09-13";
@@ -35,11 +33,16 @@ const ARTICLE_DIAGRAM: Record<string, ReactNode> = {
 
 type LearnArticleViewProps = {
   article: LearnArticle;
+  /** FAQs rendered by `children` that belong in this page’s single FAQPage node. */
+  extraFaqs?: FaqItem[];
+  /** Appended after the article’s related links (e.g. recovery-core enrichment). */
+  children?: ReactNode;
 };
 
-export async function LearnArticleView({ article }: LearnArticleViewProps) {
+export async function LearnArticleView({ article, extraFaqs = [], children }: LearnArticleViewProps) {
   const url = pageUrl(`/learn/${article.slug}`);
   const diagram = ARTICLE_DIAGRAM[article.slug];
+  const faqForJsonLd = [...article.faqs, ...extraFaqs];
   const jsonLd = jsonLdDocument([
     articleJsonLd({
       headline: article.title,
@@ -52,7 +55,7 @@ export async function LearnArticleView({ article }: LearnArticleViewProps) {
       { name: "Guides", path: "/learn" },
       { name: article.title, path: `/learn/${article.slug}` },
     ]),
-    ...(article.faqs.length ? [faqPageJsonLd(article.faqs)] : []),
+    ...(faqForJsonLd.length ? [faqPageJsonLd(faqForJsonLd)] : []),
   ]);
 
   const markdownBody = article.markdownBody
@@ -97,6 +100,7 @@ export async function LearnArticleView({ article }: LearnArticleViewProps) {
       ) : null}
       <PageAd slot="lower" />
       <RelatedLinks links={article.related} />
+      {children}
     </main>
   );
 }

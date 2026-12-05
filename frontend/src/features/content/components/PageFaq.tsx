@@ -1,6 +1,3 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (C) 2026 Inner Light
-
 import { JsonLd } from "@/lib/seo/JsonLdTag";
 import { faqPageJsonLd, type FaqItem } from "@/lib/seo/jsonld";
 
@@ -9,6 +6,8 @@ type PageFaqProps = {
   items: FaqItem[];
   /** When false, only render the visible Q&A (caller already emits FAQ JSON-LD). */
   includeJsonLd?: boolean;
+  /** Unique id when more than one PageFaq renders on a page. */
+  headingId?: string;
 };
 
 /** Accordion FAQ for citability; optional matching FAQPage JSON-LD. */
@@ -16,13 +15,14 @@ export function PageFaq({
   heading = "Frequently asked questions",
   items,
   includeJsonLd = true,
+  headingId = "page-faq-heading",
 }: PageFaqProps) {
   if (items.length === 0) return null;
   return (
-    <section aria-labelledby="page-faq-heading" className="w-full space-y-6">
+    <section aria-labelledby={headingId} className="w-full space-y-6">
       {includeJsonLd ? <JsonLd data={faqPageJsonLd(items)} /> : null}
       <h2
-        id="page-faq-heading"
+        id={headingId}
         className="font-serif text-headline-sm text-on-surface text-pretty"
       >
         {heading}

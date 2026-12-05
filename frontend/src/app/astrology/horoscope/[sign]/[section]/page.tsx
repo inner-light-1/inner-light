@@ -1,6 +1,3 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (C) 2026 Inner Light
-
 import type { Metadata } from "next";
 import { notFound, permanentRedirect } from "next/navigation";
 
@@ -17,6 +14,8 @@ import {
   utcMonthLabel,
   utcWeekLabel,
 } from "@/features/horoscope/dates";
+import { CoreEnrichment } from "@/features/content/recoveryEnrichment/CoreEnrichment";
+import { getCoreEnrichment } from "@/features/content/recoveryEnrichment/registry";
 import { HoroscopeReadingView } from "@/features/horoscope/HoroscopeReadingView";
 import { loadComposedDaily, loadHoroscopeReading } from "@/features/horoscope/loadReading";
 import { dayHoroscopeMeta } from "@/features/horoscope/metadata";
@@ -139,8 +138,14 @@ export default async function HoroscopeSectionPage({ params: paramsPromise }: Se
   if (!isHoroscopePeriod(params.section)) notFound();
   const sign = params.sign;
   const section = params.section;
+  const enrichment = getCoreEnrichment(horoscopePath(sign, section));
   return renderIsrPage(async () => {
     const loaded = await loadHoroscopeReading(sign, section);
-    return <HoroscopeReadingView slug={sign} period={section} loaded={loaded} />;
+    return (
+      <>
+        <HoroscopeReadingView slug={sign} period={section} loaded={loaded} />
+        {enrichment ? <CoreEnrichment content={enrichment} /> : null}
+      </>
+    );
   });
 }

@@ -1,6 +1,3 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (C) 2026 Inner Light
-
 import fs from "node:fs";
 import path from "node:path";
 
@@ -20,8 +17,11 @@ import { isConcreteAppRouteSegment } from "@/lib/seo/appRouteSegments";
 import { shouldIndex } from "@/lib/seo/indexPolicy";
 import { isSelfCanonicalPath } from "@/lib/seo/pageMetadata";
 import { almanacSitemapPaths } from "@/shared/config/cities";
-import { skyEventsFileExists, skyEventsForYear } from "@/features/sky/lib/skyEvents";
-import { getContentRoot } from "@/shared/lib/contentRoot";
+import {
+  CALENDAR_2027_PATH,
+  skyEventsFileExists,
+  skyEventsForYear,
+} from "@/features/sky/lib/skyEvents";
 
 /**
  * Tool and index paths that are App Router pages (not generated from a list).
@@ -41,7 +41,7 @@ export const STATIC_SITE_PATHS = [
   "/astrology/retrogrades-today",
   "/astrology/moon-phase",
   "/astrology/compatibility",
-  "/astrology/calendar-2027",
+  CALENDAR_2027_PATH,
   "/astrology/transit-calendar",
   "/love-calculator",
   "/panchang",
@@ -71,6 +71,7 @@ export const STATIC_SITE_PATHS = [
   "/privacy-policy",
   "/terms-of-service",
   "/data-usage",
+  "/embed",
   "/widgets",
 ] as const;
 
@@ -103,7 +104,7 @@ export function guideSitemapPaths(): string[] {
 
 /** Blog article paths for the sitemap (avoids importing server-only posts module). */
 function blogSitemapPaths(): string[] {
-  const dir = path.join(getContentRoot(), "content", "blog");
+  const dir = path.join(process.cwd(), "content", "blog");
   if (!fs.existsSync(dir)) return [];
   return fs
     .readdirSync(dir)
@@ -148,7 +149,7 @@ export function allSitemapPaths(): string[] {
   }
   return [...STATIC_SITE_PATHS, ...collection].filter((pagePath) => {
     try {
-      if (pagePath === "/astrology/calendar-2027") {
+      if (pagePath === CALENDAR_2027_PATH) {
         return skyEventsFileExists() && skyEventsForYear(2027).length > 0;
       }
       // Indexable alone is not enough: cross-canonical URLs (e.g. almanac

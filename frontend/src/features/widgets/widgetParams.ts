@@ -1,6 +1,3 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (C) 2026 Inner Light
-
 import { isTropicalSignSlug, type TropicalSignSlug } from "@/features/daily/signSlugs";
 import { site } from "@/shared/config/site";
 
@@ -12,7 +9,8 @@ export type WidgetCampaign =
   | "retrogrades"
   | "festival"
   | "compatibility"
-  | "life-path";
+  | "life-path"
+  | "sky-status";
 
 /** Only `light` | `dark` are accepted; anything else falls back to light. */
 export function parseWidgetTheme(value: string | string[] | undefined): WidgetTheme {

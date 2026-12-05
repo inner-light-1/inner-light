@@ -1,6 +1,3 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (C) 2026 Inner Light
-
 /**
  * Single source of truth for indexability.
  * Sitemap generators and pageMetadata both call shouldIndex(path).
@@ -20,8 +17,12 @@ import {
   GSC_IMPRESSION_CITY_SET,
   GSC_IMPRESSION_PATH_SET,
 } from "@/lib/seo/gscImpressionAllowlist";
+import { RECOVERY_CORE_MODE, isRecoveryCorePath } from "@/lib/seo/recoveryCore";
 import { WORD_COUNT_FLOORS } from "@/lib/seo/wordCountFloors";
 import { isThinTemplate } from "@/lib/seo/wordFloorPolicy";
+
+/** When true, only RECOVERY_CORE_PATHS are indexable / in the sitemap. */
+export { RECOVERY_CORE_MODE };
 
 export { WORD_COUNT_FLOORS };
 
@@ -157,6 +158,11 @@ export function shouldIndex(path: string): boolean {
   // Day variants: always noindex,follow (canonical → today city page).
   if (almanacDayVariantSlug(p)) {
     return false;
+  }
+
+  // Recovery: hard allowlist of 50–80 core URLs (GSC winners + unique tools).
+  if (RECOVERY_CORE_MODE) {
+    return isRecoveryCorePath(p);
   }
 
   // Per-nakshatra guides (/learn/nakshatra/[slug]) are gated by the word floor

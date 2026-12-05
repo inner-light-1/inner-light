@@ -1,6 +1,3 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (C) 2026 Inner Light
-
 import type { FaqItem } from "@/lib/seo/jsonld";
 import type { EditorialSection } from "@/features/content/components/EditorialSections";
 import type { RelatedLink } from "@/features/content/components/RelatedLinks";
@@ -27,6 +24,7 @@ export const DEGREES_TO_NAKSHATRA_SECTIONS: EditorialSection[] = [
       "Example 1 — absolute longitude 0°00′00″. floor(0 / 13.3333) + 1 = 1 → Ashwini. Offset 0°, so pada 1. Lord: Ketu. Sign: Mesha (Aries) 0°.",
       "Example 2 — Moon at 14.8865° sidereal (Delhi sunrise, 23 November 2026, from the Inner Light engine). 14.8865 / 13.3333 = 1.1165 → nakshatra 2, Bharani. Offset 14.8865 − 13.3333 = 1.5532° → pada 1. Lord: Venus (Shukra). Sign: Mesha 14°53′.",
       "Example 3 — Vrishchika (Scorpio) 5°00′00″ = 210° + 5° = 215° sidereal. 215 / 13.3333 = 16.125 → nakshatra 17, Anuradha. Offset 215 − 213.3333 = 1.6667° → pada 1. Lord: Saturn (Shani). Sign: Vrishchika 5°.",
+      "The same three examples appear as step-by-step tables further down, alongside two fresh Swiss Ephemeris positions for Delhi sunrise on 1 January 2027 (Moon in Chitra pada 3, Sun in Purva Ashadha pada 1) and the boundary cases at 13°20′ and 360°.",
     ],
   },
 ];

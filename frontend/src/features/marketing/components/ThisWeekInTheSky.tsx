@@ -1,11 +1,8 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (C) 2026 Inner Light
-
 import Link from "next/link";
 
 import { formatBlogDate } from "@/features/blog/formatDate";
 import type { SkyEvent } from "@/features/sky/lib/skyEvents";
-import { skyEventHref } from "@/features/sky/lib/skyEvents";
+import { CALENDAR_2027_PATH, skyEventHref } from "@/features/sky/lib/skyEvents";
 import { MarkIcon } from "@/features/discovery/Discovery";
 import type { ExploreIconName } from "@/features/discovery/catalog";
 
@@ -39,9 +36,17 @@ function eventDateLabel(startsAt: string): string {
 export function ThisWeekInTheSky({ events }: ThisWeekInTheSkyProps) {
   return (
     <section aria-label="Coming up" className="space-y-6">
-      <div className="flex items-center gap-2.5">
-        <span className="section-rule" aria-hidden />
-        <h2 className="font-headline-lg text-headline-lg text-ink-primary">Coming up</h2>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="flex items-center gap-2.5">
+          <span className="section-rule" aria-hidden />
+          <h2 className="font-headline-lg text-headline-lg text-ink-primary">Coming up</h2>
+        </div>
+        <Link
+          href={CALENDAR_2027_PATH}
+          className="font-body-sm text-[13px] font-medium text-primary hover:underline"
+        >
+          Full 2027 astrology calendar →
+        </Link>
       </div>
       {events.length === 0 ? (
         <p className="max-w-2xl font-body-md text-body-md text-ink-secondary">

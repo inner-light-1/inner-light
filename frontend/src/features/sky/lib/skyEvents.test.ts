@@ -1,6 +1,3 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (C) 2026 Inner Light
-
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
@@ -49,5 +46,32 @@ describe("buildSkyEventsIcs", () => {
     assert.match(ics, /BEGIN:VEVENT/);
     assert.match(ics, /SUMMARY:Mercury retrograde/);
     assert.match(ics, /DTSTART:20270315T120000Z/);
+  });
+
+  it("writes festivals as all-day dates and folds long lines", () => {
+    const ics = buildSkyEventsIcs([
+      {
+        id: "navratri-2027",
+        kind: "festival",
+        title: "Sharad Navratri begins 2027",
+        summary: "Ashvina Shukla Pratipada falls on 30 September 2027: Ghatasthapana day. Navratri runs to Dussehra.",
+        startsAt: "2027-09-30T00:00:00.000Z",
+        endsAt: "2027-10-08T23:59:59.000Z",
+      },
+    ]);
+    assert.match(ics, /DTSTART;VALUE=DATE:20270930/);
+    assert.match(ics, /DTEND;VALUE=DATE:20271009/);
+    for (const line of ics.split("\r\n")) {
+      assert.ok(Buffer.byteLength(line, "utf8") <= 75, line);
+    }
+  });
+});
+
+describe("skyEventHref defaults", () => {
+  it("sends eclipse and other rows to the 2027 calendar", () => {
+    assert.equal(
+      skyEventHref({ id: "e", kind: "eclipse", title: "Eclipse", summary: "x", startsAt: "2027-08-02T10:07:00.000Z" }),
+      "/astrology/2027-calendar",
+    );
   });
 });

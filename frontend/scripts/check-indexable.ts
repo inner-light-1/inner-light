@@ -1,6 +1,3 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (C) 2026 Inner Light
-
 /**
  * Indexability guardrails (prebuild / CI).
  *
@@ -45,7 +42,6 @@ import { cityPageCopy } from "@/shared/config/cityPageCopy";
 import { getAlmanacCity } from "@/shared/config/cities";
 import { todayUtcDate } from "@/features/sky/lib/today";
 import { nakshatraLabel } from "@/features/learn/nakshatra/structure";
-import { getContentRoot } from "../src/shared/lib/contentRoot";
 
 type CatalogEntry = {
   path: string;
@@ -56,7 +52,7 @@ type CatalogEntry = {
 };
 
 const STRICT = process.argv.includes("--strict");
-const BLOG_DIR = path.join(getContentRoot(), "content", "blog");
+const BLOG_DIR = path.join(process.cwd(), "content", "blog");
 
 const STATIC_PATHS = [
   "/",
@@ -271,14 +267,14 @@ function hardFailSitemapConsistency(entries: CatalogEntry[]): string[] {
     }
   }
 
-  // Depth-qualified / demand cities stay indexable and sitemap-listed.
+  // Recovery core cities stay indexable and sitemap-listed.
   const indexableCitySamples = [
     "/panchang/delhi",
     "/panchang/choghadiya/sharjah",
     "/panchang/choghadiya/hamilton",
-    "/panchang/muscat",
-    "/panchang/irvine",
-    "/panchang/choghadiya/edinburgh",
+    "/panchang/choghadiya/los-angeles",
+    "/panchang/hamilton",
+    "/panchang/mumbai",
   ];
   for (const sample of indexableCitySamples) {
     if (!shouldIndex(sample)) {
@@ -286,6 +282,16 @@ function hardFailSitemapConsistency(entries: CatalogEntry[]): string[] {
     }
     if (!sitemapPaths.has(sample)) {
       failures.push(`sitemap↔index: ${sample} must be sitemap-listed`);
+    }
+  }
+
+  // Outside the recovery core, depth cities stay noindex.
+  for (const sample of ["/panchang/irvine", "/panchang/muscat", "/panchang/choghadiya/edinburgh"]) {
+    if (shouldIndex(sample)) {
+      failures.push(`policy: expected noindex outside recovery core for ${sample}`);
+    }
+    if (sitemapPaths.has(sample)) {
+      failures.push(`sitemap↔noindex: ${sample} must not be sitemap-listed`);
     }
   }
 
@@ -301,6 +307,7 @@ function hardFailSitemapConsistency(entries: CatalogEntry[]): string[] {
     "/panchang/not-a-real-city",
     "/blog/example",
     "/widgets/horoscope",
+    "/widgets/sky-status",
   ];
   for (const sample of noindexSamples) {
     if (shouldIndex(sample)) {

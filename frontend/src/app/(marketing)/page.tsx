@@ -1,10 +1,8 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (C) 2026 Inner Light
-
 import type { Metadata } from "next";
 import { Suspense } from "react";
 
 import { listBlogMeta } from "@/features/blog/posts";
+import { HomeCoreTopics } from "@/features/marketing/components/HomeCoreTopics";
 import { HomeHero } from "@/features/marketing/components/HomeHero";
 import { WesternSkyStrip } from "@/features/sky/components/WesternSkyStrip";
 import { HomeLatestPosts } from "@/features/marketing/components/HomeLatestPosts";
@@ -70,6 +68,7 @@ export default async function HomePage() {
         </Suspense>
         <ThisWeekInTheSky events={skyCards} />
         <ToolDirectory />
+        <HomeCoreTopics />
         <PageAd slot="middle" />
         <HomeLatestPosts posts={latestPosts} />
         <PageFaq items={HOME_FAQS} includeJsonLd={false} />

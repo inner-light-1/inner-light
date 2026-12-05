@@ -1,6 +1,3 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (C) 2026 Inner Light
-
 import Link from "next/link";
 import { MDXRemote } from "next-mdx-remote/rsc";
 
@@ -33,13 +30,16 @@ import {
   faqPageJsonLd,
   jsonLdDocument,
   pageUrl,
+  type FaqItem,
 } from "@/lib/seo/jsonld";
 
 type MoonPhaseViewProps = {
   sky: DailyPositionsState;
+  /** FAQs rendered elsewhere on the page that belong in this page’s FAQPage node. */
+  extraFaqs?: FaqItem[];
 };
 
-export async function MoonPhaseView({ sky }: MoonPhaseViewProps) {
+export async function MoonPhaseView({ sky, extraFaqs = [] }: MoonPhaseViewProps) {
   const guide = getSkyGuide("moon-phase");
   const upcoming = nextMoonPhases(Date.now(), 8);
   const nextPhase = upcoming[0] ?? null;
@@ -79,7 +79,7 @@ export async function MoonPhaseView({ sky }: MoonPhaseViewProps) {
       datePublished: sky.date,
       dateModified: sky.date,
     }),
-    faqPageJsonLd(MOON_PHASE_FAQS),
+    faqPageJsonLd([...MOON_PHASE_FAQS, ...extraFaqs]),
   ]);
 
   return (

@@ -1,9 +1,8 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (C) 2026 Inner Light
-
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
+import { CoreEnrichment } from "@/features/content/recoveryEnrichment/CoreEnrichment";
+import { getCoreEnrichment } from "@/features/content/recoveryEnrichment/registry";
 import { LearnArticleView } from "@/features/learn/components/LearnArticleView";
 import { getLearnArticle, LEARN_ARTICLES } from "@/features/learn/catalog";
 import { pageMetadata } from "@/lib/seo/pageMetadata";
@@ -32,5 +31,10 @@ export default async function LearnSlugPage({ params: paramsPromise }: LearnSlug
   const params = await paramsPromise;
   const article = getLearnArticle(params.slug);
   if (!article) notFound();
-  return <LearnArticleView article={article} />;
+  const enrichment = getCoreEnrichment(`/learn/${article.slug}`);
+  return (
+    <LearnArticleView article={article} extraFaqs={enrichment?.faqs}>
+      {enrichment ? <CoreEnrichment content={enrichment} faqJsonLd={false} /> : null}
+    </LearnArticleView>
+  );
 }

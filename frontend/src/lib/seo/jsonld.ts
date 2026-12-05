@@ -1,6 +1,3 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (C) 2026 Inner Light
-
 import { site } from "@/shared/config/site";
 import { AUTHOR_ABOUT_PATH, AUTHOR_BIO, AUTHOR_NAME } from "@/shared/config/author";
 import {
@@ -533,6 +530,25 @@ export function transitCalendarJsonLd(datePublished: string): JsonLdNode {
       headline: "Planetary transit calendar 2026-2028",
       description,
       url: pageUrl("/astrology/transit-calendar"),
+      datePublished,
+      dateModified: datePublished,
+    }),
+  ]);
+}
+
+export function calendar2027JsonLd(datePublished: string): JsonLdNode {
+  const description =
+    "2027 planetary stations, new and full moons, eclipses, equinoxes, solstices, and festival dates with UTC, US Eastern, US Pacific, UK, and Australia Eastern times.";
+  return jsonLdDocument([
+    webApplicationJsonLd({
+      name: `${site.name} Astrology calendar 2027`,
+      url: pageUrl("/astrology/2027-calendar"),
+      description,
+    }),
+    articleJsonLd({
+      headline: "Astrology calendar 2027",
+      description,
+      url: pageUrl("/astrology/2027-calendar"),
       datePublished,
       dateModified: datePublished,
     }),

@@ -12,7 +12,7 @@
 #  * React-key leaks like /panchang:Panchang -> /panchang (301)
 #      Both are handled in workers/static-gateway (assets.run_worker_first patterns).
 
-# --- static redirects (58) ---
+# --- static redirects (61) ---
 /guides/maha-shivaratri /festivals 301
 /guides/maha-shivaratri/ /festivals 301
 /guides/holika-dahan /festivals 301
@@ -69,6 +69,9 @@
 /choghadiya/cities/ /panchang/choghadiya/cities 301
 /choghadiya /panchang/choghadiya 301
 /choghadiya/ /panchang/choghadiya 301
+/astrology/calendar-2027 /astrology/2027-calendar 301
+/astrology/calendar-2027/ /astrology/2027-calendar 301
+/astrology/calendar-2027.ics /astrology/2027-calendar.ics 301
 /astrology/panchang /panchang 301
 /astrology/panchang/ /panchang 301
 

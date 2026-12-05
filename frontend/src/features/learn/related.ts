@@ -1,6 +1,3 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (C) 2026 Inner Light
-
 import type { RelatedLink } from "@/features/content/components/RelatedLinks";
 
 export const BIRTH_CHART_RELATED: RelatedLink[] = [
@@ -29,6 +26,7 @@ export const WESTERN_CHART_RELATED: RelatedLink[] = [
 ];
 
 export const BLOG_RELATED: RelatedLink[] = [
+  { href: "/astrology/2027-calendar", label: "Astrology calendar 2027" },
   { href: "/astrology/transit-calendar", label: "Transit calendar 2026-2028" },
   { href: "/blog/how-to-read-a-panchang", label: "How to read a panchang" },
   { href: "/blog/mercury-retrograde-2026-full-calendar", label: "Mercury retrograde 2026" },
@@ -152,6 +150,7 @@ export const HOROSCOPE_RELATED: RelatedLink[] = [
 ];
 
 export const RETROGRADES_RELATED: RelatedLink[] = [
+  { href: "/astrology/2027-calendar", label: "Astrology calendar 2027" },
   { href: "/astrology/transit-calendar", label: "Transit calendar 2026-2028" },
   { href: "/blog/mercury-retrograde-2026-full-calendar", label: "Mercury retrograde 2026" },
   {

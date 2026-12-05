@@ -1,9 +1,5 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (C) 2026 Inner Light
-
 import fs from "node:fs";
 import path from "node:path";
-import { getContentRoot } from "@/shared/lib/contentRoot";
 
 export type SkyEventKind = "retrograde" | "moon" | "festival" | "eclipse" | "other";
 
@@ -35,7 +31,10 @@ export type SkyEventsFile = {
   events: SkyEvent[];
 };
 
-const DATA_PATH = path.join(getContentRoot(), "data", "sky-events.json");
+const DATA_PATH = path.join(process.cwd(), "data", "sky-events.json");
+
+export const CALENDAR_2027_PATH = "/astrology/2027-calendar";
+export const CALENDAR_2027_ICS_PATH = "/astrology/2027-calendar.ics";
 
 /**
  * Load data/sky-events.json. Missing or invalid file → empty list (home/calendar
@@ -81,7 +80,7 @@ export function skyEventHref(event: SkyEvent): string {
     case "eclipse":
     case "other":
     default:
-      return "/astrology/calendar-2027";
+      return CALENDAR_2027_PATH;
   }
 }
 
@@ -114,6 +113,36 @@ function toIcsUtcStamp(iso: string): string {
   return new Date(ms).toISOString().replace(/[-:]/g, "").replace(/\.\d{3}Z$/, "Z");
 }
 
+/** RFC 5545 content lines are capped at 75 octets; continuations start with a space. */
+function icsFold(line: string): string {
+  const parts: string[] = [];
+  let current = "";
+  let octets = 0;
+  for (const char of line) {
+    const size = Buffer.byteLength(char, "utf8");
+    const limit = parts.length === 0 ? 75 : 74;
+    if (octets + size > limit) {
+      parts.push(current);
+      current = "";
+      octets = 0;
+    }
+    current += char;
+    octets += size;
+  }
+  parts.push(current);
+  return parts.join("\r\n ");
+}
+
+/** Festival rows are civil dates stored as midnight UTC. */
+const ALL_DAY_START = /T00:00:00(\.000)?Z$/;
+
+/** ICS all-day DTEND is exclusive: the civil day after `iso`. */
+function icsNextDate(iso: string): string {
+  const next = new Date(`${iso.slice(0, 10)}T00:00:00Z`);
+  next.setUTCDate(next.getUTCDate() + 1);
+  return next.toISOString().slice(0, 10).replace(/-/g, "");
+}
+
 /** Build a multi-event ICS calendar from sky-events rows. */
 export function buildSkyEventsIcs(events: SkyEvent[], calendarName = "Inner Light Sky 2027"): string {
   const stamped = new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d{3}Z$/, "Z");
@@ -129,19 +158,24 @@ export function buildSkyEventsIcs(events: SkyEvent[], calendarName = "Inner Ligh
   for (const event of events) {
     const start = toIcsUtcStamp(event.startsAt);
     if (!start) continue;
-    const end = event.endsAt ? toIcsUtcStamp(event.endsAt) : start;
+    const allDay = event.kind === "festival" && ALL_DAY_START.test(event.startsAt);
+    const dtStart = allDay ? `DTSTART;VALUE=DATE:${start.slice(0, 8)}` : `DTSTART:${start}`;
+    const dtEnd = allDay
+      ? `DTEND;VALUE=DATE:${icsNextDate(event.endsAt ?? event.startsAt)}`
+      : `DTEND:${event.endsAt ? toIcsUtcStamp(event.endsAt) : start}`;
     lines.push(
       "BEGIN:VEVENT",
       `UID:${icsEscape(event.id)}@inner-light.live`,
       `DTSTAMP:${stamped}`,
-      `DTSTART:${start}`,
-      `DTEND:${end}`,
+      dtStart,
+      dtEnd,
       `SUMMARY:${icsEscape(event.title)}`,
       `DESCRIPTION:${icsEscape(event.summary)}`,
+      `URL:https://inner-light.live${skyEventHref(event)}`,
       "END:VEVENT",
     );
   }
 
   lines.push("END:VCALENDAR");
-  return `${lines.join("\r\n")}\r\n`;
+  return `${lines.map(icsFold).join("\r\n")}\r\n`;
 }

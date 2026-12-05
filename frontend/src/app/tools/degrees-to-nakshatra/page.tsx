@@ -1,12 +1,11 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (C) 2026 Inner Light
-
 import type { Metadata } from "next";
 
 import { CalculatorHero, ReservedExplainer } from "@/features/content/components/CalculatorLanding";
 import { EditorialSections } from "@/features/content/components/EditorialSections";
 import { FaqList } from "@/features/content/components/FaqList";
 import { RelatedLinks } from "@/features/content/components/RelatedLinks";
+import { CoreEnrichment } from "@/features/content/recoveryEnrichment/CoreEnrichment";
+import { DEGREES_TO_NAKSHATRA_ENRICHMENT } from "@/features/content/recoveryEnrichment/content/degreesToNakshatra";
 import {
   DEGREES_TO_NAKSHATRA_DESCRIPTION,
   DEGREES_TO_NAKSHATRA_EXPLAINER,
@@ -37,7 +36,7 @@ export default function DegreesToNakshatraPage() {
       url: pageUrl("/tools/degrees-to-nakshatra"),
       description: DEGREES_TO_NAKSHATRA_DESCRIPTION,
     }),
-    faqPageJsonLd(DEGREES_TO_NAKSHATRA_FAQS),
+    faqPageJsonLd([...DEGREES_TO_NAKSHATRA_FAQS, ...DEGREES_TO_NAKSHATRA_ENRICHMENT.faqs]),
   ]);
 
   return (
@@ -55,6 +54,7 @@ export default function DegreesToNakshatraPage() {
           exclude="/tools/degrees-to-nakshatra"
         />
       </DegreesToNakshatraView>
+      <CoreEnrichment content={DEGREES_TO_NAKSHATRA_ENRICHMENT} faqJsonLd={false} />
     </main>
   );
 }

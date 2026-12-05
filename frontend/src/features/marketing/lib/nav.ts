@@ -1,6 +1,3 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (C) 2026 Inner Light
-
 export type NavLink = {
   href: string;
   label: string;
@@ -63,6 +60,7 @@ export const HOROSCOPE_GROUPS: NavLink[][] = [
     { href: "/astrology/moon-phase", label: "Moon Phase" },
     { href: "/astrology/retrogrades-today", label: "Retrogrades Today" },
     { href: "/astrology/transit-calendar", label: "Transit calendar" },
+    { href: "/astrology/2027-calendar", label: "2027 calendar" },
   ],
   [
     { href: "/astrology/horoscope", label: "Today’s Horoscope" },
@@ -94,7 +92,8 @@ export function dailySectionActive(pathname: string): boolean {
     pathIsUnder(pathname, "/astrology/horoscope") ||
     pathIsUnder(pathname, "/astrology/moon-phase") ||
     pathIsUnder(pathname, "/astrology/retrogrades-today") ||
-    pathIsUnder(pathname, "/astrology/transit-calendar")
+    pathIsUnder(pathname, "/astrology/transit-calendar") ||
+    pathIsUnder(pathname, "/astrology/2027-calendar")
   );
 }
 
@@ -106,7 +105,8 @@ export function dailyLinkActive(pathname: string, href: string, hash = ""): bool
   if (
     base === "/astrology/moon-phase" ||
     base === "/astrology/retrogrades-today" ||
-    base === "/astrology/transit-calendar"
+    base === "/astrology/transit-calendar" ||
+    base === "/astrology/2027-calendar"
   ) {
     return pathIsUnder(pathname, base);
   }

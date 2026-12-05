@@ -1,6 +1,3 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (C) 2026 Inner Light
-
 import Link from "next/link";
 import type { ReactNode } from "react";
 
@@ -42,6 +39,8 @@ type AlmanacCityFrameProps = {
   jsonLd?: JsonLdNode;
   faq?: FaqItem[];
   placeSection?: ReactNode;
+  /** Recovery-core enrichment block, rendered after the city FAQ. */
+  enrichment?: ReactNode;
   children: ReactNode;
 };
 
@@ -55,6 +54,7 @@ export async function AlmanacCityFrame({
   jsonLd,
   faq,
   placeSection,
+  enrichment,
   children,
 }: AlmanacCityFrameProps) {
   const toolLabel = current === "panchang" ? "Panchang" : "Choghadiya";
@@ -153,6 +153,7 @@ export async function AlmanacCityFrame({
         <RelatedLinks title="Next steps" headingLevel={3} links={toolLinks} />
       </div>
       {faq && faq.length > 0 ? <FaqList heading="Today in this city" items={faq} /> : null}
+      {enrichment}
       <PageAd slot="lower" />
       <NearbyCities current={current} city={city} />
       <nav className="flex flex-col gap-2 border-t border-outline-variant pt-6 text-body-md">
