@@ -1,0 +1,30 @@
+name: Request frontend deploy
+
+# After code lands here, ask the private deploy workflow (which holds Cloudflare
+# and content-checkout secrets) to rebuild production from this commit + the
+# private content package. See docs/DEPLOY_SYNC.md.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "frontend/**"
+      - ".github/workflows/request-frontend-deploy.yml"
+  workflow_dispatch:
+
+jobs:
+  dispatch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: repository_dispatch to private deploy repo
+        env:
+          GH_TOKEN: ${{ secrets.DEPLOY_DISPATCH_TOKEN }}
+        run: |
+          if [ -z "${GH_TOKEN}" ]; then
+            echo "DEPLOY_DISPATCH_TOKEN not configured; skipping dispatch."
+            echo "Trigger deploy manually: gh workflow run deploy-static.yml -R inner-light-1/inner-light-frontend"
+            exit 0
+          fi
+          gh api repos/inner-light-1/inner-light-frontend/dispatches \
+            -f event_type=deploy-frontend \
+            -f 'client_payload[monorepo_sha]=${{ github.sha }}'
