@@ -1,0 +1,21 @@
+{
+  "meta": {
+    "source": "Lahiri calc-engine scan (DrikPanchangProvider), 9 reference cities, 2026",
+    "note": "SAMPLE: production file lives in the private content package.",
+    "ayanamsha": "lahiri",
+    "engine": "inner-light-calc-engine DrikPanchangProvider",
+    "cities": [
+      "delhi",
+      "london",
+      "new-york",
+      "los-angeles",
+      "dubai",
+      "singapore",
+      "sydney",
+      "port-of-spain",
+      "suva"
+    ],
+    "window_pad_days": 3,
+    "london_karwa_chauth": "civil_date set to Delhi 2026-10-29; noting_tithi_ends_before_moonrise=true"
+  }
+}

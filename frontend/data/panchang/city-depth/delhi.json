@@ -1,0 +1,13 @@
+{
+  "timezone": "Sample Delhi depth timezone.",
+  "sunriseSunset": "Sample Delhi depth sunriseSunset.",
+  "rahuKaal": "Sample Delhi depth rahuKaal.",
+  "choghadiya": "Sample Delhi depth choghadiya.",
+  "howToUse": "Sample Delhi depth howToUse.",
+  "faq": [
+    {
+      "q": "Is this the production city guide?",
+      "a": "No. This is sample text shipped with the public AGPL source so the site builds without the private editorial content. Production replaces it with the Inner Light content package before each build."
+    }
+  ]
+}

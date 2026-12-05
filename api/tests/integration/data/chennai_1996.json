@@ -1,0 +1,11 @@
+{
+  "source": "inner-light-calc-engine/tests/services/test_pyhora.py — 1996-12-07 10:00 UTC at 13.08N 80.27E (Chennai). Real lagna ~19.107° (jyotish_api 19.106813°); Moon in Swati; first mahadasha Rahu. Lagna sign Aries and nakshatra Bharani follow from that longitude (Ashwini 0–13.333°, Bharani 13.333–26.667°). Public request uses IST 15:30 (UTC+5:30) with city/country so geocoding and timezone resolution are part of the path.",
+  "birth_date": "1996-12-07",
+  "birth_time": "15:30:00",
+  "place": { "city": "Chennai", "country": "India" },
+  "expected": {
+    "lagna": { "sign": "Aries", "nakshatra": "Bharani", "longitude": 19.107 },
+    "moon_nakshatra": "Swati",
+    "dasha_lord": "Rahu"
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "sunHouse": {
+    "1": {
+      "headline": "Sample month meta sunHouse 1 headline.",
+      "text": "Sample month meta sunHouse 1 text."
+    },
+    "2": {
+      "headline": "Sample month meta sunHouse 2 headline.",
+      "text": "Sample month meta sunHouse 2 text."
+    },
+    "3": {
+      "headline": "Sample month meta sunHouse 3 headline.",
+      "text": "Sample month meta sunHouse 3 text."
+    },
+    "4": {
+      "headline": "Sample month meta sunHouse 4 headline.",
+      "text": "Sample month meta sunHouse 4 text."
+    },
+    "5": {
+      "headline": "Sample month meta sunHouse 5 headline.",
+      "text": "Sample month meta sunHouse 5 text."
+    },
+    "6": {
+      "headline": "Sample month meta sunHouse 6 headline.",
+      "text": "Sample month meta sunHouse 6 text."
+    },
+    "7": {
+      "headline": "Sample month meta sunHouse 7 headline.",
+      "text": "Sample month meta sunHouse 7 text."
+    },
+    "8": {
+      "headline": "Sample month meta sunHouse 8 headline.",
+      "text": "Sample month meta sunHouse 8 text."
+    },
+    "9": {
+      "headline": "Sample month meta sunHouse 9 headline.",
+      "text": "Sample month meta sunHouse 9 text."
+    },
+    "10": {
+      "headline": "Sample month meta sunHouse 10 headline.",
+      "text": "Sample month meta sunHouse 10 text."
+    },
+    "11": {
+      "headline": "Sample month meta sunHouse 11 headline.",
+      "text": "Sample month meta sunHouse 11 text."
+    },
+    "12": {
+      "headline": "Sample month meta sunHouse 12 headline.",
+      "text": "Sample month meta sunHouse 12 text."
+    }
+  },
+  "newMoonHouse": {
+    "1": "Sample month meta newMoonHouse 1.",
+    "2": "Sample month meta newMoonHouse 2.",
+    "3": "Sample month meta newMoonHouse 3.",
+    "4": "Sample month meta newMoonHouse 4.",
+    "5": "Sample month meta newMoonHouse 5.",
+    "6": "Sample month meta newMoonHouse 6.",
+    "7": "Sample month meta newMoonHouse 7.",
+    "8": "Sample month meta newMoonHouse 8.",
+    "9": "Sample month meta newMoonHouse 9.",
+    "10": "Sample month meta newMoonHouse 10.",
+    "11": "Sample month meta newMoonHouse 11.",
+    "12": "Sample month meta newMoonHouse 12."
+  },
+  "fullMoonHouse": {
+    "1": "Sample month meta fullMoonHouse 1.",
+    "2": "Sample month meta fullMoonHouse 2.",
+    "3": "Sample month meta fullMoonHouse 3.",
+    "4": "Sample month meta fullMoonHouse 4.",
+    "5": "Sample month meta fullMoonHouse 5.",
+    "6": "Sample month meta fullMoonHouse 6.",
+    "7": "Sample month meta fullMoonHouse 7.",
+    "8": "Sample month meta fullMoonHouse 8.",
+    "9": "Sample month meta fullMoonHouse 9.",
+    "10": "Sample month meta fullMoonHouse 10.",
+    "11": "Sample month meta fullMoonHouse 11.",
+    "12": "Sample month meta fullMoonHouse 12."
+  }
+}

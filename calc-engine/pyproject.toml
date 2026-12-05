@@ -1,0 +1,87 @@
+[project]
+name = "inner-light-calc-engine"
+version = "0.1.0"
+description = "Internal REST API wrapping AGPL astrology calculation libraries"
+authors = [{ name = "Inner Light", email = "aanukul@inner-light.live" }]
+license = "AGPL-3.0-or-later"
+requires-python = ">=3.11,<4"
+dependencies = [
+    "fastapi (>=0.115.0,<0.116.0)",
+    "uvicorn[standard] (>=0.32.0,<0.33.0)",
+    "pydantic (>=2.10.0,<3.0.0)",
+    "pydantic-settings (>=2.6.0,<3.0.0)",
+    "pysweph (>=2.10.3,<3.0.0)",
+    "kerykeion (>=4.0.0,<5.0.0)",
+    "PyJHora (>=4.0.0,<5.0.0)",
+    "drik-panchanga (>=0.1.0,<0.2.0)",  # pip-installable; import name is panchanga
+    "tzdata (>=2026.3,<2027.0)",
+    "numpy (>=1.26,<2.3)",
+    "geocoder (>=1.38.1,<2.0.0)",
+    "timezonefinder (>=8.3.0,<9.0.0)",
+    "geopy (>=2.5.0,<3.0.0)",
+    "python-dateutil (>=2.9.0.post0,<3.0.0)",
+]
+
+[tool.poetry]
+package-mode = false
+packages = [{ include = "app" }, { include = "vendor" }]
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^8.3.0"
+httpx = "^0.28.0"
+ruff = "^0.8.0"
+mypy = "^1.13.0"
+pre-commit = "^4.0.0"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["app", "tests"]
+extend-exclude = ["vendor"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["app", "tests", "vendor"]
+
+[tool.ruff.format]
+quote-style = "double"
+
+[tool.ruff.lint.per-file-ignores]
+"tests/conftest.py" = ["E402"]
+
+[tool.mypy]
+python_version = "3.11"
+files = ["app"]
+plugins = ["pydantic.mypy"]
+warn_unused_ignores = true
+warn_redundant_casts = true
+warn_unreachable = true
+disallow_untyped_defs = true
+no_implicit_optional = true
+check_untyped_defs = true
+
+[[tool.mypy.overrides]]
+module = [
+    "swisseph",
+    "kerykeion",
+    "kerykeion.*",
+    "jhora",
+    "jhora.*",
+    "panchanga",
+    "vendor.*",
+]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q -m 'not sweep'"
+markers = [
+    "sweep: one panchang request per catalogue city per day (2026-10-24 through 2027-12-31)",
+]

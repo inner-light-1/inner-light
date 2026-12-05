@@ -1,0 +1,1466 @@
+{
+  "aries": {
+    "1": {
+      "p1": "Sample p1 text for aries house 1.",
+      "p2": "Sample p2 text for aries house 1.",
+      "love": "Sample love text for aries house 1.",
+      "work": "Sample work text for aries house 1.",
+      "money": "Sample money text for aries house 1.",
+      "health": "Sample health text for aries house 1.",
+      "do": "Sample do text for aries house 1.",
+      "avoid": "Sample avoid text for aries house 1."
+    },
+    "2": {
+      "p1": "Sample p1 text for aries house 2.",
+      "p2": "Sample p2 text for aries house 2.",
+      "love": "Sample love text for aries house 2.",
+      "work": "Sample work text for aries house 2.",
+      "money": "Sample money text for aries house 2.",
+      "health": "Sample health text for aries house 2.",
+      "do": "Sample do text for aries house 2.",
+      "avoid": "Sample avoid text for aries house 2."
+    },
+    "3": {
+      "p1": "Sample p1 text for aries house 3.",
+      "p2": "Sample p2 text for aries house 3.",
+      "love": "Sample love text for aries house 3.",
+      "work": "Sample work text for aries house 3.",
+      "money": "Sample money text for aries house 3.",
+      "health": "Sample health text for aries house 3.",
+      "do": "Sample do text for aries house 3.",
+      "avoid": "Sample avoid text for aries house 3."
+    },
+    "4": {
+      "p1": "Sample p1 text for aries house 4.",
+      "p2": "Sample p2 text for aries house 4.",
+      "love": "Sample love text for aries house 4.",
+      "work": "Sample work text for aries house 4.",
+      "money": "Sample money text for aries house 4.",
+      "health": "Sample health text for aries house 4.",
+      "do": "Sample do text for aries house 4.",
+      "avoid": "Sample avoid text for aries house 4."
+    },
+    "5": {
+      "p1": "Sample p1 text for aries house 5.",
+      "p2": "Sample p2 text for aries house 5.",
+      "love": "Sample love text for aries house 5.",
+      "work": "Sample work text for aries house 5.",
+      "money": "Sample money text for aries house 5.",
+      "health": "Sample health text for aries house 5.",
+      "do": "Sample do text for aries house 5.",
+      "avoid": "Sample avoid text for aries house 5."
+    },
+    "6": {
+      "p1": "Sample p1 text for aries house 6.",
+      "p2": "Sample p2 text for aries house 6.",
+      "love": "Sample love text for aries house 6.",
+      "work": "Sample work text for aries house 6.",
+      "money": "Sample money text for aries house 6.",
+      "health": "Sample health text for aries house 6.",
+      "do": "Sample do text for aries house 6.",
+      "avoid": "Sample avoid text for aries house 6."
+    },
+    "7": {
+      "p1": "Sample p1 text for aries house 7.",
+      "p2": "Sample p2 text for aries house 7.",
+      "love": "Sample love text for aries house 7.",
+      "work": "Sample work text for aries house 7.",
+      "money": "Sample money text for aries house 7.",
+      "health": "Sample health text for aries house 7.",
+      "do": "Sample do text for aries house 7.",
+      "avoid": "Sample avoid text for aries house 7."
+    },
+    "8": {
+      "p1": "Sample p1 text for aries house 8.",
+      "p2": "Sample p2 text for aries house 8.",
+      "love": "Sample love text for aries house 8.",
+      "work": "Sample work text for aries house 8.",
+      "money": "Sample money text for aries house 8.",
+      "health": "Sample health text for aries house 8.",
+      "do": "Sample do text for aries house 8.",
+      "avoid": "Sample avoid text for aries house 8."
+    },
+    "9": {
+      "p1": "Sample p1 text for aries house 9.",
+      "p2": "Sample p2 text for aries house 9.",
+      "love": "Sample love text for aries house 9.",
+      "work": "Sample work text for aries house 9.",
+      "money": "Sample money text for aries house 9.",
+      "health": "Sample health text for aries house 9.",
+      "do": "Sample do text for aries house 9.",
+      "avoid": "Sample avoid text for aries house 9."
+    },
+    "10": {
+      "p1": "Sample p1 text for aries house 10.",
+      "p2": "Sample p2 text for aries house 10.",
+      "love": "Sample love text for aries house 10.",
+      "work": "Sample work text for aries house 10.",
+      "money": "Sample money text for aries house 10.",
+      "health": "Sample health text for aries house 10.",
+      "do": "Sample do text for aries house 10.",
+      "avoid": "Sample avoid text for aries house 10."
+    },
+    "11": {
+      "p1": "Sample p1 text for aries house 11.",
+      "p2": "Sample p2 text for aries house 11.",
+      "love": "Sample love text for aries house 11.",
+      "work": "Sample work text for aries house 11.",
+      "money": "Sample money text for aries house 11.",
+      "health": "Sample health text for aries house 11.",
+      "do": "Sample do text for aries house 11.",
+      "avoid": "Sample avoid text for aries house 11."
+    },
+    "12": {
+      "p1": "Sample p1 text for aries house 12.",
+      "p2": "Sample p2 text for aries house 12.",
+      "love": "Sample love text for aries house 12.",
+      "work": "Sample work text for aries house 12.",
+      "money": "Sample money text for aries house 12.",
+      "health": "Sample health text for aries house 12.",
+      "do": "Sample do text for aries house 12.",
+      "avoid": "Sample avoid text for aries house 12."
+    }
+  },
+  "taurus": {
+    "1": {
+      "p1": "Sample p1 text for taurus house 1.",
+      "p2": "Sample p2 text for taurus house 1.",
+      "love": "Sample love text for taurus house 1.",
+      "work": "Sample work text for taurus house 1.",
+      "money": "Sample money text for taurus house 1.",
+      "health": "Sample health text for taurus house 1.",
+      "do": "Sample do text for taurus house 1.",
+      "avoid": "Sample avoid text for taurus house 1."
+    },
+    "2": {
+      "p1": "Sample p1 text for taurus house 2.",
+      "p2": "Sample p2 text for taurus house 2.",
+      "love": "Sample love text for taurus house 2.",
+      "work": "Sample work text for taurus house 2.",
+      "money": "Sample money text for taurus house 2.",
+      "health": "Sample health text for taurus house 2.",
+      "do": "Sample do text for taurus house 2.",
+      "avoid": "Sample avoid text for taurus house 2."
+    },
+    "3": {
+      "p1": "Sample p1 text for taurus house 3.",
+      "p2": "Sample p2 text for taurus house 3.",
+      "love": "Sample love text for taurus house 3.",
+      "work": "Sample work text for taurus house 3.",
+      "money": "Sample money text for taurus house 3.",
+      "health": "Sample health text for taurus house 3.",
+      "do": "Sample do text for taurus house 3.",
+      "avoid": "Sample avoid text for taurus house 3."
+    },
+    "4": {
+      "p1": "Sample p1 text for taurus house 4.",
+      "p2": "Sample p2 text for taurus house 4.",
+      "love": "Sample love text for taurus house 4.",
+      "work": "Sample work text for taurus house 4.",
+      "money": "Sample money text for taurus house 4.",
+      "health": "Sample health text for taurus house 4.",
+      "do": "Sample do text for taurus house 4.",
+      "avoid": "Sample avoid text for taurus house 4."
+    },
+    "5": {
+      "p1": "Sample p1 text for taurus house 5.",
+      "p2": "Sample p2 text for taurus house 5.",
+      "love": "Sample love text for taurus house 5.",
+      "work": "Sample work text for taurus house 5.",
+      "money": "Sample money text for taurus house 5.",
+      "health": "Sample health text for taurus house 5.",
+      "do": "Sample do text for taurus house 5.",
+      "avoid": "Sample avoid text for taurus house 5."
+    },
+    "6": {
+      "p1": "Sample p1 text for taurus house 6.",
+      "p2": "Sample p2 text for taurus house 6.",
+      "love": "Sample love text for taurus house 6.",
+      "work": "Sample work text for taurus house 6.",
+      "money": "Sample money text for taurus house 6.",
+      "health": "Sample health text for taurus house 6.",
+      "do": "Sample do text for taurus house 6.",
+      "avoid": "Sample avoid text for taurus house 6."
+    },
+    "7": {
+      "p1": "Sample p1 text for taurus house 7.",
+      "p2": "Sample p2 text for taurus house 7.",
+      "love": "Sample love text for taurus house 7.",
+      "work": "Sample work text for taurus house 7.",
+      "money": "Sample money text for taurus house 7.",
+      "health": "Sample health text for taurus house 7.",
+      "do": "Sample do text for taurus house 7.",
+      "avoid": "Sample avoid text for taurus house 7."
+    },
+    "8": {
+      "p1": "Sample p1 text for taurus house 8.",
+      "p2": "Sample p2 text for taurus house 8.",
+      "love": "Sample love text for taurus house 8.",
+      "work": "Sample work text for taurus house 8.",
+      "money": "Sample money text for taurus house 8.",
+      "health": "Sample health text for taurus house 8.",
+      "do": "Sample do text for taurus house 8.",
+      "avoid": "Sample avoid text for taurus house 8."
+    },
+    "9": {
+      "p1": "Sample p1 text for taurus house 9.",
+      "p2": "Sample p2 text for taurus house 9.",
+      "love": "Sample love text for taurus house 9.",
+      "work": "Sample work text for taurus house 9.",
+      "money": "Sample money text for taurus house 9.",
+      "health": "Sample health text for taurus house 9.",
+      "do": "Sample do text for taurus house 9.",
+      "avoid": "Sample avoid text for taurus house 9."
+    },
+    "10": {
+      "p1": "Sample p1 text for taurus house 10.",
+      "p2": "Sample p2 text for taurus house 10.",
+      "love": "Sample love text for taurus house 10.",
+      "work": "Sample work text for taurus house 10.",
+      "money": "Sample money text for taurus house 10.",
+      "health": "Sample health text for taurus house 10.",
+      "do": "Sample do text for taurus house 10.",
+      "avoid": "Sample avoid text for taurus house 10."
+    },
+    "11": {
+      "p1": "Sample p1 text for taurus house 11.",
+      "p2": "Sample p2 text for taurus house 11.",
+      "love": "Sample love text for taurus house 11.",
+      "work": "Sample work text for taurus house 11.",
+      "money": "Sample money text for taurus house 11.",
+      "health": "Sample health text for taurus house 11.",
+      "do": "Sample do text for taurus house 11.",
+      "avoid": "Sample avoid text for taurus house 11."
+    },
+    "12": {
+      "p1": "Sample p1 text for taurus house 12.",
+      "p2": "Sample p2 text for taurus house 12.",
+      "love": "Sample love text for taurus house 12.",
+      "work": "Sample work text for taurus house 12.",
+      "money": "Sample money text for taurus house 12.",
+      "health": "Sample health text for taurus house 12.",
+      "do": "Sample do text for taurus house 12.",
+      "avoid": "Sample avoid text for taurus house 12."
+    }
+  },
+  "gemini": {
+    "1": {
+      "p1": "Sample p1 text for gemini house 1.",
+      "p2": "Sample p2 text for gemini house 1.",
+      "love": "Sample love text for gemini house 1.",
+      "work": "Sample work text for gemini house 1.",
+      "money": "Sample money text for gemini house 1.",
+      "health": "Sample health text for gemini house 1.",
+      "do": "Sample do text for gemini house 1.",
+      "avoid": "Sample avoid text for gemini house 1."
+    },
+    "2": {
+      "p1": "Sample p1 text for gemini house 2.",
+      "p2": "Sample p2 text for gemini house 2.",
+      "love": "Sample love text for gemini house 2.",
+      "work": "Sample work text for gemini house 2.",
+      "money": "Sample money text for gemini house 2.",
+      "health": "Sample health text for gemini house 2.",
+      "do": "Sample do text for gemini house 2.",
+      "avoid": "Sample avoid text for gemini house 2."
+    },
+    "3": {
+      "p1": "Sample p1 text for gemini house 3.",
+      "p2": "Sample p2 text for gemini house 3.",
+      "love": "Sample love text for gemini house 3.",
+      "work": "Sample work text for gemini house 3.",
+      "money": "Sample money text for gemini house 3.",
+      "health": "Sample health text for gemini house 3.",
+      "do": "Sample do text for gemini house 3.",
+      "avoid": "Sample avoid text for gemini house 3."
+    },
+    "4": {
+      "p1": "Sample p1 text for gemini house 4.",
+      "p2": "Sample p2 text for gemini house 4.",
+      "love": "Sample love text for gemini house 4.",
+      "work": "Sample work text for gemini house 4.",
+      "money": "Sample money text for gemini house 4.",
+      "health": "Sample health text for gemini house 4.",
+      "do": "Sample do text for gemini house 4.",
+      "avoid": "Sample avoid text for gemini house 4."
+    },
+    "5": {
+      "p1": "Sample p1 text for gemini house 5.",
+      "p2": "Sample p2 text for gemini house 5.",
+      "love": "Sample love text for gemini house 5.",
+      "work": "Sample work text for gemini house 5.",
+      "money": "Sample money text for gemini house 5.",
+      "health": "Sample health text for gemini house 5.",
+      "do": "Sample do text for gemini house 5.",
+      "avoid": "Sample avoid text for gemini house 5."
+    },
+    "6": {
+      "p1": "Sample p1 text for gemini house 6.",
+      "p2": "Sample p2 text for gemini house 6.",
+      "love": "Sample love text for gemini house 6.",
+      "work": "Sample work text for gemini house 6.",
+      "money": "Sample money text for gemini house 6.",
+      "health": "Sample health text for gemini house 6.",
+      "do": "Sample do text for gemini house 6.",
+      "avoid": "Sample avoid text for gemini house 6."
+    },
+    "7": {
+      "p1": "Sample p1 text for gemini house 7.",
+      "p2": "Sample p2 text for gemini house 7.",
+      "love": "Sample love text for gemini house 7.",
+      "work": "Sample work text for gemini house 7.",
+      "money": "Sample money text for gemini house 7.",
+      "health": "Sample health text for gemini house 7.",
+      "do": "Sample do text for gemini house 7.",
+      "avoid": "Sample avoid text for gemini house 7."
+    },
+    "8": {
+      "p1": "Sample p1 text for gemini house 8.",
+      "p2": "Sample p2 text for gemini house 8.",
+      "love": "Sample love text for gemini house 8.",
+      "work": "Sample work text for gemini house 8.",
+      "money": "Sample money text for gemini house 8.",
+      "health": "Sample health text for gemini house 8.",
+      "do": "Sample do text for gemini house 8.",
+      "avoid": "Sample avoid text for gemini house 8."
+    },
+    "9": {
+      "p1": "Sample p1 text for gemini house 9.",
+      "p2": "Sample p2 text for gemini house 9.",
+      "love": "Sample love text for gemini house 9.",
+      "work": "Sample work text for gemini house 9.",
+      "money": "Sample money text for gemini house 9.",
+      "health": "Sample health text for gemini house 9.",
+      "do": "Sample do text for gemini house 9.",
+      "avoid": "Sample avoid text for gemini house 9."
+    },
+    "10": {
+      "p1": "Sample p1 text for gemini house 10.",
+      "p2": "Sample p2 text for gemini house 10.",
+      "love": "Sample love text for gemini house 10.",
+      "work": "Sample work text for gemini house 10.",
+      "money": "Sample money text for gemini house 10.",
+      "health": "Sample health text for gemini house 10.",
+      "do": "Sample do text for gemini house 10.",
+      "avoid": "Sample avoid text for gemini house 10."
+    },
+    "11": {
+      "p1": "Sample p1 text for gemini house 11.",
+      "p2": "Sample p2 text for gemini house 11.",
+      "love": "Sample love text for gemini house 11.",
+      "work": "Sample work text for gemini house 11.",
+      "money": "Sample money text for gemini house 11.",
+      "health": "Sample health text for gemini house 11.",
+      "do": "Sample do text for gemini house 11.",
+      "avoid": "Sample avoid text for gemini house 11."
+    },
+    "12": {
+      "p1": "Sample p1 text for gemini house 12.",
+      "p2": "Sample p2 text for gemini house 12.",
+      "love": "Sample love text for gemini house 12.",
+      "work": "Sample work text for gemini house 12.",
+      "money": "Sample money text for gemini house 12.",
+      "health": "Sample health text for gemini house 12.",
+      "do": "Sample do text for gemini house 12.",
+      "avoid": "Sample avoid text for gemini house 12."
+    }
+  },
+  "cancer": {
+    "1": {
+      "p1": "Sample p1 text for cancer house 1.",
+      "p2": "Sample p2 text for cancer house 1.",
+      "love": "Sample love text for cancer house 1.",
+      "work": "Sample work text for cancer house 1.",
+      "money": "Sample money text for cancer house 1.",
+      "health": "Sample health text for cancer house 1.",
+      "do": "Sample do text for cancer house 1.",
+      "avoid": "Sample avoid text for cancer house 1."
+    },
+    "2": {
+      "p1": "Sample p1 text for cancer house 2.",
+      "p2": "Sample p2 text for cancer house 2.",
+      "love": "Sample love text for cancer house 2.",
+      "work": "Sample work text for cancer house 2.",
+      "money": "Sample money text for cancer house 2.",
+      "health": "Sample health text for cancer house 2.",
+      "do": "Sample do text for cancer house 2.",
+      "avoid": "Sample avoid text for cancer house 2."
+    },
+    "3": {
+      "p1": "Sample p1 text for cancer house 3.",
+      "p2": "Sample p2 text for cancer house 3.",
+      "love": "Sample love text for cancer house 3.",
+      "work": "Sample work text for cancer house 3.",
+      "money": "Sample money text for cancer house 3.",
+      "health": "Sample health text for cancer house 3.",
+      "do": "Sample do text for cancer house 3.",
+      "avoid": "Sample avoid text for cancer house 3."
+    },
+    "4": {
+      "p1": "Sample p1 text for cancer house 4.",
+      "p2": "Sample p2 text for cancer house 4.",
+      "love": "Sample love text for cancer house 4.",
+      "work": "Sample work text for cancer house 4.",
+      "money": "Sample money text for cancer house 4.",
+      "health": "Sample health text for cancer house 4.",
+      "do": "Sample do text for cancer house 4.",
+      "avoid": "Sample avoid text for cancer house 4."
+    },
+    "5": {
+      "p1": "Sample p1 text for cancer house 5.",
+      "p2": "Sample p2 text for cancer house 5.",
+      "love": "Sample love text for cancer house 5.",
+      "work": "Sample work text for cancer house 5.",
+      "money": "Sample money text for cancer house 5.",
+      "health": "Sample health text for cancer house 5.",
+      "do": "Sample do text for cancer house 5.",
+      "avoid": "Sample avoid text for cancer house 5."
+    },
+    "6": {
+      "p1": "Sample p1 text for cancer house 6.",
+      "p2": "Sample p2 text for cancer house 6.",
+      "love": "Sample love text for cancer house 6.",
+      "work": "Sample work text for cancer house 6.",
+      "money": "Sample money text for cancer house 6.",
+      "health": "Sample health text for cancer house 6.",
+      "do": "Sample do text for cancer house 6.",
+      "avoid": "Sample avoid text for cancer house 6."
+    },
+    "7": {
+      "p1": "Sample p1 text for cancer house 7.",
+      "p2": "Sample p2 text for cancer house 7.",
+      "love": "Sample love text for cancer house 7.",
+      "work": "Sample work text for cancer house 7.",
+      "money": "Sample money text for cancer house 7.",
+      "health": "Sample health text for cancer house 7.",
+      "do": "Sample do text for cancer house 7.",
+      "avoid": "Sample avoid text for cancer house 7."
+    },
+    "8": {
+      "p1": "Sample p1 text for cancer house 8.",
+      "p2": "Sample p2 text for cancer house 8.",
+      "love": "Sample love text for cancer house 8.",
+      "work": "Sample work text for cancer house 8.",
+      "money": "Sample money text for cancer house 8.",
+      "health": "Sample health text for cancer house 8.",
+      "do": "Sample do text for cancer house 8.",
+      "avoid": "Sample avoid text for cancer house 8."
+    },
+    "9": {
+      "p1": "Sample p1 text for cancer house 9.",
+      "p2": "Sample p2 text for cancer house 9.",
+      "love": "Sample love text for cancer house 9.",
+      "work": "Sample work text for cancer house 9.",
+      "money": "Sample money text for cancer house 9.",
+      "health": "Sample health text for cancer house 9.",
+      "do": "Sample do text for cancer house 9.",
+      "avoid": "Sample avoid text for cancer house 9."
+    },
+    "10": {
+      "p1": "Sample p1 text for cancer house 10.",
+      "p2": "Sample p2 text for cancer house 10.",
+      "love": "Sample love text for cancer house 10.",
+      "work": "Sample work text for cancer house 10.",
+      "money": "Sample money text for cancer house 10.",
+      "health": "Sample health text for cancer house 10.",
+      "do": "Sample do text for cancer house 10.",
+      "avoid": "Sample avoid text for cancer house 10."
+    },
+    "11": {
+      "p1": "Sample p1 text for cancer house 11.",
+      "p2": "Sample p2 text for cancer house 11.",
+      "love": "Sample love text for cancer house 11.",
+      "work": "Sample work text for cancer house 11.",
+      "money": "Sample money text for cancer house 11.",
+      "health": "Sample health text for cancer house 11.",
+      "do": "Sample do text for cancer house 11.",
+      "avoid": "Sample avoid text for cancer house 11."
+    },
+    "12": {
+      "p1": "Sample p1 text for cancer house 12.",
+      "p2": "Sample p2 text for cancer house 12.",
+      "love": "Sample love text for cancer house 12.",
+      "work": "Sample work text for cancer house 12.",
+      "money": "Sample money text for cancer house 12.",
+      "health": "Sample health text for cancer house 12.",
+      "do": "Sample do text for cancer house 12.",
+      "avoid": "Sample avoid text for cancer house 12."
+    }
+  },
+  "leo": {
+    "1": {
+      "p1": "Sample p1 text for leo house 1.",
+      "p2": "Sample p2 text for leo house 1.",
+      "love": "Sample love text for leo house 1.",
+      "work": "Sample work text for leo house 1.",
+      "money": "Sample money text for leo house 1.",
+      "health": "Sample health text for leo house 1.",
+      "do": "Sample do text for leo house 1.",
+      "avoid": "Sample avoid text for leo house 1."
+    },
+    "2": {
+      "p1": "Sample p1 text for leo house 2.",
+      "p2": "Sample p2 text for leo house 2.",
+      "love": "Sample love text for leo house 2.",
+      "work": "Sample work text for leo house 2.",
+      "money": "Sample money text for leo house 2.",
+      "health": "Sample health text for leo house 2.",
+      "do": "Sample do text for leo house 2.",
+      "avoid": "Sample avoid text for leo house 2."
+    },
+    "3": {
+      "p1": "Sample p1 text for leo house 3.",
+      "p2": "Sample p2 text for leo house 3.",
+      "love": "Sample love text for leo house 3.",
+      "work": "Sample work text for leo house 3.",
+      "money": "Sample money text for leo house 3.",
+      "health": "Sample health text for leo house 3.",
+      "do": "Sample do text for leo house 3.",
+      "avoid": "Sample avoid text for leo house 3."
+    },
+    "4": {
+      "p1": "Sample p1 text for leo house 4.",
+      "p2": "Sample p2 text for leo house 4.",
+      "love": "Sample love text for leo house 4.",
+      "work": "Sample work text for leo house 4.",
+      "money": "Sample money text for leo house 4.",
+      "health": "Sample health text for leo house 4.",
+      "do": "Sample do text for leo house 4.",
+      "avoid": "Sample avoid text for leo house 4."
+    },
+    "5": {
+      "p1": "Sample p1 text for leo house 5.",
+      "p2": "Sample p2 text for leo house 5.",
+      "love": "Sample love text for leo house 5.",
+      "work": "Sample work text for leo house 5.",
+      "money": "Sample money text for leo house 5.",
+      "health": "Sample health text for leo house 5.",
+      "do": "Sample do text for leo house 5.",
+      "avoid": "Sample avoid text for leo house 5."
+    },
+    "6": {
+      "p1": "Sample p1 text for leo house 6.",
+      "p2": "Sample p2 text for leo house 6.",
+      "love": "Sample love text for leo house 6.",
+      "work": "Sample work text for leo house 6.",
+      "money": "Sample money text for leo house 6.",
+      "health": "Sample health text for leo house 6.",
+      "do": "Sample do text for leo house 6.",
+      "avoid": "Sample avoid text for leo house 6."
+    },
+    "7": {
+      "p1": "Sample p1 text for leo house 7.",
+      "p2": "Sample p2 text for leo house 7.",
+      "love": "Sample love text for leo house 7.",
+      "work": "Sample work text for leo house 7.",
+      "money": "Sample money text for leo house 7.",
+      "health": "Sample health text for leo house 7.",
+      "do": "Sample do text for leo house 7.",
+      "avoid": "Sample avoid text for leo house 7."
+    },
+    "8": {
+      "p1": "Sample p1 text for leo house 8.",
+      "p2": "Sample p2 text for leo house 8.",
+      "love": "Sample love text for leo house 8.",
+      "work": "Sample work text for leo house 8.",
+      "money": "Sample money text for leo house 8.",
+      "health": "Sample health text for leo house 8.",
+      "do": "Sample do text for leo house 8.",
+      "avoid": "Sample avoid text for leo house 8."
+    },
+    "9": {
+      "p1": "Sample p1 text for leo house 9.",
+      "p2": "Sample p2 text for leo house 9.",
+      "love": "Sample love text for leo house 9.",
+      "work": "Sample work text for leo house 9.",
+      "money": "Sample money text for leo house 9.",
+      "health": "Sample health text for leo house 9.",
+      "do": "Sample do text for leo house 9.",
+      "avoid": "Sample avoid text for leo house 9."
+    },
+    "10": {
+      "p1": "Sample p1 text for leo house 10.",
+      "p2": "Sample p2 text for leo house 10.",
+      "love": "Sample love text for leo house 10.",
+      "work": "Sample work text for leo house 10.",
+      "money": "Sample money text for leo house 10.",
+      "health": "Sample health text for leo house 10.",
+      "do": "Sample do text for leo house 10.",
+      "avoid": "Sample avoid text for leo house 10."
+    },
+    "11": {
+      "p1": "Sample p1 text for leo house 11.",
+      "p2": "Sample p2 text for leo house 11.",
+      "love": "Sample love text for leo house 11.",
+      "work": "Sample work text for leo house 11.",
+      "money": "Sample money text for leo house 11.",
+      "health": "Sample health text for leo house 11.",
+      "do": "Sample do text for leo house 11.",
+      "avoid": "Sample avoid text for leo house 11."
+    },
+    "12": {
+      "p1": "Sample p1 text for leo house 12.",
+      "p2": "Sample p2 text for leo house 12.",
+      "love": "Sample love text for leo house 12.",
+      "work": "Sample work text for leo house 12.",
+      "money": "Sample money text for leo house 12.",
+      "health": "Sample health text for leo house 12.",
+      "do": "Sample do text for leo house 12.",
+      "avoid": "Sample avoid text for leo house 12."
+    }
+  },
+  "virgo": {
+    "1": {
+      "p1": "Sample p1 text for virgo house 1.",
+      "p2": "Sample p2 text for virgo house 1.",
+      "love": "Sample love text for virgo house 1.",
+      "work": "Sample work text for virgo house 1.",
+      "money": "Sample money text for virgo house 1.",
+      "health": "Sample health text for virgo house 1.",
+      "do": "Sample do text for virgo house 1.",
+      "avoid": "Sample avoid text for virgo house 1."
+    },
+    "2": {
+      "p1": "Sample p1 text for virgo house 2.",
+      "p2": "Sample p2 text for virgo house 2.",
+      "love": "Sample love text for virgo house 2.",
+      "work": "Sample work text for virgo house 2.",
+      "money": "Sample money text for virgo house 2.",
+      "health": "Sample health text for virgo house 2.",
+      "do": "Sample do text for virgo house 2.",
+      "avoid": "Sample avoid text for virgo house 2."
+    },
+    "3": {
+      "p1": "Sample p1 text for virgo house 3.",
+      "p2": "Sample p2 text for virgo house 3.",
+      "love": "Sample love text for virgo house 3.",
+      "work": "Sample work text for virgo house 3.",
+      "money": "Sample money text for virgo house 3.",
+      "health": "Sample health text for virgo house 3.",
+      "do": "Sample do text for virgo house 3.",
+      "avoid": "Sample avoid text for virgo house 3."
+    },
+    "4": {
+      "p1": "Sample p1 text for virgo house 4.",
+      "p2": "Sample p2 text for virgo house 4.",
+      "love": "Sample love text for virgo house 4.",
+      "work": "Sample work text for virgo house 4.",
+      "money": "Sample money text for virgo house 4.",
+      "health": "Sample health text for virgo house 4.",
+      "do": "Sample do text for virgo house 4.",
+      "avoid": "Sample avoid text for virgo house 4."
+    },
+    "5": {
+      "p1": "Sample p1 text for virgo house 5.",
+      "p2": "Sample p2 text for virgo house 5.",
+      "love": "Sample love text for virgo house 5.",
+      "work": "Sample work text for virgo house 5.",
+      "money": "Sample money text for virgo house 5.",
+      "health": "Sample health text for virgo house 5.",
+      "do": "Sample do text for virgo house 5.",
+      "avoid": "Sample avoid text for virgo house 5."
+    },
+    "6": {
+      "p1": "Sample p1 text for virgo house 6.",
+      "p2": "Sample p2 text for virgo house 6.",
+      "love": "Sample love text for virgo house 6.",
+      "work": "Sample work text for virgo house 6.",
+      "money": "Sample money text for virgo house 6.",
+      "health": "Sample health text for virgo house 6.",
+      "do": "Sample do text for virgo house 6.",
+      "avoid": "Sample avoid text for virgo house 6."
+    },
+    "7": {
+      "p1": "Sample p1 text for virgo house 7.",
+      "p2": "Sample p2 text for virgo house 7.",
+      "love": "Sample love text for virgo house 7.",
+      "work": "Sample work text for virgo house 7.",
+      "money": "Sample money text for virgo house 7.",
+      "health": "Sample health text for virgo house 7.",
+      "do": "Sample do text for virgo house 7.",
+      "avoid": "Sample avoid text for virgo house 7."
+    },
+    "8": {
+      "p1": "Sample p1 text for virgo house 8.",
+      "p2": "Sample p2 text for virgo house 8.",
+      "love": "Sample love text for virgo house 8.",
+      "work": "Sample work text for virgo house 8.",
+      "money": "Sample money text for virgo house 8.",
+      "health": "Sample health text for virgo house 8.",
+      "do": "Sample do text for virgo house 8.",
+      "avoid": "Sample avoid text for virgo house 8."
+    },
+    "9": {
+      "p1": "Sample p1 text for virgo house 9.",
+      "p2": "Sample p2 text for virgo house 9.",
+      "love": "Sample love text for virgo house 9.",
+      "work": "Sample work text for virgo house 9.",
+      "money": "Sample money text for virgo house 9.",
+      "health": "Sample health text for virgo house 9.",
+      "do": "Sample do text for virgo house 9.",
+      "avoid": "Sample avoid text for virgo house 9."
+    },
+    "10": {
+      "p1": "Sample p1 text for virgo house 10.",
+      "p2": "Sample p2 text for virgo house 10.",
+      "love": "Sample love text for virgo house 10.",
+      "work": "Sample work text for virgo house 10.",
+      "money": "Sample money text for virgo house 10.",
+      "health": "Sample health text for virgo house 10.",
+      "do": "Sample do text for virgo house 10.",
+      "avoid": "Sample avoid text for virgo house 10."
+    },
+    "11": {
+      "p1": "Sample p1 text for virgo house 11.",
+      "p2": "Sample p2 text for virgo house 11.",
+      "love": "Sample love text for virgo house 11.",
+      "work": "Sample work text for virgo house 11.",
+      "money": "Sample money text for virgo house 11.",
+      "health": "Sample health text for virgo house 11.",
+      "do": "Sample do text for virgo house 11.",
+      "avoid": "Sample avoid text for virgo house 11."
+    },
+    "12": {
+      "p1": "Sample p1 text for virgo house 12.",
+      "p2": "Sample p2 text for virgo house 12.",
+      "love": "Sample love text for virgo house 12.",
+      "work": "Sample work text for virgo house 12.",
+      "money": "Sample money text for virgo house 12.",
+      "health": "Sample health text for virgo house 12.",
+      "do": "Sample do text for virgo house 12.",
+      "avoid": "Sample avoid text for virgo house 12."
+    }
+  },
+  "libra": {
+    "1": {
+      "p1": "Sample p1 text for libra house 1.",
+      "p2": "Sample p2 text for libra house 1.",
+      "love": "Sample love text for libra house 1.",
+      "work": "Sample work text for libra house 1.",
+      "money": "Sample money text for libra house 1.",
+      "health": "Sample health text for libra house 1.",
+      "do": "Sample do text for libra house 1.",
+      "avoid": "Sample avoid text for libra house 1."
+    },
+    "2": {
+      "p1": "Sample p1 text for libra house 2.",
+      "p2": "Sample p2 text for libra house 2.",
+      "love": "Sample love text for libra house 2.",
+      "work": "Sample work text for libra house 2.",
+      "money": "Sample money text for libra house 2.",
+      "health": "Sample health text for libra house 2.",
+      "do": "Sample do text for libra house 2.",
+      "avoid": "Sample avoid text for libra house 2."
+    },
+    "3": {
+      "p1": "Sample p1 text for libra house 3.",
+      "p2": "Sample p2 text for libra house 3.",
+      "love": "Sample love text for libra house 3.",
+      "work": "Sample work text for libra house 3.",
+      "money": "Sample money text for libra house 3.",
+      "health": "Sample health text for libra house 3.",
+      "do": "Sample do text for libra house 3.",
+      "avoid": "Sample avoid text for libra house 3."
+    },
+    "4": {
+      "p1": "Sample p1 text for libra house 4.",
+      "p2": "Sample p2 text for libra house 4.",
+      "love": "Sample love text for libra house 4.",
+      "work": "Sample work text for libra house 4.",
+      "money": "Sample money text for libra house 4.",
+      "health": "Sample health text for libra house 4.",
+      "do": "Sample do text for libra house 4.",
+      "avoid": "Sample avoid text for libra house 4."
+    },
+    "5": {
+      "p1": "Sample p1 text for libra house 5.",
+      "p2": "Sample p2 text for libra house 5.",
+      "love": "Sample love text for libra house 5.",
+      "work": "Sample work text for libra house 5.",
+      "money": "Sample money text for libra house 5.",
+      "health": "Sample health text for libra house 5.",
+      "do": "Sample do text for libra house 5.",
+      "avoid": "Sample avoid text for libra house 5."
+    },
+    "6": {
+      "p1": "Sample p1 text for libra house 6.",
+      "p2": "Sample p2 text for libra house 6.",
+      "love": "Sample love text for libra house 6.",
+      "work": "Sample work text for libra house 6.",
+      "money": "Sample money text for libra house 6.",
+      "health": "Sample health text for libra house 6.",
+      "do": "Sample do text for libra house 6.",
+      "avoid": "Sample avoid text for libra house 6."
+    },
+    "7": {
+      "p1": "Sample p1 text for libra house 7.",
+      "p2": "Sample p2 text for libra house 7.",
+      "love": "Sample love text for libra house 7.",
+      "work": "Sample work text for libra house 7.",
+      "money": "Sample money text for libra house 7.",
+      "health": "Sample health text for libra house 7.",
+      "do": "Sample do text for libra house 7.",
+      "avoid": "Sample avoid text for libra house 7."
+    },
+    "8": {
+      "p1": "Sample p1 text for libra house 8.",
+      "p2": "Sample p2 text for libra house 8.",
+      "love": "Sample love text for libra house 8.",
+      "work": "Sample work text for libra house 8.",
+      "money": "Sample money text for libra house 8.",
+      "health": "Sample health text for libra house 8.",
+      "do": "Sample do text for libra house 8.",
+      "avoid": "Sample avoid text for libra house 8."
+    },
+    "9": {
+      "p1": "Sample p1 text for libra house 9.",
+      "p2": "Sample p2 text for libra house 9.",
+      "love": "Sample love text for libra house 9.",
+      "work": "Sample work text for libra house 9.",
+      "money": "Sample money text for libra house 9.",
+      "health": "Sample health text for libra house 9.",
+      "do": "Sample do text for libra house 9.",
+      "avoid": "Sample avoid text for libra house 9."
+    },
+    "10": {
+      "p1": "Sample p1 text for libra house 10.",
+      "p2": "Sample p2 text for libra house 10.",
+      "love": "Sample love text for libra house 10.",
+      "work": "Sample work text for libra house 10.",
+      "money": "Sample money text for libra house 10.",
+      "health": "Sample health text for libra house 10.",
+      "do": "Sample do text for libra house 10.",
+      "avoid": "Sample avoid text for libra house 10."
+    },
+    "11": {
+      "p1": "Sample p1 text for libra house 11.",
+      "p2": "Sample p2 text for libra house 11.",
+      "love": "Sample love text for libra house 11.",
+      "work": "Sample work text for libra house 11.",
+      "money": "Sample money text for libra house 11.",
+      "health": "Sample health text for libra house 11.",
+      "do": "Sample do text for libra house 11.",
+      "avoid": "Sample avoid text for libra house 11."
+    },
+    "12": {
+      "p1": "Sample p1 text for libra house 12.",
+      "p2": "Sample p2 text for libra house 12.",
+      "love": "Sample love text for libra house 12.",
+      "work": "Sample work text for libra house 12.",
+      "money": "Sample money text for libra house 12.",
+      "health": "Sample health text for libra house 12.",
+      "do": "Sample do text for libra house 12.",
+      "avoid": "Sample avoid text for libra house 12."
+    }
+  },
+  "scorpio": {
+    "1": {
+      "p1": "Sample p1 text for scorpio house 1.",
+      "p2": "Sample p2 text for scorpio house 1.",
+      "love": "Sample love text for scorpio house 1.",
+      "work": "Sample work text for scorpio house 1.",
+      "money": "Sample money text for scorpio house 1.",
+      "health": "Sample health text for scorpio house 1.",
+      "do": "Sample do text for scorpio house 1.",
+      "avoid": "Sample avoid text for scorpio house 1."
+    },
+    "2": {
+      "p1": "Sample p1 text for scorpio house 2.",
+      "p2": "Sample p2 text for scorpio house 2.",
+      "love": "Sample love text for scorpio house 2.",
+      "work": "Sample work text for scorpio house 2.",
+      "money": "Sample money text for scorpio house 2.",
+      "health": "Sample health text for scorpio house 2.",
+      "do": "Sample do text for scorpio house 2.",
+      "avoid": "Sample avoid text for scorpio house 2."
+    },
+    "3": {
+      "p1": "Sample p1 text for scorpio house 3.",
+      "p2": "Sample p2 text for scorpio house 3.",
+      "love": "Sample love text for scorpio house 3.",
+      "work": "Sample work text for scorpio house 3.",
+      "money": "Sample money text for scorpio house 3.",
+      "health": "Sample health text for scorpio house 3.",
+      "do": "Sample do text for scorpio house 3.",
+      "avoid": "Sample avoid text for scorpio house 3."
+    },
+    "4": {
+      "p1": "Sample p1 text for scorpio house 4.",
+      "p2": "Sample p2 text for scorpio house 4.",
+      "love": "Sample love text for scorpio house 4.",
+      "work": "Sample work text for scorpio house 4.",
+      "money": "Sample money text for scorpio house 4.",
+      "health": "Sample health text for scorpio house 4.",
+      "do": "Sample do text for scorpio house 4.",
+      "avoid": "Sample avoid text for scorpio house 4."
+    },
+    "5": {
+      "p1": "Sample p1 text for scorpio house 5.",
+      "p2": "Sample p2 text for scorpio house 5.",
+      "love": "Sample love text for scorpio house 5.",
+      "work": "Sample work text for scorpio house 5.",
+      "money": "Sample money text for scorpio house 5.",
+      "health": "Sample health text for scorpio house 5.",
+      "do": "Sample do text for scorpio house 5.",
+      "avoid": "Sample avoid text for scorpio house 5."
+    },
+    "6": {
+      "p1": "Sample p1 text for scorpio house 6.",
+      "p2": "Sample p2 text for scorpio house 6.",
+      "love": "Sample love text for scorpio house 6.",
+      "work": "Sample work text for scorpio house 6.",
+      "money": "Sample money text for scorpio house 6.",
+      "health": "Sample health text for scorpio house 6.",
+      "do": "Sample do text for scorpio house 6.",
+      "avoid": "Sample avoid text for scorpio house 6."
+    },
+    "7": {
+      "p1": "Sample p1 text for scorpio house 7.",
+      "p2": "Sample p2 text for scorpio house 7.",
+      "love": "Sample love text for scorpio house 7.",
+      "work": "Sample work text for scorpio house 7.",
+      "money": "Sample money text for scorpio house 7.",
+      "health": "Sample health text for scorpio house 7.",
+      "do": "Sample do text for scorpio house 7.",
+      "avoid": "Sample avoid text for scorpio house 7."
+    },
+    "8": {
+      "p1": "Sample p1 text for scorpio house 8.",
+      "p2": "Sample p2 text for scorpio house 8.",
+      "love": "Sample love text for scorpio house 8.",
+      "work": "Sample work text for scorpio house 8.",
+      "money": "Sample money text for scorpio house 8.",
+      "health": "Sample health text for scorpio house 8.",
+      "do": "Sample do text for scorpio house 8.",
+      "avoid": "Sample avoid text for scorpio house 8."
+    },
+    "9": {
+      "p1": "Sample p1 text for scorpio house 9.",
+      "p2": "Sample p2 text for scorpio house 9.",
+      "love": "Sample love text for scorpio house 9.",
+      "work": "Sample work text for scorpio house 9.",
+      "money": "Sample money text for scorpio house 9.",
+      "health": "Sample health text for scorpio house 9.",
+      "do": "Sample do text for scorpio house 9.",
+      "avoid": "Sample avoid text for scorpio house 9."
+    },
+    "10": {
+      "p1": "Sample p1 text for scorpio house 10.",
+      "p2": "Sample p2 text for scorpio house 10.",
+      "love": "Sample love text for scorpio house 10.",
+      "work": "Sample work text for scorpio house 10.",
+      "money": "Sample money text for scorpio house 10.",
+      "health": "Sample health text for scorpio house 10.",
+      "do": "Sample do text for scorpio house 10.",
+      "avoid": "Sample avoid text for scorpio house 10."
+    },
+    "11": {
+      "p1": "Sample p1 text for scorpio house 11.",
+      "p2": "Sample p2 text for scorpio house 11.",
+      "love": "Sample love text for scorpio house 11.",
+      "work": "Sample work text for scorpio house 11.",
+      "money": "Sample money text for scorpio house 11.",
+      "health": "Sample health text for scorpio house 11.",
+      "do": "Sample do text for scorpio house 11.",
+      "avoid": "Sample avoid text for scorpio house 11."
+    },
+    "12": {
+      "p1": "Sample p1 text for scorpio house 12.",
+      "p2": "Sample p2 text for scorpio house 12.",
+      "love": "Sample love text for scorpio house 12.",
+      "work": "Sample work text for scorpio house 12.",
+      "money": "Sample money text for scorpio house 12.",
+      "health": "Sample health text for scorpio house 12.",
+      "do": "Sample do text for scorpio house 12.",
+      "avoid": "Sample avoid text for scorpio house 12."
+    }
+  },
+  "sagittarius": {
+    "1": {
+      "p1": "Sample p1 text for sagittarius house 1.",
+      "p2": "Sample p2 text for sagittarius house 1.",
+      "love": "Sample love text for sagittarius house 1.",
+      "work": "Sample work text for sagittarius house 1.",
+      "money": "Sample money text for sagittarius house 1.",
+      "health": "Sample health text for sagittarius house 1.",
+      "do": "Sample do text for sagittarius house 1.",
+      "avoid": "Sample avoid text for sagittarius house 1."
+    },
+    "2": {
+      "p1": "Sample p1 text for sagittarius house 2.",
+      "p2": "Sample p2 text for sagittarius house 2.",
+      "love": "Sample love text for sagittarius house 2.",
+      "work": "Sample work text for sagittarius house 2.",
+      "money": "Sample money text for sagittarius house 2.",
+      "health": "Sample health text for sagittarius house 2.",
+      "do": "Sample do text for sagittarius house 2.",
+      "avoid": "Sample avoid text for sagittarius house 2."
+    },
+    "3": {
+      "p1": "Sample p1 text for sagittarius house 3.",
+      "p2": "Sample p2 text for sagittarius house 3.",
+      "love": "Sample love text for sagittarius house 3.",
+      "work": "Sample work text for sagittarius house 3.",
+      "money": "Sample money text for sagittarius house 3.",
+      "health": "Sample health text for sagittarius house 3.",
+      "do": "Sample do text for sagittarius house 3.",
+      "avoid": "Sample avoid text for sagittarius house 3."
+    },
+    "4": {
+      "p1": "Sample p1 text for sagittarius house 4.",
+      "p2": "Sample p2 text for sagittarius house 4.",
+      "love": "Sample love text for sagittarius house 4.",
+      "work": "Sample work text for sagittarius house 4.",
+      "money": "Sample money text for sagittarius house 4.",
+      "health": "Sample health text for sagittarius house 4.",
+      "do": "Sample do text for sagittarius house 4.",
+      "avoid": "Sample avoid text for sagittarius house 4."
+    },
+    "5": {
+      "p1": "Sample p1 text for sagittarius house 5.",
+      "p2": "Sample p2 text for sagittarius house 5.",
+      "love": "Sample love text for sagittarius house 5.",
+      "work": "Sample work text for sagittarius house 5.",
+      "money": "Sample money text for sagittarius house 5.",
+      "health": "Sample health text for sagittarius house 5.",
+      "do": "Sample do text for sagittarius house 5.",
+      "avoid": "Sample avoid text for sagittarius house 5."
+    },
+    "6": {
+      "p1": "Sample p1 text for sagittarius house 6.",
+      "p2": "Sample p2 text for sagittarius house 6.",
+      "love": "Sample love text for sagittarius house 6.",
+      "work": "Sample work text for sagittarius house 6.",
+      "money": "Sample money text for sagittarius house 6.",
+      "health": "Sample health text for sagittarius house 6.",
+      "do": "Sample do text for sagittarius house 6.",
+      "avoid": "Sample avoid text for sagittarius house 6."
+    },
+    "7": {
+      "p1": "Sample p1 text for sagittarius house 7.",
+      "p2": "Sample p2 text for sagittarius house 7.",
+      "love": "Sample love text for sagittarius house 7.",
+      "work": "Sample work text for sagittarius house 7.",
+      "money": "Sample money text for sagittarius house 7.",
+      "health": "Sample health text for sagittarius house 7.",
+      "do": "Sample do text for sagittarius house 7.",
+      "avoid": "Sample avoid text for sagittarius house 7."
+    },
+    "8": {
+      "p1": "Sample p1 text for sagittarius house 8.",
+      "p2": "Sample p2 text for sagittarius house 8.",
+      "love": "Sample love text for sagittarius house 8.",
+      "work": "Sample work text for sagittarius house 8.",
+      "money": "Sample money text for sagittarius house 8.",
+      "health": "Sample health text for sagittarius house 8.",
+      "do": "Sample do text for sagittarius house 8.",
+      "avoid": "Sample avoid text for sagittarius house 8."
+    },
+    "9": {
+      "p1": "Sample p1 text for sagittarius house 9.",
+      "p2": "Sample p2 text for sagittarius house 9.",
+      "love": "Sample love text for sagittarius house 9.",
+      "work": "Sample work text for sagittarius house 9.",
+      "money": "Sample money text for sagittarius house 9.",
+      "health": "Sample health text for sagittarius house 9.",
+      "do": "Sample do text for sagittarius house 9.",
+      "avoid": "Sample avoid text for sagittarius house 9."
+    },
+    "10": {
+      "p1": "Sample p1 text for sagittarius house 10.",
+      "p2": "Sample p2 text for sagittarius house 10.",
+      "love": "Sample love text for sagittarius house 10.",
+      "work": "Sample work text for sagittarius house 10.",
+      "money": "Sample money text for sagittarius house 10.",
+      "health": "Sample health text for sagittarius house 10.",
+      "do": "Sample do text for sagittarius house 10.",
+      "avoid": "Sample avoid text for sagittarius house 10."
+    },
+    "11": {
+      "p1": "Sample p1 text for sagittarius house 11.",
+      "p2": "Sample p2 text for sagittarius house 11.",
+      "love": "Sample love text for sagittarius house 11.",
+      "work": "Sample work text for sagittarius house 11.",
+      "money": "Sample money text for sagittarius house 11.",
+      "health": "Sample health text for sagittarius house 11.",
+      "do": "Sample do text for sagittarius house 11.",
+      "avoid": "Sample avoid text for sagittarius house 11."
+    },
+    "12": {
+      "p1": "Sample p1 text for sagittarius house 12.",
+      "p2": "Sample p2 text for sagittarius house 12.",
+      "love": "Sample love text for sagittarius house 12.",
+      "work": "Sample work text for sagittarius house 12.",
+      "money": "Sample money text for sagittarius house 12.",
+      "health": "Sample health text for sagittarius house 12.",
+      "do": "Sample do text for sagittarius house 12.",
+      "avoid": "Sample avoid text for sagittarius house 12."
+    }
+  },
+  "capricorn": {
+    "1": {
+      "p1": "Sample p1 text for capricorn house 1.",
+      "p2": "Sample p2 text for capricorn house 1.",
+      "love": "Sample love text for capricorn house 1.",
+      "work": "Sample work text for capricorn house 1.",
+      "money": "Sample money text for capricorn house 1.",
+      "health": "Sample health text for capricorn house 1.",
+      "do": "Sample do text for capricorn house 1.",
+      "avoid": "Sample avoid text for capricorn house 1."
+    },
+    "2": {
+      "p1": "Sample p1 text for capricorn house 2.",
+      "p2": "Sample p2 text for capricorn house 2.",
+      "love": "Sample love text for capricorn house 2.",
+      "work": "Sample work text for capricorn house 2.",
+      "money": "Sample money text for capricorn house 2.",
+      "health": "Sample health text for capricorn house 2.",
+      "do": "Sample do text for capricorn house 2.",
+      "avoid": "Sample avoid text for capricorn house 2."
+    },
+    "3": {
+      "p1": "Sample p1 text for capricorn house 3.",
+      "p2": "Sample p2 text for capricorn house 3.",
+      "love": "Sample love text for capricorn house 3.",
+      "work": "Sample work text for capricorn house 3.",
+      "money": "Sample money text for capricorn house 3.",
+      "health": "Sample health text for capricorn house 3.",
+      "do": "Sample do text for capricorn house 3.",
+      "avoid": "Sample avoid text for capricorn house 3."
+    },
+    "4": {
+      "p1": "Sample p1 text for capricorn house 4.",
+      "p2": "Sample p2 text for capricorn house 4.",
+      "love": "Sample love text for capricorn house 4.",
+      "work": "Sample work text for capricorn house 4.",
+      "money": "Sample money text for capricorn house 4.",
+      "health": "Sample health text for capricorn house 4.",
+      "do": "Sample do text for capricorn house 4.",
+      "avoid": "Sample avoid text for capricorn house 4."
+    },
+    "5": {
+      "p1": "Sample p1 text for capricorn house 5.",
+      "p2": "Sample p2 text for capricorn house 5.",
+      "love": "Sample love text for capricorn house 5.",
+      "work": "Sample work text for capricorn house 5.",
+      "money": "Sample money text for capricorn house 5.",
+      "health": "Sample health text for capricorn house 5.",
+      "do": "Sample do text for capricorn house 5.",
+      "avoid": "Sample avoid text for capricorn house 5."
+    },
+    "6": {
+      "p1": "Sample p1 text for capricorn house 6.",
+      "p2": "Sample p2 text for capricorn house 6.",
+      "love": "Sample love text for capricorn house 6.",
+      "work": "Sample work text for capricorn house 6.",
+      "money": "Sample money text for capricorn house 6.",
+      "health": "Sample health text for capricorn house 6.",
+      "do": "Sample do text for capricorn house 6.",
+      "avoid": "Sample avoid text for capricorn house 6."
+    },
+    "7": {
+      "p1": "Sample p1 text for capricorn house 7.",
+      "p2": "Sample p2 text for capricorn house 7.",
+      "love": "Sample love text for capricorn house 7.",
+      "work": "Sample work text for capricorn house 7.",
+      "money": "Sample money text for capricorn house 7.",
+      "health": "Sample health text for capricorn house 7.",
+      "do": "Sample do text for capricorn house 7.",
+      "avoid": "Sample avoid text for capricorn house 7."
+    },
+    "8": {
+      "p1": "Sample p1 text for capricorn house 8.",
+      "p2": "Sample p2 text for capricorn house 8.",
+      "love": "Sample love text for capricorn house 8.",
+      "work": "Sample work text for capricorn house 8.",
+      "money": "Sample money text for capricorn house 8.",
+      "health": "Sample health text for capricorn house 8.",
+      "do": "Sample do text for capricorn house 8.",
+      "avoid": "Sample avoid text for capricorn house 8."
+    },
+    "9": {
+      "p1": "Sample p1 text for capricorn house 9.",
+      "p2": "Sample p2 text for capricorn house 9.",
+      "love": "Sample love text for capricorn house 9.",
+      "work": "Sample work text for capricorn house 9.",
+      "money": "Sample money text for capricorn house 9.",
+      "health": "Sample health text for capricorn house 9.",
+      "do": "Sample do text for capricorn house 9.",
+      "avoid": "Sample avoid text for capricorn house 9."
+    },
+    "10": {
+      "p1": "Sample p1 text for capricorn house 10.",
+      "p2": "Sample p2 text for capricorn house 10.",
+      "love": "Sample love text for capricorn house 10.",
+      "work": "Sample work text for capricorn house 10.",
+      "money": "Sample money text for capricorn house 10.",
+      "health": "Sample health text for capricorn house 10.",
+      "do": "Sample do text for capricorn house 10.",
+      "avoid": "Sample avoid text for capricorn house 10."
+    },
+    "11": {
+      "p1": "Sample p1 text for capricorn house 11.",
+      "p2": "Sample p2 text for capricorn house 11.",
+      "love": "Sample love text for capricorn house 11.",
+      "work": "Sample work text for capricorn house 11.",
+      "money": "Sample money text for capricorn house 11.",
+      "health": "Sample health text for capricorn house 11.",
+      "do": "Sample do text for capricorn house 11.",
+      "avoid": "Sample avoid text for capricorn house 11."
+    },
+    "12": {
+      "p1": "Sample p1 text for capricorn house 12.",
+      "p2": "Sample p2 text for capricorn house 12.",
+      "love": "Sample love text for capricorn house 12.",
+      "work": "Sample work text for capricorn house 12.",
+      "money": "Sample money text for capricorn house 12.",
+      "health": "Sample health text for capricorn house 12.",
+      "do": "Sample do text for capricorn house 12.",
+      "avoid": "Sample avoid text for capricorn house 12."
+    }
+  },
+  "aquarius": {
+    "1": {
+      "p1": "Sample p1 text for aquarius house 1.",
+      "p2": "Sample p2 text for aquarius house 1.",
+      "love": "Sample love text for aquarius house 1.",
+      "work": "Sample work text for aquarius house 1.",
+      "money": "Sample money text for aquarius house 1.",
+      "health": "Sample health text for aquarius house 1.",
+      "do": "Sample do text for aquarius house 1.",
+      "avoid": "Sample avoid text for aquarius house 1."
+    },
+    "2": {
+      "p1": "Sample p1 text for aquarius house 2.",
+      "p2": "Sample p2 text for aquarius house 2.",
+      "love": "Sample love text for aquarius house 2.",
+      "work": "Sample work text for aquarius house 2.",
+      "money": "Sample money text for aquarius house 2.",
+      "health": "Sample health text for aquarius house 2.",
+      "do": "Sample do text for aquarius house 2.",
+      "avoid": "Sample avoid text for aquarius house 2."
+    },
+    "3": {
+      "p1": "Sample p1 text for aquarius house 3.",
+      "p2": "Sample p2 text for aquarius house 3.",
+      "love": "Sample love text for aquarius house 3.",
+      "work": "Sample work text for aquarius house 3.",
+      "money": "Sample money text for aquarius house 3.",
+      "health": "Sample health text for aquarius house 3.",
+      "do": "Sample do text for aquarius house 3.",
+      "avoid": "Sample avoid text for aquarius house 3."
+    },
+    "4": {
+      "p1": "Sample p1 text for aquarius house 4.",
+      "p2": "Sample p2 text for aquarius house 4.",
+      "love": "Sample love text for aquarius house 4.",
+      "work": "Sample work text for aquarius house 4.",
+      "money": "Sample money text for aquarius house 4.",
+      "health": "Sample health text for aquarius house 4.",
+      "do": "Sample do text for aquarius house 4.",
+      "avoid": "Sample avoid text for aquarius house 4."
+    },
+    "5": {
+      "p1": "Sample p1 text for aquarius house 5.",
+      "p2": "Sample p2 text for aquarius house 5.",
+      "love": "Sample love text for aquarius house 5.",
+      "work": "Sample work text for aquarius house 5.",
+      "money": "Sample money text for aquarius house 5.",
+      "health": "Sample health text for aquarius house 5.",
+      "do": "Sample do text for aquarius house 5.",
+      "avoid": "Sample avoid text for aquarius house 5."
+    },
+    "6": {
+      "p1": "Sample p1 text for aquarius house 6.",
+      "p2": "Sample p2 text for aquarius house 6.",
+      "love": "Sample love text for aquarius house 6.",
+      "work": "Sample work text for aquarius house 6.",
+      "money": "Sample money text for aquarius house 6.",
+      "health": "Sample health text for aquarius house 6.",
+      "do": "Sample do text for aquarius house 6.",
+      "avoid": "Sample avoid text for aquarius house 6."
+    },
+    "7": {
+      "p1": "Sample p1 text for aquarius house 7.",
+      "p2": "Sample p2 text for aquarius house 7.",
+      "love": "Sample love text for aquarius house 7.",
+      "work": "Sample work text for aquarius house 7.",
+      "money": "Sample money text for aquarius house 7.",
+      "health": "Sample health text for aquarius house 7.",
+      "do": "Sample do text for aquarius house 7.",
+      "avoid": "Sample avoid text for aquarius house 7."
+    },
+    "8": {
+      "p1": "Sample p1 text for aquarius house 8.",
+      "p2": "Sample p2 text for aquarius house 8.",
+      "love": "Sample love text for aquarius house 8.",
+      "work": "Sample work text for aquarius house 8.",
+      "money": "Sample money text for aquarius house 8.",
+      "health": "Sample health text for aquarius house 8.",
+      "do": "Sample do text for aquarius house 8.",
+      "avoid": "Sample avoid text for aquarius house 8."
+    },
+    "9": {
+      "p1": "Sample p1 text for aquarius house 9.",
+      "p2": "Sample p2 text for aquarius house 9.",
+      "love": "Sample love text for aquarius house 9.",
+      "work": "Sample work text for aquarius house 9.",
+      "money": "Sample money text for aquarius house 9.",
+      "health": "Sample health text for aquarius house 9.",
+      "do": "Sample do text for aquarius house 9.",
+      "avoid": "Sample avoid text for aquarius house 9."
+    },
+    "10": {
+      "p1": "Sample p1 text for aquarius house 10.",
+      "p2": "Sample p2 text for aquarius house 10.",
+      "love": "Sample love text for aquarius house 10.",
+      "work": "Sample work text for aquarius house 10.",
+      "money": "Sample money text for aquarius house 10.",
+      "health": "Sample health text for aquarius house 10.",
+      "do": "Sample do text for aquarius house 10.",
+      "avoid": "Sample avoid text for aquarius house 10."
+    },
+    "11": {
+      "p1": "Sample p1 text for aquarius house 11.",
+      "p2": "Sample p2 text for aquarius house 11.",
+      "love": "Sample love text for aquarius house 11.",
+      "work": "Sample work text for aquarius house 11.",
+      "money": "Sample money text for aquarius house 11.",
+      "health": "Sample health text for aquarius house 11.",
+      "do": "Sample do text for aquarius house 11.",
+      "avoid": "Sample avoid text for aquarius house 11."
+    },
+    "12": {
+      "p1": "Sample p1 text for aquarius house 12.",
+      "p2": "Sample p2 text for aquarius house 12.",
+      "love": "Sample love text for aquarius house 12.",
+      "work": "Sample work text for aquarius house 12.",
+      "money": "Sample money text for aquarius house 12.",
+      "health": "Sample health text for aquarius house 12.",
+      "do": "Sample do text for aquarius house 12.",
+      "avoid": "Sample avoid text for aquarius house 12."
+    }
+  },
+  "pisces": {
+    "1": {
+      "p1": "Sample p1 text for pisces house 1.",
+      "p2": "Sample p2 text for pisces house 1.",
+      "love": "Sample love text for pisces house 1.",
+      "work": "Sample work text for pisces house 1.",
+      "money": "Sample money text for pisces house 1.",
+      "health": "Sample health text for pisces house 1.",
+      "do": "Sample do text for pisces house 1.",
+      "avoid": "Sample avoid text for pisces house 1."
+    },
+    "2": {
+      "p1": "Sample p1 text for pisces house 2.",
+      "p2": "Sample p2 text for pisces house 2.",
+      "love": "Sample love text for pisces house 2.",
+      "work": "Sample work text for pisces house 2.",
+      "money": "Sample money text for pisces house 2.",
+      "health": "Sample health text for pisces house 2.",
+      "do": "Sample do text for pisces house 2.",
+      "avoid": "Sample avoid text for pisces house 2."
+    },
+    "3": {
+      "p1": "Sample p1 text for pisces house 3.",
+      "p2": "Sample p2 text for pisces house 3.",
+      "love": "Sample love text for pisces house 3.",
+      "work": "Sample work text for pisces house 3.",
+      "money": "Sample money text for pisces house 3.",
+      "health": "Sample health text for pisces house 3.",
+      "do": "Sample do text for pisces house 3.",
+      "avoid": "Sample avoid text for pisces house 3."
+    },
+    "4": {
+      "p1": "Sample p1 text for pisces house 4.",
+      "p2": "Sample p2 text for pisces house 4.",
+      "love": "Sample love text for pisces house 4.",
+      "work": "Sample work text for pisces house 4.",
+      "money": "Sample money text for pisces house 4.",
+      "health": "Sample health text for pisces house 4.",
+      "do": "Sample do text for pisces house 4.",
+      "avoid": "Sample avoid text for pisces house 4."
+    },
+    "5": {
+      "p1": "Sample p1 text for pisces house 5.",
+      "p2": "Sample p2 text for pisces house 5.",
+      "love": "Sample love text for pisces house 5.",
+      "work": "Sample work text for pisces house 5.",
+      "money": "Sample money text for pisces house 5.",
+      "health": "Sample health text for pisces house 5.",
+      "do": "Sample do text for pisces house 5.",
+      "avoid": "Sample avoid text for pisces house 5."
+    },
+    "6": {
+      "p1": "Sample p1 text for pisces house 6.",
+      "p2": "Sample p2 text for pisces house 6.",
+      "love": "Sample love text for pisces house 6.",
+      "work": "Sample work text for pisces house 6.",
+      "money": "Sample money text for pisces house 6.",
+      "health": "Sample health text for pisces house 6.",
+      "do": "Sample do text for pisces house 6.",
+      "avoid": "Sample avoid text for pisces house 6."
+    },
+    "7": {
+      "p1": "Sample p1 text for pisces house 7.",
+      "p2": "Sample p2 text for pisces house 7.",
+      "love": "Sample love text for pisces house 7.",
+      "work": "Sample work text for pisces house 7.",
+      "money": "Sample money text for pisces house 7.",
+      "health": "Sample health text for pisces house 7.",
+      "do": "Sample do text for pisces house 7.",
+      "avoid": "Sample avoid text for pisces house 7."
+    },
+    "8": {
+      "p1": "Sample p1 text for pisces house 8.",
+      "p2": "Sample p2 text for pisces house 8.",
+      "love": "Sample love text for pisces house 8.",
+      "work": "Sample work text for pisces house 8.",
+      "money": "Sample money text for pisces house 8.",
+      "health": "Sample health text for pisces house 8.",
+      "do": "Sample do text for pisces house 8.",
+      "avoid": "Sample avoid text for pisces house 8."
+    },
+    "9": {
+      "p1": "Sample p1 text for pisces house 9.",
+      "p2": "Sample p2 text for pisces house 9.",
+      "love": "Sample love text for pisces house 9.",
+      "work": "Sample work text for pisces house 9.",
+      "money": "Sample money text for pisces house 9.",
+      "health": "Sample health text for pisces house 9.",
+      "do": "Sample do text for pisces house 9.",
+      "avoid": "Sample avoid text for pisces house 9."
+    },
+    "10": {
+      "p1": "Sample p1 text for pisces house 10.",
+      "p2": "Sample p2 text for pisces house 10.",
+      "love": "Sample love text for pisces house 10.",
+      "work": "Sample work text for pisces house 10.",
+      "money": "Sample money text for pisces house 10.",
+      "health": "Sample health text for pisces house 10.",
+      "do": "Sample do text for pisces house 10.",
+      "avoid": "Sample avoid text for pisces house 10."
+    },
+    "11": {
+      "p1": "Sample p1 text for pisces house 11.",
+      "p2": "Sample p2 text for pisces house 11.",
+      "love": "Sample love text for pisces house 11.",
+      "work": "Sample work text for pisces house 11.",
+      "money": "Sample money text for pisces house 11.",
+      "health": "Sample health text for pisces house 11.",
+      "do": "Sample do text for pisces house 11.",
+      "avoid": "Sample avoid text for pisces house 11."
+    },
+    "12": {
+      "p1": "Sample p1 text for pisces house 12.",
+      "p2": "Sample p2 text for pisces house 12.",
+      "love": "Sample love text for pisces house 12.",
+      "work": "Sample work text for pisces house 12.",
+      "money": "Sample money text for pisces house 12.",
+      "health": "Sample health text for pisces house 12.",
+      "do": "Sample do text for pisces house 12.",
+      "avoid": "Sample avoid text for pisces house 12."
+    }
+  }
+}

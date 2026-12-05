@@ -1,0 +1,110 @@
+@import "./design-tokens-and-components.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+.skip-to-content {
+  position: absolute;
+  left: 1rem;
+  top: 0;
+  z-index: 100;
+  transform: translateY(-120%);
+  border-radius: 0.5rem;
+  background: var(--il-surface, #fdf8f6);
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--il-ink, #1c120d);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.12);
+  transition: transform 0.15s ease;
+}
+
+.skip-to-content:focus,
+.skip-to-content:focus-visible {
+  transform: translateY(0.75rem);
+  outline: 2px solid var(--il-accent, #994522);
+  outline-offset: 2px;
+}
+
+body {
+  @apply bg-surface font-sans text-body-md text-ink-primary antialiased;
+  overscroll-behavior: none;
+}
+
+body:has(header.site-header) {
+  /* Header is h-20. 7.5rem was header plus the removed sky ticker. */
+  padding-top: 5rem;
+}
+
+@keyframes brand-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.72;
+    transform: scale(0.96);
+  }
+}
+
+@keyframes skeleton-shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes nav-progress {
+  0% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(320%);
+  }
+}
+
+@keyframes zodiac-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.home-chart-form label {
+  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--il-ink-secondary);
+}
+.home-chart-form input[type="date"],
+.home-chart-form input[type="time"],
+.home-chart-form input[type="text"] {
+  background-color: #ffffff !important;
+  border: 1px solid var(--il-line);
+  border-radius: var(--il-radius-xl);
+  color: var(--il-ink);
+  min-height: 44px;
+  box-shadow: var(--il-shadow-card);
+}
+.home-chart-form input[type="date"]:focus,
+.home-chart-form input[type="time"]:focus,
+.home-chart-form input[type="text"]:focus {
+  border-color: var(--il-accent);
+  outline: none;
+  box-shadow: 0 0 0 1px var(--il-accent);
+  background-color: #ffffff !important;
+}
+
+.article-main .prose > p {
+  max-width: none;
+}
+

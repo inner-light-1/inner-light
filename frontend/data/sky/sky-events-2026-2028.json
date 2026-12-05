@@ -1,0 +1,211 @@
+{
+  "note": "SAMPLE subset. UTC, Swiss Ephemeris Moshier, geocentric apparent, tropical. Production uses the full catalog from the private content package.",
+  "stations": [
+    {
+      "planet": "mercury",
+      "event": "stations retrograde",
+      "utc": "2026-02-26T06:48Z",
+      "sign": "Pisces",
+      "degree": 22,
+      "minute": 33
+    },
+    {
+      "planet": "mercury",
+      "event": "stations direct",
+      "utc": "2026-03-20T19:33Z",
+      "sign": "Pisces",
+      "degree": 8,
+      "minute": 29
+    },
+    {
+      "planet": "mercury",
+      "event": "stations retrograde",
+      "utc": "2026-06-29T17:36Z",
+      "sign": "Cancer",
+      "degree": 26,
+      "minute": 15
+    },
+    {
+      "planet": "mercury",
+      "event": "stations direct",
+      "utc": "2026-07-23T22:58Z",
+      "sign": "Cancer",
+      "degree": 16,
+      "minute": 18
+    },
+    {
+      "planet": "mercury",
+      "event": "stations retrograde",
+      "utc": "2026-10-24T07:13Z",
+      "sign": "Scorpio",
+      "degree": 20,
+      "minute": 58
+    },
+    {
+      "planet": "mercury",
+      "event": "stations direct",
+      "utc": "2026-11-13T15:54Z",
+      "sign": "Scorpio",
+      "degree": 5,
+      "minute": 2
+    },
+    {
+      "planet": "mercury",
+      "event": "stations retrograde",
+      "utc": "2027-02-09T17:36Z",
+      "sign": "Pisces",
+      "degree": 5,
+      "minute": 58
+    },
+    {
+      "planet": "mercury",
+      "event": "stations direct",
+      "utc": "2027-03-03T12:32Z",
+      "sign": "Aquarius",
+      "degree": 20,
+      "minute": 55
+    },
+    {
+      "planet": "mercury",
+      "event": "stations retrograde",
+      "utc": "2027-06-10T18:15Z",
+      "sign": "Cancer",
+      "degree": 6,
+      "minute": 21
+    },
+    {
+      "planet": "mercury",
+      "event": "stations direct",
+      "utc": "2027-07-04T19:39Z",
+      "sign": "Gemini",
+      "degree": 27,
+      "minute": 28
+    },
+    {
+      "planet": "mercury",
+      "event": "stations retrograde",
+      "utc": "2027-10-07T14:37Z",
+      "sign": "Scorpio",
+      "degree": 4,
+      "minute": 55
+    },
+    {
+      "planet": "mercury",
+      "event": "stations direct",
+      "utc": "2027-10-28T14:11Z",
+      "sign": "Libra",
+      "degree": 19,
+      "minute": 18
+    },
+    {
+      "planet": "mercury",
+      "event": "stations retrograde",
+      "utc": "2028-01-24T11:03Z",
+      "sign": "Aquarius",
+      "degree": 19,
+      "minute": 41
+    },
+    {
+      "planet": "mercury",
+      "event": "stations direct",
+      "utc": "2028-02-14T12:38Z",
+      "sign": "Aquarius",
+      "degree": 3,
+      "minute": 59
+    },
+    {
+      "planet": "mercury",
+      "event": "stations retrograde",
+      "utc": "2028-05-21T08:43Z",
+      "sign": "Gemini",
+      "degree": 16,
+      "minute": 18
+    },
+    {
+      "planet": "mercury",
+      "event": "stations direct",
+      "utc": "2028-06-14T06:06Z",
+      "sign": "Gemini",
+      "degree": 7,
+      "minute": 45
+    },
+    {
+      "planet": "mercury",
+      "event": "stations retrograde",
+      "utc": "2028-09-19T16:34Z",
+      "sign": "Libra",
+      "degree": 18,
+      "minute": 35
+    },
+    {
+      "planet": "mercury",
+      "event": "stations direct",
+      "utc": "2028-10-11T10:28Z",
+      "sign": "Libra",
+      "degree": 3,
+      "minute": 28
+    }
+  ],
+  "moon_phases": [
+    {
+      "phase": "Full Moon",
+      "utc": "2026-01-03T10:03Z",
+      "moon": "Cancer"
+    },
+    {
+      "phase": "Last Quarter",
+      "utc": "2026-01-10T15:48Z",
+      "moon": "Libra"
+    },
+    {
+      "phase": "New Moon",
+      "utc": "2026-01-18T19:52Z",
+      "moon": "Capricorn"
+    },
+    {
+      "phase": "First Quarter",
+      "utc": "2026-01-26T04:47Z",
+      "moon": "Taurus"
+    },
+    {
+      "phase": "Full Moon",
+      "utc": "2026-02-01T22:09Z",
+      "moon": "Leo"
+    },
+    {
+      "phase": "Last Quarter",
+      "utc": "2026-02-09T12:43Z",
+      "moon": "Scorpio"
+    },
+    {
+      "phase": "New Moon",
+      "utc": "2026-02-17T12:01Z",
+      "moon": "Aquarius"
+    },
+    {
+      "phase": "First Quarter",
+      "utc": "2026-02-24T12:28Z",
+      "moon": "Gemini"
+    },
+    {
+      "phase": "Full Moon",
+      "utc": "2026-03-03T11:38Z",
+      "moon": "Virgo"
+    },
+    {
+      "phase": "Last Quarter",
+      "utc": "2026-03-11T09:39Z",
+      "moon": "Sagittarius"
+    },
+    {
+      "phase": "New Moon",
+      "utc": "2026-03-19T01:23Z",
+      "moon": "Pisces"
+    },
+    {
+      "phase": "First Quarter",
+      "utc": "2026-03-25T19:18Z",
+      "moon": "Cancer"
+    }
+  ]
+}

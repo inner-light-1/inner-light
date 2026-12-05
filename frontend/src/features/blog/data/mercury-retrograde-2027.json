@@ -1,0 +1,120 @@
+{
+  "source": "Swiss Ephemeris Moshier (swisseph FLG_MOSEPH | FLG_SPEED), tropical zodiac, geocentric longitude speed zero-crossing",
+  "comparedWithDraft": "Station times in the supplied draft were within 5 minutes of these instants. Published minutes are the engine values truncated to the minute, not rounded. June retrograde 18:15:18 (draft 18:16), July direct 19:39:27 (draft 19:40), March direct degree Aquarius 20°55 (draft 20°56). 28 October London is still BST, so 14:10 UTC is 3:10 pm, not 2:10 pm.",
+  "periods": [
+    {
+      "name": "First",
+      "preShadow": "2027-01-25T18:57:35Z",
+      "preShadowLabel": "25 January",
+      "postShadow": "2027-03-23T14:58:02Z",
+      "postShadowLabel": "23 March",
+      "retrograde": {
+        "utc": "2027-02-09T17:36:09Z",
+        "sign": "Pisces 5°59",
+        "glance": "9 February, 17:36 UTC, at Pisces 5°59"
+      },
+      "direct": {
+        "utc": "2027-03-03T12:32:05Z",
+        "sign": "Aquarius 20°55",
+        "glance": "3 March, 12:32 UTC, at Aquarius 20°55"
+      },
+      "signBoundary": {
+        "utc": "2027-02-18T12:15:34Z",
+        "into": "Aquarius",
+        "sentence": "back into Aquarius on 18 February"
+      },
+      "local": {
+        "retrograde": {
+          "label": "Retrograde, 9 Feb",
+          "utc": "17:36",
+          "eastern": "12:36 pm EST",
+          "pacific": "9:36 am PST",
+          "london": "5:36 pm GMT"
+        },
+        "direct": {
+          "label": "Direct, 3 Mar",
+          "utc": "12:32",
+          "eastern": "7:32 am EST",
+          "pacific": "4:32 am PST",
+          "london": "12:32 pm GMT"
+        }
+      }
+    },
+    {
+      "name": "Second",
+      "preShadow": "2027-05-26T06:03:29Z",
+      "preShadowLabel": "26 May",
+      "postShadow": "2027-07-19T08:42:33Z",
+      "postShadowLabel": "19 July",
+      "retrograde": {
+        "utc": "2027-06-10T18:15:18Z",
+        "sign": "Cancer 6°22",
+        "glance": "10 June, 18:15 UTC, at Cancer 6°22"
+      },
+      "direct": {
+        "utc": "2027-07-04T19:39:27Z",
+        "sign": "Gemini 27°28",
+        "glance": "4 July, 19:39 UTC, at Gemini 27°28"
+      },
+      "signBoundary": {
+        "utc": "2027-06-26T07:19:13Z",
+        "into": "Gemini",
+        "sentence": "back into Gemini on 26 June"
+      },
+      "local": {
+        "retrograde": {
+          "label": "Retrograde, 10 Jun",
+          "utc": "18:15",
+          "eastern": "2:15 pm EDT",
+          "pacific": "11:15 am PDT",
+          "london": "7:15 pm BST"
+        },
+        "direct": {
+          "label": "Direct, 4 Jul",
+          "utc": "19:39",
+          "eastern": "3:39 pm EDT",
+          "pacific": "12:39 pm PDT",
+          "london": "8:39 pm BST"
+        }
+      }
+    },
+    {
+      "name": "Third",
+      "preShadow": "2027-09-17T07:28:55Z",
+      "preShadowLabel": "17 September",
+      "postShadow": "2027-11-13T09:54:39Z",
+      "postShadowLabel": "13 November",
+      "retrograde": {
+        "utc": "2027-10-07T14:37:08Z",
+        "sign": "Scorpio 4°56",
+        "glance": "7 October, 14:37 UTC, at Scorpio 4°56"
+      },
+      "direct": {
+        "utc": "2027-10-28T14:10:43Z",
+        "sign": "Libra 19°19",
+        "glance": "28 October, 14:10 UTC, at Libra 19°19"
+      },
+      "signBoundary": {
+        "utc": "2027-10-16T07:36:27Z",
+        "into": "Libra",
+        "sentence": "back into Libra on 16 October"
+      },
+      "local": {
+        "retrograde": {
+          "label": "Retrograde, 7 Oct",
+          "utc": "14:37",
+          "eastern": "10:37 am EDT",
+          "pacific": "7:37 am PDT",
+          "london": "3:37 pm BST"
+        },
+        "direct": {
+          "label": "Direct, 28 Oct",
+          "utc": "14:10",
+          "eastern": "10:10 am EDT",
+          "pacific": "7:10 am PDT",
+          "london": "3:10 pm BST"
+        }
+      }
+    }
+  ]
+}

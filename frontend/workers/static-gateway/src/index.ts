@@ -1,0 +1,190 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (C) 2026 Inner Light
+
+/**
+ * Tiny gateway Worker in front of the static export (`out/`).
+ *
+ * Invoked only for paths listed in `assets.run_worker_first` (wrangler.static.jsonc)
+ * and for non-GET/HEAD requests; every other GET is answered by the static-assets
+ * layer without running this code.
+ *
+ * Responsibilities:
+ *   1. POST /api/newsletter  -> Buttondown (secret BUTTONDOWN_API_KEY).
+ *   2. POST /api/internal/revalidate + GET /api/internal/social-feed
+ *      -> n8n compatibility (secret INTERNAL_API_KEY).
+ *   3. Regex redirects that Cloudflare `_redirects` cannot express:
+ *        /guides|blog/<slug>-YYYY-MM-DD  -> /guides|blog/<slug>   (301)
+ *        React-key leaks (/panchang:Panchang) -> clean path       (301)
+ *   4. Everything else -> env.ASSETS.fetch(request).
+ *
+ * www -> apex is NOT done here (would force Worker invocation for every request);
+ * use a Cloudflare Redirect Rule (see public/_redirects header).
+ */
+import { isValidNewsletterEmail } from "../../../src/shared/lib/newsletterEmail";
+
+import type { Env } from "./env";
+import { handleRevalidate, handleSocialFeed } from "./internal";
+
+export type { Env };
+
+const BUTTONDOWN_SUBSCRIBERS_URL = "https://api.buttondown.email/v1/subscribers";
+
+type JsonRecord = Record<string, unknown>;
+
+const JSON_HEADERS = {
+  "Content-Type": "application/json; charset=utf-8",
+  "Cache-Control": "no-store",
+} as const;
+
+function json(body: unknown, status = 200, extra?: Record<string, string>): Response {
+  return new Response(JSON.stringify(body), { status, headers: { ...JSON_HEADERS, ...extra } });
+}
+
+function subscriberAlreadyExists(status: number, payload: JsonRecord | null): boolean {
+  if (status === 409) return true;
+  if (status !== 400 || !payload) return false;
+  const detail = payload.detail ?? payload.error ?? payload.message;
+  if (typeof detail === "string") {
+    return /already|exist/i.test(detail);
+  }
+  if (Array.isArray(detail)) {
+    return detail.some((item) => typeof item === "string" && /already|exist/i.test(item));
+  }
+  return false;
+}
+
+async function handleNewsletter(request: Request, env: Env): Promise<Response> {
+  if (request.method !== "POST") {
+    return json({ error: "Method not allowed." }, 405, { Allow: "POST" });
+  }
+
+  let body: unknown;
+  try {
+    body = await request.json();
+  } catch {
+    return json({ error: "Invalid JSON body." }, 400);
+  }
+
+  const rawEmail =
+    body !== null && typeof body === "object" && "email" in body && typeof (body as JsonRecord).email === "string"
+      ? (body as JsonRecord).email
+      : "";
+  const email = typeof rawEmail === "string" ? rawEmail.trim() : "";
+
+  if (!isValidNewsletterEmail(email)) {
+    return json({ error: "Enter a valid email address." }, 400);
+  }
+
+  const apiKey = env.BUTTONDOWN_API_KEY?.trim();
+  if (!apiKey) {
+    return json(
+      {
+        error:
+          "Newsletter signup is not configured yet. Set the BUTTONDOWN_API_KEY secret on the Worker (wrangler secret put BUTTONDOWN_API_KEY).",
+      },
+      503,
+    );
+  }
+
+  let upstream: Response;
+  try {
+    upstream = await fetch(BUTTONDOWN_SUBSCRIBERS_URL, {
+      method: "POST",
+      headers: {
+        Authorization: `Token ${apiKey}`,
+        "Content-Type": "application/json",
+        Accept: "application/json",
+      },
+      body: JSON.stringify({ email, tags: ["inner-light-web"] }),
+    });
+  } catch {
+    return json({ error: "Could not reach the newsletter service." }, 502);
+  }
+
+  let payload: JsonRecord | null = null;
+  try {
+    const parsed: unknown = await upstream.json();
+    if (parsed !== null && typeof parsed === "object") {
+      payload = parsed as JsonRecord;
+    }
+  } catch {
+    payload = null;
+  }
+
+  if (upstream.status === 200 || upstream.status === 201) {
+    return json({ ok: true, message: "Check your inbox to confirm your subscription." });
+  }
+
+  if (subscriberAlreadyExists(upstream.status, payload)) {
+    return json({ ok: true, message: "You are already on the list." });
+  }
+
+  return json(
+    { error: "Could not add this email. Try again later." },
+    upstream.status >= 400 && upstream.status < 600 ? upstream.status : 502,
+  );
+}
+
+/** Same pattern as the old next.config datedSlugRedirects (anchored at path end). */
+const DATED_SLUG = /^\/(guides|blog)\/(.+)-\d{4}-\d{2}-\d{2}\/?$/;
+
+/** Paths that used to be leaked as `<path>:<label>` from React list keys. */
+const KEY_LEAK_TARGETS = new Set([
+  "/astrology/synastry",
+  "/numerology",
+  "/numerology/life-path-calculator",
+  "/astrology/birth-chart",
+  "/astrology/western-natal-chart",
+  "/astrology/horoscope",
+  "/panchang",
+  "/panchang/choghadiya",
+  "/panchang/rahu-kaal",
+  "/panchang/abhijit-muhurta",
+]);
+
+function legacyRedirect(url: URL): Response | null {
+  const dated = DATED_SLUG.exec(url.pathname);
+  if (dated) {
+    return Response.redirect(`${url.origin}/${dated[1]}/${dated[2]}${url.search}`, 301);
+  }
+
+  let decoded = url.pathname;
+  try {
+    decoded = decodeURIComponent(url.pathname);
+  } catch {
+    // keep raw pathname
+  }
+  const colon = decoded.indexOf(":");
+  if (colon > 0) {
+    const clean = decoded.slice(0, colon);
+    if (KEY_LEAK_TARGETS.has(clean)) {
+      return Response.redirect(`${url.origin}${clean}${url.search}`, 301);
+    }
+  }
+  return null;
+}
+
+export default {
+  async fetch(request: Request, env: Env): Promise<Response> {
+    const url = new URL(request.url);
+
+    if (url.pathname === "/api/newsletter") {
+      return handleNewsletter(request, env);
+    }
+
+    if (url.pathname === "/api/internal/revalidate") {
+      return handleRevalidate(request, env);
+    }
+
+    if (url.pathname === "/api/internal/social-feed") {
+      return handleSocialFeed(request, env);
+    }
+
+    if (request.method === "GET" || request.method === "HEAD") {
+      const redirect = legacyRedirect(url);
+      if (redirect) return redirect;
+    }
+
+    return env.ASSETS.fetch(request);
+  },
+};

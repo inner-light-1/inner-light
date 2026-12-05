@@ -1,0 +1,56 @@
+# Secrets and local environment
+.env
+.env.*
+!.env.example
+.dev.vars
+*.pem
+
+# Node / Next.js
+node_modules/
+.next/
+out/
+build/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+.vercel/
+.wrangler/
+.open-next/
+playwright-report/
+test-results/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.poetry/
+dist/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.hypothesis/
+.coverage
+htmlcov/
+
+# Generated frontend artefacts
+frontend/public/data/almanac/
+frontend/public/sitemap.xml
+frontend/public/sitemap/
+frontend/public/astrology/calendar-2027.ics
+frontend/reports/
+frontend/scripts/.tmp-*
+
+# Private content must never be committed here
+_private-content/
+private-content/
+
+# Editors / OS
+.DS_Store
+Thumbs.db
+.idea/
+.cursor/

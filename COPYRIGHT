@@ -1,0 +1,31 @@
+Inner Light
+Copyright (C) 2026 Inner Light
+
+This repository contains the complete source code of the Inner Light website
+(frontend/), application API (api/) and calculation service (calc-engine/).
+
+This program is free software: you can redistribute it and/or modify it under
+the terms of the GNU Affero General Public License as published by the Free
+Software Foundation, either version 3 of the License, or (at your option) any
+later version.
+
+This program is distributed in the hope that it will be useful, but WITHOUT ANY
+WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+PARTICULAR PURPOSE. See the GNU Affero General Public License for more details.
+
+You should have received a copy of the GNU Affero General Public License along
+with this program (see LICENSE). If not, see <https://www.gnu.org/licenses/>.
+
+Copyright holder: Inner Light. Contact: aanukul@inner-light.live
+
+Exceptions and third-party material:
+
+- Third-party libraries keep their own licences. See THIRD_PARTY_NOTICES.md.
+- calc-engine/vendor/vedic_jyotish/ is MIT-licensed third-party code; see the
+  LICENSE and NOTICE.txt files in that folder.
+- The Swiss Ephemeris is copyright Astrodienst AG and is used under its AGPL
+  licence option.
+- Editorial content (articles, guides, reading text, city and sign copy) and
+  the Inner Light name, logo and brand artwork are not part of this repository
+  and are not licensed under the AGPL. The sample content and placeholder
+  artwork shipped here exist only so the code builds.

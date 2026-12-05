@@ -1,0 +1,174 @@
+{
+  "_todo": "JSON has no comments. Fields not yet sourced from astro.com/prokerala: vedic lagna, nakshatra, pada, house, dasha lords/times; panchang tithi (and other limbs) at sunrise. Vaara below is the civil weekday of datetime_utc with timezone UTC, matching Einstein Friday in charts.example.json — confirm against a sunrise panchanga if needed.",
+  "charts": [
+    {
+      "id": "j2000-noon-ut",
+      "source": "astro.com swetest 2.10.03; tests/services/test_ephemeris.py _J2000 (tropical/sidereal longitudes, Lahiri ayanamsha). Rahu/Ketu are mean node (-pm), the calc-engine NODE_MODE=mean default. Signs derived via sign_from_longitude on those values. Dignity is sign-level from vendored exaltation tables; D9 signs from vendored navamsha of these D1 longitudes.",
+      "todo": "Vedic lagna, nakshatra, pada, bhavas, Vimshottari dasha, and panchang tithi: source from astro.com or prokerala.com.",
+      "datetime_utc": "2000-01-01T12:00:00Z",
+      "latitude": 0.0,
+      "longitude": 0.0,
+      "timezone": "UTC",
+      "house_system": "P",
+      "expected": {
+        "ephemeris": {
+          "sun": { "tropical": 280.3689186667, "sidereal": 256.5156961944 },
+          "moon": { "tropical": 223.3237514444, "sidereal": 199.4705289722 },
+          "mercury": { "tropical": 271.8892770556, "sidereal": 248.0360545556 },
+          "venus": { "tropical": 241.5657883889, "sidereal": 217.7125658889 },
+          "mars": { "tropical": 327.9633025278, "sidereal": 304.1100800278 },
+          "jupiter": { "tropical": 25.2530871667, "sidereal": 1.3998646944 },
+          "saturn": { "tropical": 40.3956635000, "sidereal": 16.5424410000 },
+          "rahu": { "tropical": 125.0406460556, "sidereal": 101.1874235833 },
+          "ketu": { "tropical": 305.0406460556, "sidereal": 281.1874235833 },
+          "lahiri_ayanamsha": 23.8532224722
+        },
+        "vedic": {
+          "grahas": {
+            "Sun": { "sign": "Sagittarius", "longitude": 256.5156961944 },
+            "Moon": { "sign": "Libra", "longitude": 199.4705289722 },
+            "Mercury": { "sign": "Sagittarius", "longitude": 248.0360545556 },
+            "Venus": { "sign": "Scorpio", "longitude": 217.7125658889 },
+            "Mars": { "sign": "Aquarius", "longitude": 304.1100800278 },
+            "Jupiter": { "sign": "Aries", "longitude": 1.3998646944 },
+            "Saturn": { "sign": "Aries", "longitude": 16.5424410000, "dignity": "debilitated" },
+            "Rahu": { "sign": "Cancer", "longitude": 101.1874235833 },
+            "Ketu": { "sign": "Capricorn", "longitude": 281.1874235833 }
+          },
+          "d9": {
+            "grahas": {
+              "Sun": { "sign": "Leo" },
+              "Moon": { "sign": "Pisces" },
+              "Mercury": { "sign": "Gemini" },
+              "Venus": { "sign": "Virgo" },
+              "Mars": { "sign": "Scorpio" },
+              "Jupiter": { "sign": "Aries" },
+              "Saturn": { "sign": "Leo" },
+              "Rahu": { "sign": "Libra" },
+              "Ketu": { "sign": "Aries" }
+            }
+          }
+        },
+        "western": {
+          "planets": {
+            "Sun": { "sign": "Capricorn", "longitude": 280.3689186667 },
+            "Moon": { "sign": "Scorpio", "longitude": 223.3237514444 },
+            "Mercury": { "sign": "Capricorn", "longitude": 271.8892770556 },
+            "Venus": { "sign": "Sagittarius", "longitude": 241.5657883889 },
+            "Mars": { "sign": "Aquarius", "longitude": 327.9633025278 },
+            "Jupiter": { "sign": "Aries", "longitude": 25.2530871667 },
+            "Saturn": { "sign": "Taurus", "longitude": 40.3956635000 }
+          },
+          "houses": { "system": "Placidus", "system_code": "P" }
+        },
+        "panchang": {
+          "vaara": { "name": "Saturday" }
+        }
+      }
+    },
+    {
+      "id": "einstein-ulm",
+      "source": "astro.com swetest 2.10.03; tests/services/test_ephemeris.py _EINSTEIN. Ulm 14 Mar 1879 11:30 LMT = 10:50 UT at 10e00. Rahu/Ketu are mean node (-pm). Dignity is sign-level from vendored exaltation tables; D9 signs from vendored navamsha of these D1 longitudes.",
+      "todo": "Vedic lagna, nakshatra, pada, bhavas, Vimshottari dasha, and panchang tithi: source from astro.com or prokerala.com. charts.example.json had lagna Gemini / dasha Mercury — not copied (not in test_ephemeris.py).",
+      "datetime_utc": "1879-03-14T10:50:00Z",
+      "latitude": 48.4,
+      "longitude": 10.0,
+      "timezone": "UTC",
+      "house_system": "P",
+      "expected": {
+        "ephemeris": {
+          "sun": { "tropical": 353.5077476111, "sidereal": 331.3335069167 },
+          "moon": { "tropical": 254.5259112778, "sidereal": 232.3516705833 },
+          "mercury": { "tropical": 3.1438850278, "sidereal": 340.9696443611 },
+          "venus": { "tropical": 16.9850100556, "sidereal": 354.8107693611 },
+          "mars": { "tropical": 296.9142225000, "sidereal": 274.7399818333 },
+          "jupiter": { "tropical": 327.4841003611, "sidereal": 305.3098596667 },
+          "saturn": { "tropical": 4.1898286944, "sidereal": 342.0155880278 },
+          "rahu": { "tropical": 301.4803639167, "sidereal": 279.3061232500 },
+          "ketu": { "tropical": 121.4803639167, "sidereal": 99.3061232500 },
+          "lahiri_ayanamsha": 22.1742406667
+        },
+        "vedic": {
+          "grahas": {
+            "Sun": { "sign": "Pisces", "longitude": 331.3335069167 },
+            "Moon": { "sign": "Scorpio", "longitude": 232.3516705833, "dignity": "debilitated" },
+            "Mercury": { "sign": "Pisces", "longitude": 340.9696443611, "dignity": "debilitated" },
+            "Venus": { "sign": "Pisces", "longitude": 354.8107693611, "dignity": "exalted" },
+            "Mars": { "sign": "Capricorn", "longitude": 274.7399818333, "dignity": "exalted" },
+            "Jupiter": { "sign": "Aquarius", "longitude": 305.3098596667 },
+            "Saturn": { "sign": "Pisces", "longitude": 342.0155880278 },
+            "Rahu": { "sign": "Capricorn", "longitude": 279.3061232500 },
+            "Ketu": { "sign": "Cancer", "longitude": 99.3061232500 }
+          },
+          "d9": {
+            "grahas": {
+              "Sun": { "sign": "Cancer" },
+              "Moon": { "sign": "Capricorn" },
+              "Mercury": { "sign": "Libra" },
+              "Venus": { "sign": "Aquarius" },
+              "Mars": { "sign": "Aquarius" },
+              "Jupiter": { "sign": "Scorpio" },
+              "Saturn": { "sign": "Libra" },
+              "Rahu": { "sign": "Pisces" },
+              "Ketu": { "sign": "Virgo" }
+            }
+          }
+        },
+        "western": {
+          "planets": {
+            "Sun": { "sign": "Pisces", "longitude": 353.5077476111 },
+            "Moon": { "sign": "Sagittarius", "longitude": 254.5259112778 },
+            "Mercury": { "sign": "Aries", "longitude": 3.1438850278 },
+            "Venus": { "sign": "Aries", "longitude": 16.9850100556 },
+            "Mars": { "sign": "Capricorn", "longitude": 296.9142225000 },
+            "Jupiter": { "sign": "Aquarius", "longitude": 327.4841003611 },
+            "Saturn": { "sign": "Aries", "longitude": 4.1898286944 }
+          },
+          "houses": { "system": "Placidus", "system_code": "P" }
+        },
+        "panchang": {
+          "vaara": { "name": "Friday" }
+        }
+      }
+    },
+    {
+      "id": "apollo-11-landing",
+      "source": "astro.com swetest 2.10.03; tests/services/test_ephemeris.py _APOLLO (20 Jul 1969 20:17:40 UT). Rahu/Ketu are mean node (-pm).",
+      "todo": "Vedic expected block omitted until astro.com/prokerala lagna/dasha/nakshatra values are provided. Panchang tithi likewise.",
+      "datetime_utc": "1969-07-20T20:17:40Z",
+      "latitude": 0.67408,
+      "longitude": 23.47297,
+      "timezone": "UTC",
+      "house_system": "P",
+      "expected": {
+        "ephemeris": {
+          "sun": { "tropical": 117.9111850278, "sidereal": 94.4786850556 },
+          "moon": { "tropical": 187.8796535833, "sidereal": 164.4471536111 },
+          "mercury": { "tropical": 115.8438995278, "sidereal": 92.4113995556 },
+          "venus": { "tropical": 75.0379318611, "sidereal": 51.6054318611 },
+          "mars": { "tropical": 242.7733728611, "sidereal": 219.3408728889 },
+          "jupiter": { "tropical": 180.7463092778, "sidereal": 157.3138093056 },
+          "saturn": { "tropical": 38.0980230278, "sidereal": 14.6655230278 },
+          "rahu": { "tropical": 353.9789346111, "sidereal": 330.5464346389 },
+          "ketu": { "tropical": 173.9789346111, "sidereal": 150.5464346389 },
+          "lahiri_ayanamsha": 23.4324999722
+        },
+        "western": {
+          "planets": {
+            "Sun": { "sign": "Cancer", "longitude": 117.9111850278 },
+            "Moon": { "sign": "Libra", "longitude": 187.8796535833 },
+            "Mercury": { "sign": "Cancer", "longitude": 115.8438995278 },
+            "Venus": { "sign": "Gemini", "longitude": 75.0379318611 },
+            "Mars": { "sign": "Sagittarius", "longitude": 242.7733728611 },
+            "Jupiter": { "sign": "Libra", "longitude": 180.7463092778 },
+            "Saturn": { "sign": "Taurus", "longitude": 38.0980230278 }
+          },
+          "houses": { "system": "Placidus", "system_code": "P" }
+        },
+        "panchang": {
+          "vaara": { "name": "Sunday" }
+        }
+      }
+    }
+  ]
+}

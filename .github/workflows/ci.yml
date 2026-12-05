@@ -1,0 +1,94 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  frontend:
+    name: frontend (tsc, lint, sample build)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: frontend
+    env:
+      INNER_LIGHT_SAMPLE_CONTENT: "1"
+      NEXT_PUBLIC_SITE_URL: https://example.invalid
+      NEXT_PUBLIC_ADS_ENABLED: "false"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: npm install
+        run: npm install --no-audit --no-fund
+
+      - name: tsc
+        run: npx tsc --noEmit
+
+      - name: next lint
+        run: npx next lint
+
+      - name: build (sample content)
+        run: npm run build
+
+  calc-engine:
+    name: calc-engine (ruff, mypy, pytest)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: calc-engine
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Poetry
+        run: pipx install poetry==2.3.4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: poetry
+          cache-dependency-path: calc-engine/poetry.lock
+
+      - run: poetry install --no-interaction --no-ansi
+      - run: poetry run ruff check app tests
+      - run: poetry run mypy
+      - run: poetry run pytest
+
+  api:
+    name: api (ruff, mypy, pytest)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: api
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Poetry
+        run: pipx install poetry==2.3.4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: poetry
+          cache-dependency-path: api/poetry.lock
+
+      - run: poetry install --no-interaction --no-ansi
+      - run: poetry run ruff check app tests
+      - run: poetry run mypy
+      - run: poetry run pytest

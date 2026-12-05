@@ -1,0 +1,42 @@
+{
+  // Static-export deployment (Next `output: 'export'` -> ./out) plus a tiny gateway
+  // Worker. Used via: wrangler deploy -c wrangler.static.jsonc
+  // The legacy OpenNext config stays in wrangler.jsonc until cutover.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // Same Worker name as the prior OpenNext deploy so custom domains stay attached
+  // after cutover. Preview was tested as inner-light-frontend-static.workers.dev.
+  "name": "inner-light-frontend",
+  "main": "workers/static-gateway/src/index.ts",
+  "compatibility_date": "2025-12-01",
+  "workers_dev": true,
+  "preview_urls": true,
+  // Resolve `@/` the same way as the Next app so social-feed can import reading code.
+  "alias": {
+    "@": "./src"
+  },
+  "assets": {
+    "directory": "./out",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash",
+    // Only these GET paths run the Worker; all other asset requests are served
+    // directly by the assets layer (free, no Worker invocation). Non-GET requests
+    // (e.g. POST /api/newsletter) always reach the Worker.
+    //  - /api/*            newsletter + internal revalidate/social-feed
+    //  - dated slugs       /blog|guides/<slug>-YYYY-MM-DD -> undated 301
+    //  - colon key leaks   /panchang:Panchang (raw and %3A) -> clean path 301
+    "run_worker_first": ["/api/*", "/blog/*-20*", "/guides/*-20*", "/*:*", "/*%3A*"]
+  },
+  "vars": {
+    "NEXT_PUBLIC_SITE_URL": "https://inner-light.live",
+    "INNER_LIGHT_API_BASE_URL": "https://api.inner-light.live"
+  },
+  "routes": [
+    { "pattern": "inner-light.live/*", "zone_name": "inner-light.live" },
+    { "pattern": "www.inner-light.live/*", "zone_name": "inner-light.live" }
+  ]
+  // Secrets:
+  //   wrangler secret put BUTTONDOWN_API_KEY -c wrangler.static.jsonc
+  //   wrangler secret put INTERNAL_API_KEY -c wrangler.static.jsonc
+  // www -> apex: Cloudflare Redirect Rule (host), not Worker CPU.
+}

@@ -1,0 +1,160 @@
+{
+  "disclaimer": "Sample house meta disclaimer.",
+  "moonMood": {
+    "aries": "Sample house meta moonMood aries.",
+    "taurus": "Sample house meta moonMood taurus.",
+    "gemini": "Sample house meta moonMood gemini.",
+    "cancer": "Sample house meta moonMood cancer.",
+    "leo": "Sample house meta moonMood leo.",
+    "virgo": "Sample house meta moonMood virgo.",
+    "libra": "Sample house meta moonMood libra.",
+    "scorpio": "Sample house meta moonMood scorpio.",
+    "sagittarius": "Sample house meta moonMood sagittarius.",
+    "capricorn": "Sample house meta moonMood capricorn.",
+    "aquarius": "Sample house meta moonMood aquarius.",
+    "pisces": "Sample house meta moonMood pisces."
+  },
+  "houses": {
+    "1": {
+      "headline": "Sample house meta houses 1 headline.",
+      "area": "Sample house meta houses 1 area.",
+      "do": "Sample house meta houses 1 do.",
+      "avoid": "Sample house meta houses 1 avoid.",
+      "love": "Sample house meta houses 1 love.",
+      "work": "Sample house meta houses 1 work.",
+      "money": "Sample house meta houses 1 money.",
+      "health": "Sample house meta houses 1 health."
+    },
+    "2": {
+      "headline": "Sample house meta houses 2 headline.",
+      "area": "Sample house meta houses 2 area.",
+      "do": "Sample house meta houses 2 do.",
+      "avoid": "Sample house meta houses 2 avoid.",
+      "love": "Sample house meta houses 2 love.",
+      "work": "Sample house meta houses 2 work.",
+      "money": "Sample house meta houses 2 money.",
+      "health": "Sample house meta houses 2 health."
+    },
+    "3": {
+      "headline": "Sample house meta houses 3 headline.",
+      "area": "Sample house meta houses 3 area.",
+      "do": "Sample house meta houses 3 do.",
+      "avoid": "Sample house meta houses 3 avoid.",
+      "love": "Sample house meta houses 3 love.",
+      "work": "Sample house meta houses 3 work.",
+      "money": "Sample house meta houses 3 money.",
+      "health": "Sample house meta houses 3 health."
+    },
+    "4": {
+      "headline": "Sample house meta houses 4 headline.",
+      "area": "Sample house meta houses 4 area.",
+      "do": "Sample house meta houses 4 do.",
+      "avoid": "Sample house meta houses 4 avoid.",
+      "love": "Sample house meta houses 4 love.",
+      "work": "Sample house meta houses 4 work.",
+      "money": "Sample house meta houses 4 money.",
+      "health": "Sample house meta houses 4 health."
+    },
+    "5": {
+      "headline": "Sample house meta houses 5 headline.",
+      "area": "Sample house meta houses 5 area.",
+      "do": "Sample house meta houses 5 do.",
+      "avoid": "Sample house meta houses 5 avoid.",
+      "love": "Sample house meta houses 5 love.",
+      "work": "Sample house meta houses 5 work.",
+      "money": "Sample house meta houses 5 money.",
+      "health": "Sample house meta houses 5 health."
+    },
+    "6": {
+      "headline": "Sample house meta houses 6 headline.",
+      "area": "Sample house meta houses 6 area.",
+      "do": "Sample house meta houses 6 do.",
+      "avoid": "Sample house meta houses 6 avoid.",
+      "love": "Sample house meta houses 6 love.",
+      "work": "Sample house meta houses 6 work.",
+      "money": "Sample house meta houses 6 money.",
+      "health": "Sample house meta houses 6 health."
+    },
+    "7": {
+      "headline": "Sample house meta houses 7 headline.",
+      "area": "Sample house meta houses 7 area.",
+      "do": "Sample house meta houses 7 do.",
+      "avoid": "Sample house meta houses 7 avoid.",
+      "love": "Sample house meta houses 7 love.",
+      "work": "Sample house meta houses 7 work.",
+      "money": "Sample house meta houses 7 money.",
+      "health": "Sample house meta houses 7 health."
+    },
+    "8": {
+      "headline": "Sample house meta houses 8 headline.",
+      "area": "Sample house meta houses 8 area.",
+      "do": "Sample house meta houses 8 do.",
+      "avoid": "Sample house meta houses 8 avoid.",
+      "love": "Sample house meta houses 8 love.",
+      "work": "Sample house meta houses 8 work.",
+      "money": "Sample house meta houses 8 money.",
+      "health": "Sample house meta houses 8 health."
+    },
+    "9": {
+      "headline": "Sample house meta houses 9 headline.",
+      "area": "Sample house meta houses 9 area.",
+      "do": "Sample house meta houses 9 do.",
+      "avoid": "Sample house meta houses 9 avoid.",
+      "love": "Sample house meta houses 9 love.",
+      "work": "Sample house meta houses 9 work.",
+      "money": "Sample house meta houses 9 money.",
+      "health": "Sample house meta houses 9 health."
+    },
+    "10": {
+      "headline": "Sample house meta houses 10 headline.",
+      "area": "Sample house meta houses 10 area.",
+      "do": "Sample house meta houses 10 do.",
+      "avoid": "Sample house meta houses 10 avoid.",
+      "love": "Sample house meta houses 10 love.",
+      "work": "Sample house meta houses 10 work.",
+      "money": "Sample house meta houses 10 money.",
+      "health": "Sample house meta houses 10 health."
+    },
+    "11": {
+      "headline": "Sample house meta houses 11 headline.",
+      "area": "Sample house meta houses 11 area.",
+      "do": "Sample house meta houses 11 do.",
+      "avoid": "Sample house meta houses 11 avoid.",
+      "love": "Sample house meta houses 11 love.",
+      "work": "Sample house meta houses 11 work.",
+      "money": "Sample house meta houses 11 money.",
+      "health": "Sample house meta houses 11 health."
+    },
+    "12": {
+      "headline": "Sample house meta houses 12 headline.",
+      "area": "Sample house meta houses 12 area.",
+      "do": "Sample house meta houses 12 do.",
+      "avoid": "Sample house meta houses 12 avoid.",
+      "love": "Sample house meta houses 12 love.",
+      "work": "Sample house meta houses 12 work.",
+      "money": "Sample house meta houses 12 money.",
+      "health": "Sample house meta houses 12 health."
+    }
+  },
+  "phases": {
+    "new_moon": "Sample house meta phases new_moon.",
+    "waxing_crescent": "Sample house meta phases waxing_crescent.",
+    "first_quarter": "Sample house meta phases first_quarter.",
+    "waxing_gibbous": "Sample house meta phases waxing_gibbous.",
+    "full_moon": "Sample house meta phases full_moon.",
+    "waning_gibbous": "Sample house meta phases waning_gibbous.",
+    "last_quarter": "Sample house meta phases last_quarter.",
+    "waning_crescent": "Sample house meta phases waning_crescent."
+  },
+  "retrograde": {
+    "mercury": "Sample house meta retrograde mercury.",
+    "venus": "Sample house meta retrograde venus.",
+    "both": "Sample house meta retrograde both."
+  },
+  "glossary": {
+    "moonSign": "Sample house meta glossary moonSign.",
+    "house": "Sample house meta glossary house.",
+    "phase": "Sample house meta glossary phase.",
+    "retrograde": "Sample house meta glossary retrograde."
+  }
+}

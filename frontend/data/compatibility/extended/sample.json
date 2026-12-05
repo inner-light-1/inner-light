@@ -1,0 +1,7 @@
+{
+  "aries-aries": {
+    "chemistry": "Sample chemistry text. This is sample text shipped with the public AGPL source so the site builds without the private editorial content. Production replaces it with the Inner Light content package before each build.",
+    "everyday": "Sample everyday text. This is sample text shipped with the public AGPL source so the site builds without the private editorial content. Production replaces it with the Inner Light content package before each build.",
+    "longTerm": "Sample long-term text. This is sample text shipped with the public AGPL source so the site builds without the private editorial content. Production replaces it with the Inner Light content package before each build."
+  }
+}

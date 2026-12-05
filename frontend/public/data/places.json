@@ -1,0 +1,41 @@
+{
+  "attribution": "Place index derived from GeoNames cities5000 (CC BY 4.0). https://www.geonames.org/",
+  "count": 5,
+  "places": [
+    [
+      "Mumbai",
+      "India",
+      19.07283,
+      72.88261,
+      "Asia/Kolkata"
+    ],
+    [
+      "Delhi",
+      "India",
+      28.65195,
+      77.23149,
+      "Asia/Kolkata"
+    ],
+    [
+      "London",
+      "United Kingdom",
+      51.50853,
+      -0.12574,
+      "Europe/London"
+    ],
+    [
+      "New York City",
+      "United States",
+      40.71427,
+      -74.00597,
+      "America/New_York"
+    ],
+    [
+      "Sydney",
+      "Australia",
+      -33.86785,
+      151.20732,
+      "Australia/Sydney"
+    ]
+  ]
+}

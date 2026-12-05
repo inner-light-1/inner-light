@@ -1,0 +1,107 @@
+# LOCAL DEV ONLY.
+# Production compose / k8s lives in inner-light-infra — do not treat this file
+# as a production deployment contract.
+#
+# api/worker depend_on migrate with condition: service_completed_successfully
+# (Compose v2.20+).
+
+x-api-image: &api-image
+  build:
+    context: .
+    dockerfile: Dockerfile
+  image: inner-light-api:local
+  # Linux CI (GitHub Actions) has no Docker Desktop DNS for this name.
+  extra_hosts:
+    - "host.docker.internal:host-gateway"
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: inner_light
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    # Cache keys always have a TTL; RQ queue/job keys typically do not.
+    # volatile-ttl evicts expiring cache keys under pressure, not queued jobs.
+    command:
+      - redis-server
+      - --maxmemory
+      - 128mb
+      - --maxmemory-policy
+      - volatile-ttl
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  migrate:
+    <<: *api-image
+    env_file:
+      - .env.example
+    environment:
+      DATABASE_URL: postgresql+asyncpg://postgres:postgres@postgres:5432/inner_light
+    # Image ENTRYPOINT is web/worker; clear it so this command is the process.
+    entrypoint: [""]
+    command: ["alembic", "upgrade", "head"]
+    healthcheck:
+      disable: true
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  api:
+    <<: *api-image
+    stop_grace_period: 30s
+    ports:
+      - "8001:8000"
+    env_file:
+      - .env.example
+    environment:
+      DATABASE_URL: postgresql+asyncpg://postgres:postgres@postgres:5432/inner_light
+      REDIS_URL: redis://redis:6379/0
+      CALC_ENGINE_BASE_URL: http://host.docker.internal:8000
+      ENTRYPOINT_MODE: web
+      UVICORN_RELOAD: "true"
+    volumes:
+      - ./app:/app/app
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  worker:
+    <<: *api-image
+    stop_grace_period: 30s
+    env_file:
+      - .env.example
+    command: ["python", "-m", "app.worker"]
+    environment:
+      DATABASE_URL: postgresql+asyncpg://postgres:postgres@postgres:5432/inner_light
+      REDIS_URL: redis://redis:6379/0
+      CALC_ENGINE_BASE_URL: http://host.docker.internal:8000
+      ENTRYPOINT_MODE: worker
+    volumes:
+      - ./app:/app/app
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy

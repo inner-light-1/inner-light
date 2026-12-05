@@ -1,0 +1,364 @@
+{
+  "meta": {
+    "year": 2026,
+    "engine": "inner-light-calc-engine DrikPanchangProvider",
+    "ayanamsha": "lahiri",
+    "rules": {
+      "dhanteras": "Trayodashi present during Pradosh (after sunset)",
+      "naraka-chaturdashi": "Chaturdashi present in the pre-sunrise abhyang snan window",
+      "diwali": "Amavasya present during Pradosh (after sunset)",
+      "govardhan-puja": "Pratipada present during Pratahkala (first fifth of the day)",
+      "bhai-dooj": "Dwitiya present during Aparahna (fourth fifth of the day)",
+      "dussehra": "Dashami present during Aparahna (fourth fifth of the day)"
+    },
+    "note": "One consistent classical rule per festival. Dhanteras and Diwali use Pradosh vyapini; Bhai Dooj and Dussehra use Aparahna; Govardhan uses Pratahkala Pratipada; Naraka Chaturdashi uses abhyang snan before sunrise.",
+    "sample": true,
+    "sampleFallbackCity": "delhi"
+  },
+  "byFestival": {
+    "dhanteras": {
+      "delhi": {
+        "date": "2026-11-06",
+        "rule": "Trayodashi present during Pradosh (after sunset)",
+        "tithiStart": "2026-11-06T10:31:08",
+        "tithiEnd": "2026-11-07T10:48:23",
+        "sunset": "17:32:46",
+        "sunrise": "06:36:22",
+        "pradoshWindow": "Sunset 17:32; Pradosh to 19:56"
+      },
+      "london": {
+        "date": "2026-11-06",
+        "rule": "Trayodashi present during Pradosh (after sunset)",
+        "tithiStart": "2026-11-06T05:01:08",
+        "tithiEnd": "2026-11-07T05:18:23",
+        "sunset": "16:25:10",
+        "sunrise": "07:02:25",
+        "pradoshWindow": "Sunset 16:25; Pradosh to 18:49"
+      },
+      "new-york": {
+        "date": "2026-11-06",
+        "rule": "Trayodashi present during Pradosh (after sunset)",
+        "tithiStart": "2026-11-06T00:01:08",
+        "tithiEnd": "2026-11-07T00:18:23",
+        "sunset": "16:46:46",
+        "sunrise": "06:32:02",
+        "pradoshWindow": "Sunset 16:46; Pradosh to 19:10"
+      }
+    },
+    "naraka-chaturdashi": {
+      "delhi": {
+        "date": "2026-11-08",
+        "rule": "Chaturdashi present in the pre-sunrise abhyang snan window",
+        "tithiStart": "2026-11-07T10:48:23",
+        "tithiEnd": "2026-11-08T11:28:22",
+        "sunset": "17:31:29",
+        "sunrise": "06:37:52",
+        "pradoshWindow": "Sunset 17:31; Pradosh to 19:55"
+      },
+      "london": {
+        "date": "2026-11-07",
+        "rule": "Chaturdashi present in the pre-sunrise abhyang snan window",
+        "tithiStart": "2026-11-07T05:18:23",
+        "tithiEnd": "2026-11-08T05:58:22",
+        "sunset": "16:23:31",
+        "sunrise": "07:04:11",
+        "pradoshWindow": "Sunset 16:23; Pradosh to 18:47"
+      },
+      "new-york": {
+        "date": "2026-11-07",
+        "rule": "Chaturdashi present in the pre-sunrise abhyang snan window",
+        "tithiStart": "2026-11-07T00:18:23",
+        "tithiEnd": "2026-11-08T00:58:22",
+        "sunset": "16:45:42",
+        "sunrise": "06:33:13",
+        "pradoshWindow": "Sunset 16:45; Pradosh to 19:09"
+      }
+    },
+    "diwali": {
+      "delhi": {
+        "date": "2026-11-08",
+        "rule": "Amavasya present during Pradosh (after sunset)",
+        "tithiStart": "2026-11-08T11:28:22",
+        "tithiEnd": "2026-11-09T12:32:06",
+        "sunset": "17:31:29",
+        "sunrise": "06:37:52",
+        "pradoshWindow": "Sunset 17:31; Pradosh to 19:55"
+      },
+      "london": {
+        "date": "2026-11-08",
+        "rule": "Amavasya present during Pradosh (after sunset)",
+        "tithiStart": "2026-11-08T05:58:22",
+        "tithiEnd": "2026-11-09T07:02:06",
+        "sunset": "16:21:54",
+        "sunrise": "07:05:56",
+        "pradoshWindow": "Sunset 16:21; Pradosh to 18:45"
+      },
+      "new-york": {
+        "date": "2026-11-08",
+        "rule": "Amavasya present during Pradosh (after sunset)",
+        "tithiStart": "2026-11-08T00:58:22",
+        "tithiEnd": "2026-11-09T02:02:06",
+        "sunset": "16:44:40",
+        "sunrise": "06:34:24",
+        "pradoshWindow": "Sunset 16:44; Pradosh to 19:08"
+      }
+    },
+    "govardhan-puja": {
+      "delhi": {
+        "date": "2026-11-10",
+        "rule": "Pratipada present during Pratahkala (first fifth of the day)",
+        "tithiStart": "2026-11-09T12:32:06",
+        "tithiEnd": "2026-11-10T14:00:37",
+        "sunset": "17:30:18",
+        "sunrise": "06:39:24",
+        "pradoshWindow": "Sunset 17:30; Pradosh to 19:54"
+      },
+      "london": {
+        "date": "2026-11-09",
+        "rule": "Pratipada present during Pratahkala (first fifth of the day)",
+        "tithiStart": "2026-11-09T08:30:37",
+        "tithiEnd": "2026-11-10T08:30:38",
+        "sunset": "16:20:19",
+        "sunrise": "07:07:41",
+        "pradoshWindow": "Sunset 16:20; Pradosh to 18:44"
+      },
+      "new-york": {
+        "date": "2026-11-09",
+        "rule": "Pratipada present during Pratahkala (first fifth of the day)",
+        "tithiStart": "2026-11-09T02:02:06",
+        "tithiEnd": "2026-11-10T03:30:37",
+        "sunset": "16:43:40",
+        "sunrise": "06:35:35",
+        "pradoshWindow": "Sunset 16:43; Pradosh to 19:07"
+      }
+    },
+    "bhai-dooj": {
+      "delhi": {
+        "date": "2026-11-11",
+        "rule": "Dwitiya present during Aparahna (fourth fifth of the day)",
+        "tithiStart": "2026-11-10T14:00:37",
+        "tithiEnd": "2026-11-11T15:53:55",
+        "sunset": "17:29:45",
+        "sunrise": "06:40:10",
+        "pradoshWindow": "Sunset 17:29; Pradosh to 19:53"
+      },
+      "london": {
+        "date": "2026-11-10",
+        "rule": "Dwitiya present during Aparahna (fourth fifth of the day)",
+        "tithiStart": "2026-11-10T08:30:38",
+        "tithiEnd": "2026-11-11T10:23:56",
+        "sunset": "16:18:46",
+        "sunrise": "07:09:27",
+        "pradoshWindow": "Sunset 16:18; Pradosh to 18:42"
+      },
+      "new-york": {
+        "date": "2026-11-10",
+        "rule": "Dwitiya present during Aparahna (fourth fifth of the day)",
+        "tithiStart": "2026-11-10T03:30:37",
+        "tithiEnd": "2026-11-11T05:23:55",
+        "sunset": "16:42:41",
+        "sunrise": "06:36:46",
+        "pradoshWindow": "Sunset 16:42; Pradosh to 19:06"
+      }
+    },
+    "dussehra": {
+      "delhi": {
+        "date": "2026-10-20",
+        "rule": "Dashami present during Aparahna (fourth fifth of the day)",
+        "tithiStart": "2026-10-20T12:50:56",
+        "tithiEnd": "2026-10-21T14:12:23",
+        "sunset": "17:46:53",
+        "sunrise": "06:24:38",
+        "pradoshWindow": "Sunset 17:46; Pradosh to 20:10"
+      },
+      "london": {
+        "date": "2026-10-20",
+        "rule": "Dashami present during Aparahna (fourth fifth of the day)",
+        "tithiStart": "2026-10-20T08:20:55",
+        "tithiEnd": "2026-10-21T09:42:22",
+        "sunset": "17:57:08",
+        "sunrise": "07:32:39",
+        "pradoshWindow": "Sunset 17:57; Pradosh to 20:21"
+      },
+      "new-york": {
+        "date": "2026-10-20",
+        "rule": "Dashami present during Aparahna (fourth fifth of the day)",
+        "tithiStart": "2026-10-20T03:20:56",
+        "tithiEnd": "2026-10-21T04:42:23",
+        "sunset": "18:08:27",
+        "sunrise": "07:12:32",
+        "pradoshWindow": "Sunset 18:08; Pradosh to 20:32"
+      }
+    }
+  },
+  "byCity": {
+    "delhi": {
+      "dhanteras": {
+        "date": "2026-11-06",
+        "rule": "Trayodashi present during Pradosh (after sunset)",
+        "tithiStart": "2026-11-06T10:31:08",
+        "tithiEnd": "2026-11-07T10:48:23",
+        "sunset": "17:32:46",
+        "sunrise": "06:36:22",
+        "pradoshWindow": "Sunset 17:32; Pradosh to 19:56"
+      },
+      "naraka-chaturdashi": {
+        "date": "2026-11-08",
+        "rule": "Chaturdashi present in the pre-sunrise abhyang snan window",
+        "tithiStart": "2026-11-07T10:48:23",
+        "tithiEnd": "2026-11-08T11:28:22",
+        "sunset": "17:31:29",
+        "sunrise": "06:37:52",
+        "pradoshWindow": "Sunset 17:31; Pradosh to 19:55"
+      },
+      "diwali": {
+        "date": "2026-11-08",
+        "rule": "Amavasya present during Pradosh (after sunset)",
+        "tithiStart": "2026-11-08T11:28:22",
+        "tithiEnd": "2026-11-09T12:32:06",
+        "sunset": "17:31:29",
+        "sunrise": "06:37:52",
+        "pradoshWindow": "Sunset 17:31; Pradosh to 19:55"
+      },
+      "govardhan-puja": {
+        "date": "2026-11-10",
+        "rule": "Pratipada present during Pratahkala (first fifth of the day)",
+        "tithiStart": "2026-11-09T12:32:06",
+        "tithiEnd": "2026-11-10T14:00:37",
+        "sunset": "17:30:18",
+        "sunrise": "06:39:24",
+        "pradoshWindow": "Sunset 17:30; Pradosh to 19:54"
+      },
+      "bhai-dooj": {
+        "date": "2026-11-11",
+        "rule": "Dwitiya present during Aparahna (fourth fifth of the day)",
+        "tithiStart": "2026-11-10T14:00:37",
+        "tithiEnd": "2026-11-11T15:53:55",
+        "sunset": "17:29:45",
+        "sunrise": "06:40:10",
+        "pradoshWindow": "Sunset 17:29; Pradosh to 19:53"
+      },
+      "dussehra": {
+        "date": "2026-10-20",
+        "rule": "Dashami present during Aparahna (fourth fifth of the day)",
+        "tithiStart": "2026-10-20T12:50:56",
+        "tithiEnd": "2026-10-21T14:12:23",
+        "sunset": "17:46:53",
+        "sunrise": "06:24:38",
+        "pradoshWindow": "Sunset 17:46; Pradosh to 20:10"
+      }
+    },
+    "london": {
+      "dhanteras": {
+        "date": "2026-11-06",
+        "rule": "Trayodashi present during Pradosh (after sunset)",
+        "tithiStart": "2026-11-06T05:01:08",
+        "tithiEnd": "2026-11-07T05:18:23",
+        "sunset": "16:25:10",
+        "sunrise": "07:02:25",
+        "pradoshWindow": "Sunset 16:25; Pradosh to 18:49"
+      },
+      "naraka-chaturdashi": {
+        "date": "2026-11-07",
+        "rule": "Chaturdashi present in the pre-sunrise abhyang snan window",
+        "tithiStart": "2026-11-07T05:18:23",
+        "tithiEnd": "2026-11-08T05:58:22",
+        "sunset": "16:23:31",
+        "sunrise": "07:04:11",
+        "pradoshWindow": "Sunset 16:23; Pradosh to 18:47"
+      },
+      "diwali": {
+        "date": "2026-11-08",
+        "rule": "Amavasya present during Pradosh (after sunset)",
+        "tithiStart": "2026-11-08T05:58:22",
+        "tithiEnd": "2026-11-09T07:02:06",
+        "sunset": "16:21:54",
+        "sunrise": "07:05:56",
+        "pradoshWindow": "Sunset 16:21; Pradosh to 18:45"
+      },
+      "govardhan-puja": {
+        "date": "2026-11-09",
+        "rule": "Pratipada present during Pratahkala (first fifth of the day)",
+        "tithiStart": "2026-11-09T08:30:37",
+        "tithiEnd": "2026-11-10T08:30:38",
+        "sunset": "16:20:19",
+        "sunrise": "07:07:41",
+        "pradoshWindow": "Sunset 16:20; Pradosh to 18:44"
+      },
+      "bhai-dooj": {
+        "date": "2026-11-10",
+        "rule": "Dwitiya present during Aparahna (fourth fifth of the day)",
+        "tithiStart": "2026-11-10T08:30:38",
+        "tithiEnd": "2026-11-11T10:23:56",
+        "sunset": "16:18:46",
+        "sunrise": "07:09:27",
+        "pradoshWindow": "Sunset 16:18; Pradosh to 18:42"
+      },
+      "dussehra": {
+        "date": "2026-10-20",
+        "rule": "Dashami present during Aparahna (fourth fifth of the day)",
+        "tithiStart": "2026-10-20T08:20:55",
+        "tithiEnd": "2026-10-21T09:42:22",
+        "sunset": "17:57:08",
+        "sunrise": "07:32:39",
+        "pradoshWindow": "Sunset 17:57; Pradosh to 20:21"
+      }
+    },
+    "new-york": {
+      "dhanteras": {
+        "date": "2026-11-06",
+        "rule": "Trayodashi present during Pradosh (after sunset)",
+        "tithiStart": "2026-11-06T00:01:08",
+        "tithiEnd": "2026-11-07T00:18:23",
+        "sunset": "16:46:46",
+        "sunrise": "06:32:02",
+        "pradoshWindow": "Sunset 16:46; Pradosh to 19:10"
+      },
+      "naraka-chaturdashi": {
+        "date": "2026-11-07",
+        "rule": "Chaturdashi present in the pre-sunrise abhyang snan window",
+        "tithiStart": "2026-11-07T00:18:23",
+        "tithiEnd": "2026-11-08T00:58:22",
+        "sunset": "16:45:42",
+        "sunrise": "06:33:13",
+        "pradoshWindow": "Sunset 16:45; Pradosh to 19:09"
+      },
+      "diwali": {
+        "date": "2026-11-08",
+        "rule": "Amavasya present during Pradosh (after sunset)",
+        "tithiStart": "2026-11-08T00:58:22",
+        "tithiEnd": "2026-11-09T02:02:06",
+        "sunset": "16:44:40",
+        "sunrise": "06:34:24",
+        "pradoshWindow": "Sunset 16:44; Pradosh to 19:08"
+      },
+      "govardhan-puja": {
+        "date": "2026-11-09",
+        "rule": "Pratipada present during Pratahkala (first fifth of the day)",
+        "tithiStart": "2026-11-09T02:02:06",
+        "tithiEnd": "2026-11-10T03:30:37",
+        "sunset": "16:43:40",
+        "sunrise": "06:35:35",
+        "pradoshWindow": "Sunset 16:43; Pradosh to 19:07"
+      },
+      "bhai-dooj": {
+        "date": "2026-11-10",
+        "rule": "Dwitiya present during Aparahna (fourth fifth of the day)",
+        "tithiStart": "2026-11-10T03:30:37",
+        "tithiEnd": "2026-11-11T05:23:55",
+        "sunset": "16:42:41",
+        "sunrise": "06:36:46",
+        "pradoshWindow": "Sunset 16:42; Pradosh to 19:06"
+      },
+      "dussehra": {
+        "date": "2026-10-20",
+        "rule": "Dashami present during Aparahna (fourth fifth of the day)",
+        "tithiStart": "2026-10-20T03:20:56",
+        "tithiEnd": "2026-10-21T04:42:23",
+        "sunset": "18:08:27",
+        "sunrise": "07:12:32",
+        "pradoshWindow": "Sunset 18:08; Pradosh to 20:32"
+      }
+    }
+  }
+}

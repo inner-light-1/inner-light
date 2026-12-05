@@ -1,0 +1,24 @@
+{
+  "source": "Lahiri calc-engine scan, 9 reference cities, 2026",
+  "note": "SAMPLE subset: production file lives in the private content package.",
+  "rows": [
+    {
+      "festival_slug": "maha-shivaratri",
+      "cluster_city": "delhi",
+      "civil_date": "2026-02-15",
+      "differs_from_delhi": false
+    },
+    {
+      "festival_slug": "maha-shivaratri",
+      "cluster_city": "london",
+      "civil_date": "2026-02-15",
+      "differs_from_delhi": false
+    },
+    {
+      "festival_slug": "maha-shivaratri",
+      "cluster_city": "new-york",
+      "civil_date": "2026-02-14",
+      "differs_from_delhi": true
+    }
+  ]
+}

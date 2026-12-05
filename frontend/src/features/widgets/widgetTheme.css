@@ -1,0 +1,289 @@
+/**
+ * Widget light/dark tokens built from the site palette (tailwind.config.ts).
+ * Scoped to [data-widget-theme] so embeds do not affect the rest of the site.
+ */
+
+.widget-shell {
+  min-height: 100vh;
+  background: var(--w-surface);
+  color: var(--w-on-surface);
+}
+
+.widget-panel {
+  display: flex;
+  min-height: 100%;
+  flex-direction: column;
+  background: var(--w-surface);
+  color: var(--w-on-surface);
+  padding: 1rem;
+}
+
+.widget-eyebrow {
+  font-family: var(--font-jetbrains), ui-monospace, monospace;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--w-secondary);
+}
+
+.widget-date {
+  margin-top: 0.25rem;
+  font-family: var(--font-jetbrains), ui-monospace, monospace;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--w-on-surface-variant);
+}
+
+.widget-title {
+  margin-top: 0.75rem;
+  font-family: var(--font-newsreader), ui-serif, Georgia, serif;
+  font-size: 1.5rem;
+  font-weight: 500;
+  line-height: 1.33;
+  color: var(--w-on-surface);
+}
+
+.widget-headline {
+  margin-top: 1rem;
+  font-size: 1rem;
+  line-height: 1.57;
+  color: var(--w-on-surface-variant);
+}
+
+.widget-muted {
+  margin-top: 0.75rem;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--w-on-surface-variant);
+}
+
+.widget-dl {
+  margin-top: 0.75rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.widget-dl-wide {
+  grid-column: span 2;
+}
+
+.widget-dt {
+  font-family: var(--font-jetbrains), ui-monospace, monospace;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--w-secondary);
+}
+
+.widget-dd {
+  margin-top: 0.125rem;
+  font-size: 1rem;
+  line-height: 1.57;
+  color: var(--w-on-surface);
+}
+
+.widget-dd-mono {
+  font-family: var(--font-jetbrains), ui-monospace, monospace;
+}
+
+.widget-select-wrap {
+  margin-top: 0.75rem;
+  display: block;
+}
+
+.widget-select {
+  width: 100%;
+  border: 1px solid var(--w-outline-variant);
+  background: var(--w-surface-container-lowest);
+  padding: 0.5rem 0.75rem;
+  font-family: var(--font-newsreader), ui-serif, Georgia, serif;
+  font-size: 1.125rem;
+  font-weight: 500;
+  line-height: 1.37;
+  color: var(--w-primary);
+}
+
+.widget-select:focus-visible {
+  outline: 2px solid var(--w-primary);
+  outline-offset: 2px;
+}
+
+.widget-sign-pinned {
+  margin-top: 0.75rem;
+  font-family: var(--font-newsreader), ui-serif, Georgia, serif;
+  font-size: 1.125rem;
+  font-weight: 500;
+  line-height: 1.37;
+  color: var(--w-primary);
+}
+
+.widget-lines {
+  margin-top: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.widget-line-label {
+  font-family: var(--font-jetbrains), ui-monospace, monospace;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--w-secondary);
+}
+
+.widget-line-body {
+  margin-top: 0.125rem;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--w-on-surface-variant);
+}
+
+.widget-credit {
+  margin-top: auto;
+  border-top: 1px solid var(--w-outline-variant);
+  padding-top: 0.75rem;
+  text-align: center;
+  font-family: var(--font-jetbrains), ui-monospace, monospace;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--w-secondary);
+}
+
+.widget-credit a {
+  color: var(--w-primary);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--w-primary) 40%, transparent);
+  text-underline-offset: 2px;
+}
+
+.widget-credit a:hover {
+  color: var(--w-primary-hover);
+  text-decoration-color: var(--w-primary-hover);
+}
+
+.widget-status {
+  margin-top: 0.75rem;
+  font-family: var(--font-newsreader), ui-serif, Georgia, serif;
+  font-size: 1.125rem;
+  font-weight: 500;
+  line-height: 1.37;
+  color: var(--w-on-surface);
+}
+
+.widget-status-yes {
+  color: var(--w-primary);
+}
+
+.widget-list {
+  margin-top: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.widget-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  border-bottom: 1px solid var(--w-outline-variant);
+  padding-bottom: 0.5rem;
+  font-size: 0.9375rem;
+  color: var(--w-on-surface);
+}
+
+.widget-form {
+  margin-top: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.widget-form-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.widget-form-row label {
+  font-family: var(--font-jetbrains), ui-monospace, monospace;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--w-secondary);
+}
+
+.widget-input {
+  width: 100%;
+  border: 1px solid var(--w-outline-variant);
+  background: var(--w-surface-container-lowest);
+  padding: 0.5rem 0.75rem;
+  font-family: var(--font-jetbrains), ui-monospace, monospace;
+  font-size: 0.875rem;
+  color: var(--w-on-surface);
+}
+
+.widget-input:focus-visible {
+  outline: 2px solid var(--w-primary);
+  outline-offset: 2px;
+}
+
+.widget-button {
+  align-self: flex-start;
+  border: 0;
+  background: var(--w-primary);
+  color: var(--w-surface-container-lowest);
+  padding: 0.5rem 1rem;
+  font-family: var(--font-jetbrains), ui-monospace, monospace;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.widget-button:hover {
+  background: var(--w-primary-hover);
+}
+
+.widget-privacy {
+  margin-top: 0.75rem;
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  color: var(--w-on-surface-variant);
+}
+
+/* Light: site surface / primary tokens */
+[data-widget-theme="light"] {
+  --w-surface: #fdf8f6;
+  --w-on-surface: #1c1b1a;
+  --w-on-surface-variant: #55433c;
+  --w-secondary: #516071;
+  --w-primary: #994522;
+  --w-primary-hover: #b85d38;
+  --w-outline-variant: #dbc1b8;
+  --w-surface-container-lowest: #ffffff;
+  color-scheme: light;
+}
+
+/* Dark: inverse / dimmed equivalents of the same palette */
+[data-widget-theme="dark"] {
+  --w-surface: #1c1b1a;
+  --w-on-surface: #f4f0ee;
+  --w-on-surface-variant: #dbc1b8;
+  --w-secondary: #b8c8dc;
+  --w-primary: #ffb59a;
+  --w-primary-hover: #ffdbce;
+  --w-outline-variant: #55433c;
+  --w-surface-container-lowest: #31302f;
+  color-scheme: dark;
+}

@@ -1,0 +1,44 @@
+{
+  "aries-aries": {
+    "a": "aries",
+    "b": "aries",
+    "headline": "Sample pairing",
+    "summary": "Sample summary text for aries-aries. This is sample text shipped with the public AGPL source so the site builds without the private editorial content. Production replaces it with the Inner Light content package before each build.",
+    "feels": "Sample feels text for aries-aries. This is sample text shipped with the public AGPL source so the site builds without the private editorial content. Production replaces it with the Inner Light content package before each build.",
+    "works": "Sample works text for aries-aries. This is sample text shipped with the public AGPL source so the site builds without the private editorial content. Production replaces it with the Inner Light content package before each build.",
+    "strains": "Sample strains text for aries-aries. This is sample text shipped with the public AGPL source so the site builds without the private editorial content. Production replaces it with the Inner Light content package before each build.",
+    "helps": "Sample helps text for aries-aries. This is sample text shipped with the public AGPL source so the site builds without the private editorial content. Production replaces it with the Inner Light content package before each build.",
+    "facts": {
+      "angle": 0,
+      "aspect": "Conjunction",
+      "elements": "Fire and fire",
+      "modalities": "Cardinal and cardinal",
+      "rulers": "Same ruler: Mars",
+      "houses": "Same sign",
+      "relationType": "Same sign",
+      "bhakoot": "7 of 7",
+      "bhakootNote": "No Bhakoot dosha"
+    }
+  },
+  "aries-leo": {
+    "a": "aries",
+    "b": "leo",
+    "headline": "Sample pairing",
+    "summary": "Sample summary text for aries-leo. This is sample text shipped with the public AGPL source so the site builds without the private editorial content. Production replaces it with the Inner Light content package before each build.",
+    "feels": "Sample feels text for aries-leo. This is sample text shipped with the public AGPL source so the site builds without the private editorial content. Production replaces it with the Inner Light content package before each build.",
+    "works": "Sample works text for aries-leo. This is sample text shipped with the public AGPL source so the site builds without the private editorial content. Production replaces it with the Inner Light content package before each build.",
+    "strains": "Sample strains text for aries-leo. This is sample text shipped with the public AGPL source so the site builds without the private editorial content. Production replaces it with the Inner Light content package before each build.",
+    "helps": "Sample helps text for aries-leo. This is sample text shipped with the public AGPL source so the site builds without the private editorial content. Production replaces it with the Inner Light content package before each build.",
+    "facts": {
+      "angle": 120,
+      "aspect": "Trine",
+      "elements": "Fire and fire",
+      "modalities": "Cardinal and fixed",
+      "rulers": "Mars and Sun: Mars treats Sun as friend, Sun treats Mars as friend",
+      "houses": "Aries counts Leo as its 5th sign; Leo counts Aries as its 9th",
+      "relationType": "Navapancham (5th and 9th)",
+      "bhakoot": "0 of 7",
+      "bhakootNote": "Traditional Bhakoot dosha, softened because the two signs share a ruler or have friendly rulers"
+    }
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "source": "SAMPLE subset of the production seed (private content package).",
+  "note": "Legacy seed for non-engine festivals. Diwali-season dates (Dhanteras through Bhai Dooj, plus Dussehra) are overridden at runtime from festival-observances-2026.json via observeFestivalCivilDate.",
+  "festivals": [
+    {
+      "id": "vijayadazamI_vidyArambhaH",
+      "slug": "dussehra",
+      "date": "2026-10-20",
+      "tithi": "Shukla Dashami",
+      "cityDates": [
+        {
+          "city": "los-angeles",
+          "date": "2026-10-20"
+        },
+        {
+          "city": "new-york",
+          "date": "2026-10-20"
+        },
+        {
+          "city": "port-of-spain",
+          "date": "2026-10-20"
+        }
+      ]
+    },
+    {
+      "id": "karaka-caturthI",
+      "slug": "karwa-chauth",
+      "date": "2026-10-29",
+      "tithi": "Krishna Chaturthi",
+      "cityDates": [
+        {
+          "city": "london",
+          "date": "2026-10-29",
+          "noting_tithi_ends_before_moonrise": true
+        },
+        {
+          "city": "los-angeles",
+          "date": "2026-10-28"
+        },
+        {
+          "city": "new-york",
+          "date": "2026-10-28"
+        },
+        {
+          "city": "port-of-spain",
+          "date": "2026-10-28"
+        }
+      ]
+    },
+    {
+      "id": "dhana-trayOdazI",
+      "slug": "dhanteras",
+      "date": "2026-11-06",
+      "tithi": "Krishna Trayodashi",
+      "cityDates": []
+    },
+    {
+      "id": "dIpAvalI_or_lakSmI-kubEra-pUjA",
+      "slug": "diwali",
+      "date": "2026-11-08",
+      "tithi": "Amavasya"
+    },
+    {
+      "id": "yama_or_bhrAtR-dvitIyA",
+      "slug": "bhai-dooj",
+      "date": "2026-11-11",
+      "tithi": "Shukla Dwitiya",
+      "cityDates": [
+        {
+          "city": "los-angeles",
+          "date": "2026-11-10"
+        },
+        {
+          "city": "new-york",
+          "date": "2026-11-10"
+        }
+      ]
+    }
+  ]
+}

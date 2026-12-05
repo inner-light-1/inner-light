@@ -1,0 +1,38 @@
+{
+  "source": "Anand city, Gujarat (Nominatim city point 22.5586555N, 72.9627227E), 2026-09-10 12:00 IST (UTC+5:30). Sidereal Lagna and grahas from this stack at that instant (06:30 UTC), Lahiri, NODE_MODE=mean. Landmarks: Lagna Scorpio Anuradha pada 2 (~8°33'); Sun Leo ~143°. Public request submits the city lat/long directly (search-and-select), not a bare {city, country} geocode.",
+  "birth_date": "2026-09-10",
+  "birth_time": "12:00:00",
+  "place": { "latitude": 22.5586555, "longitude": 72.9627227 },
+  "expected": {
+    "western": {
+      "planets": {
+        "Sun": { "sign": "Virgo", "longitude": 167.582989 },
+        "Moon": { "sign": "Virgo", "longitude": 156.359003 },
+        "Mercury": { "sign": "Virgo", "longitude": 179.304539 },
+        "Venus": { "sign": "Libra", "longitude": 209.955853 },
+        "Mars": { "sign": "Cancer", "longitude": 109.210034 },
+        "Jupiter": { "sign": "Leo", "longitude": 135.615564 },
+        "Saturn": { "sign": "Aries", "longitude": 13.109541 }
+      }
+    },
+    "vedic": {
+      "lagna": {
+        "sign": "Scorpio",
+        "nakshatra": "Anuradha",
+        "pada": 2,
+        "longitude": 218.561203
+      },
+      "grahas": {
+        "Sun": { "sign": "Leo", "longitude": 143.350434 },
+        "Moon": { "sign": "Leo", "longitude": 132.126502 },
+        "Mars": { "sign": "Gemini", "longitude": 84.977477 },
+        "Mercury": { "sign": "Virgo", "longitude": 155.071988 },
+        "Jupiter": { "sign": "Cancer", "longitude": 111.383006 },
+        "Venus": { "sign": "Libra", "longitude": 185.723297 },
+        "Saturn": { "sign": "Pisces", "longitude": 348.876982 },
+        "Rahu": { "sign": "Aquarius", "longitude": 304.580574 },
+        "Ketu": { "sign": "Leo", "longitude": 124.580574 }
+      }
+    }
+  }
+}

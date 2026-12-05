@@ -1,0 +1,22 @@
+---
+title: "Example post"
+date: "2026-01-01"
+updated: "2026-01-01"
+description: "A short sample post that shows the frontmatter fields the blog loader expects."
+slug: "example"
+answer: "This is a sample post. Production articles live in the private Inner Light content package."
+inShort:
+  - "Blog posts are MDX files in content/blog with YAML frontmatter."
+  - "Required fields are title, description, date, slug and answer."
+faq:
+  - question: "Where are the real articles?"
+    answer: "In the private content package, copied over these samples by scripts/apply-private-content.mjs before a production build."
+---
+
+This file is a placeholder. It exists so the public AGPL source of Inner Light builds and renders a blog page without the private editorial articles.
+
+## How the blog works
+
+Each `.mdx` file in `content/blog` becomes a page at `/blog/<slug>`. The loader in `src/features/blog/posts.ts` reads frontmatter with gray-matter and renders the body with next-mdx-remote.
+
+Try the [panchang](/panchang) or the [birth chart calculator](/astrology/birth-chart) to see the calculation tools.

@@ -1,0 +1,17 @@
+{
+  "name": "Inner Light (sample build)",
+  "short_name": "Sample",
+  "description": "Public AGPL sample build. Production manifest and icons ship in the private content package.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#fdf8f6",
+  "theme_color": "#994522",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

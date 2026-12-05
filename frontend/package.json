@@ -1,0 +1,63 @@
+{
+  "name": "inner-light-frontend",
+  "version": "0.1.0",
+  "private": true,
+  "license": "AGPL-3.0-or-later",
+  "author": "Inner Light <aanukul@inner-light.live>",
+  "scripts": {
+    "dev": "next dev",
+    "prebuild": "node scripts/prebuild.mjs",
+    "seo:generate": "npx --yes tsx@4 scripts/generate-seo-files.ts",
+    "prebuild:almanac": "npx --yes tsx@4 scripts/prebuild-almanac-window.ts",
+    "check:blog-engine": "npx --yes tsx@4 scripts/check-blog-engine-tables.ts",
+    "check:festival-dates": "npx --yes tsx@4 scripts/check-festival-dates.ts",
+    "check:city-depth": "npx --yes tsx@4 scripts/check-city-depth-uniqueness.ts",
+    "check:sky-events": "npx --yes tsx@4 scripts/check-sky-events-coverage.ts",
+    "check:horoscope-bank": "npx --yes tsx@4 scripts/check-horoscope-bank.ts",
+    "build": "next build",
+    "postbuild": "node scripts/postbuild-static.cjs",
+    "routing:generate": "node scripts/generate-static-routing.cjs",
+    "routing:check": "node scripts/generate-static-routing.cjs --check",
+    "start": "next start",
+    "lint": "next lint",
+    "preview:horoscopes": "npx --yes tsx@4 scripts/preview-horoscopes.ts",
+    "preview:social": "npx --yes tsx@4 scripts/preview-social-feed.ts",
+    "check:legal": "npx --yes tsx@4 scripts/check-legal-placeholders.ts",
+    "check:blog": "npx --yes tsx@4 scripts/check-blog-frontmatter.ts",
+    "check:indexable": "npx --yes tsx@4 scripts/check-indexable.ts",
+    "smoke:googlebot": "npx --yes tsx@4 scripts/smoke-googlebot.ts",
+    "submit:indexnow": "npx --yes tsx@4 scripts/submit-indexnow.ts",
+    "preview:static": "npm run build && wrangler dev -c wrangler.static.jsonc",
+    "content:apply": "node scripts/apply-private-content.mjs",
+    "deploy:cf": "npm run prebuild:almanac && npm run build && wrangler deploy -c wrangler.static.jsonc"
+  },
+  "dependencies": {
+    "@microsoft/clarity": "^1.0.2",
+    "@tanstack/react-query": "^5.62.8",
+    "gray-matter": "^4.0.3",
+    "next": "^15.5.29",
+    "next-mdx-remote": "^6.0.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remark-gfm": "^4.0.1",
+    "server-only": "^0.0.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20.17.10",
+    "@types/react": "^18.3.18",
+    "@types/react-dom": "^18.3.5",
+    "autoprefixer": "^10.4.20",
+    "eslint": "^8.57.1",
+    "eslint-config-next": "^15.5.29",
+    "playwright": "^1.49.1",
+    "postcss": "^8.4.49",
+    "rclone.js": "^0.6.6",
+    "tailwindcss": "^3.4.17",
+    "typescript": "^5.7.2",
+    "wrangler": "^4.170.0"
+  },
+  "optionalDependencies": {
+    "@emnapi/core": "1.11.3",
+    "@emnapi/runtime": "1.11.3"
+  }
+}

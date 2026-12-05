@@ -1,0 +1,7 @@
+# Vendored calculation core from
+# https://github.com/rsaisankalp/vedic-jyotish-api
+# MIT License — see LICENSE in this directory.
+# Not published on PyPI (checked 2026-09-07). D1, D9/varga, and dasha helpers
+# are included; Swiss Ephemeris calls stay in app/services/ephemeris.py.
+# Divisional charts consume caller-supplied D1 longitudes (including Rahu/Ketu
+# under Inner Light NODE_MODE) and do not recompute a Mean Node themselves.
