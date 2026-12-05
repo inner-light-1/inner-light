@@ -1,6 +1,3 @@
-# SPDX-License-Identifier: AGPL-3.0-or-later
-# Copyright (C) 2026 Inner Light
-
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 
@@ -21,6 +18,7 @@ from app.api.v1.vedic import router as vedic_router
 from app.core.config import get_settings
 from app.health import check_health
 from app.lifecycle import close_all_resources, open_web_resources
+from app.middleware.origin_restore import RestoreOriginMiddleware
 from app.schemas.health import HealthReport
 
 settings = get_settings()
@@ -44,9 +42,8 @@ app = FastAPI(
 )
 app.state.limiter = limiter
 app.add_middleware(SlowAPIMiddleware)
-# Added last so it is the outermost middleware: preflights are answered before
-# rate limiting and 429/error responses still carry CORS headers. Auth is
-# header-based (no cookies), so credentials stay disabled.
+# CORS near the outside. RestoreOrigin is added last so it is outermost and can
+# rebuild Origin from Referer when Traefik strips it (otherwise OPTIONS → 405).
 app.add_middleware(
     CORSMiddleware,
     allow_origins=list(settings.cors_origins),
@@ -56,6 +53,7 @@ app.add_middleware(
     allow_credentials=False,
     max_age=600,
 )
+app.add_middleware(RestoreOriginMiddleware)
 register_exception_handlers(app)
 
 app.include_router(astrology_router, prefix="/api/v1")
