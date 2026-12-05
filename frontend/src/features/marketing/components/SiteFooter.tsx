@@ -157,18 +157,21 @@ export function SiteFooter() {
             <p className="text-[11px] text-outline">
               Calculations governed by Swiss Ephemeris and Lahiri Ayanamsha algorithms.
             </p>
-            {getSourceCodeUrl() ? (
-              <p className="text-[11px] text-outline">
-                <a
-                  href={getSourceCodeUrl()}
-                  className="transition-colors hover:text-primary"
-                  rel="noopener noreferrer"
-                  target="_blank"
-                >
-                  Source code
-                </a>
-              </p>
-            ) : null}
+            {(() => {
+              const sourceUrl = getSourceCodeUrl();
+              return sourceUrl ? (
+                <p className="text-[11px] text-outline">
+                  <a
+                    href={sourceUrl}
+                    className="transition-colors hover:text-primary"
+                    rel="noopener noreferrer"
+                    target="_blank"
+                  >
+                    Source code
+                  </a>
+                </p>
+              ) : null;
+            })()}
             <p className="text-[11px] text-outline">
               <a
                 href="https://astrodir.com/item/inner-light?utm_source=badge&utm_medium=referral&utm_campaign=listed_badge&utm_content=text_link"
