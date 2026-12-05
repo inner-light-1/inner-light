@@ -127,3 +127,9 @@ export const FOOTER_SECTIONS: FooterSection[] = [
   { id: "panchang-numerology", title: "Panchang & Numerology", links: FOOTER_PANCHANG_NUMEROLOGY },
   { id: "learn-resources", title: "Learn & Resources", links: FOOTER_LEARN_RESOURCES },
 ];
+
+/** AGPL source offer link when NEXT_PUBLIC_SOURCE_CODE_URL is set at build time. */
+export function getSourceCodeUrl(): string | null {
+  const raw = process.env.NEXT_PUBLIC_SOURCE_CODE_URL?.trim();
+  return raw ? raw.replace(/\/+$/, "") : null;
+}
