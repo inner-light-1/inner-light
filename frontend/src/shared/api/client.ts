@@ -1,9 +1,6 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (C) 2026 Inner Light
-
 /**
  * Browser-safe API client. Calls the public inner-light-api directly
- * (`https://api.inner-light.live` unless NEXT_PUBLIC_INNER_LIGHT_API_BASE_URL overrides it);
+ * (same-origin `/api/v1/*` via the Worker proxy, unless NEXT_PUBLIC_INNER_LIGHT_API_BASE_URL overrides it);
  * there are no same-origin /api/* Route Handlers under static export.
  * The server-only client with the API key lives in server.ts and must not be imported
  * from Client Components or hooks.

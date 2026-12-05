@@ -1,6 +1,3 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (C) 2026 Inner Light
-
 /**
  * Tiny gateway Worker in front of the static export (`out/`).
  *
@@ -164,6 +161,48 @@ function legacyRedirect(url: URL): Response | null {
   return null;
 }
 
+/**
+ * Same-origin proxy for browser calculators. Coolify/Traefik currently drops
+ * CORS headers on api.inner-light.live, so the static Worker forwards /api/v1/*
+ * server-side (no browser CORS).
+ */
+async function proxyPublicApi(request: Request, env: Env): Promise<Response> {
+  const url = new URL(request.url);
+  const upstreamOrigin = (env.INNER_LIGHT_API_BASE_URL?.trim() || "https://api.inner-light.live").replace(
+    /\/+$/,
+    "",
+  );
+  const target = `${upstreamOrigin}${url.pathname}${url.search}`;
+
+  const headers = new Headers(request.headers);
+  headers.delete("host");
+  headers.set("x-forwarded-host", url.host);
+  headers.set("x-forwarded-proto", url.protocol.replace(":", ""));
+
+  const init: RequestInit = {
+    method: request.method,
+    headers,
+    redirect: "manual",
+  };
+  if (request.method !== "GET" && request.method !== "HEAD" && request.method !== "OPTIONS") {
+    init.body = request.body;
+    Object.assign(init, { duplex: "half" });
+  }
+
+  let upstream: Response;
+  try {
+    upstream = await fetch(target, init);
+  } catch {
+    return json({ error: { code: "upstream_unreachable", message: "API temporarily unavailable.", retryable: true } }, 502);
+  }
+
+  const out = new Headers(upstream.headers);
+  out.delete("transfer-encoding");
+  // Same-origin response — browsers do not need ACAO, but keep cache honest.
+  out.set("Cache-Control", out.get("Cache-Control") ?? "no-store");
+  return new Response(upstream.body, { status: upstream.status, statusText: upstream.statusText, headers: out });
+}
+
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
@@ -178,6 +217,10 @@ export default {
 
     if (url.pathname === "/api/internal/social-feed") {
       return handleSocialFeed(request, env);
+    }
+
+    if (url.pathname.startsWith("/api/v1/")) {
+      return proxyPublicApi(request, env);
     }
 
     if (request.method === "GET" || request.method === "HEAD") {
