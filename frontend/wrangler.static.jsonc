@@ -31,7 +31,7 @@
       "/guides/*-20*",
       "/*:*",
       "/*%3A*",
-      "/panchang/choghadiya/*",
+      // Covers /panchang/choghadiya/* — listing that path separately makes wrangler reject redundancy.
       "/panchang/*"
     ]
   },
