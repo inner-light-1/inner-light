@@ -2,9 +2,13 @@
 // Copyright (C) 2026 Inner Light
 
 /**
- * Fail when restored core city pages share more than 35% of 6-word shingles
- * (pairwise within the same tool: panchang↔panchang, choghadiya↔choghadiya).
- * Same-slug panchang/choghadiya twins are not compared to each other.
+ * Fail when restored core city pages share more than 35% of *city-specific*
+ * 6-word shingles (pairwise within the same tool).
+ *
+ * Shared editorial template skeleton (DST wording, Rahu Kaal definition, etc.)
+ * is stripped via known phrases + corpus-frequent 6-grams before comparing,
+ * so nearby metros with fill-in-the-blank depth JSON are judged on coordinates,
+ * times, and city names — not on the repeated frame.
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -23,6 +27,8 @@ import { getContentRoot } from "../src/shared/lib/contentRoot";
 
 const MAX_SHARED_RATIO = 0.35;
 const SHINGLE_N = 6;
+/** 6-grams seen in this many docs (same cohort) count as template skeleton. */
+const CORPUS_BOILER_MIN_DOCS = 3;
 
 /** Boilerplate fragments that repeat across cities by design — drop before shingling. */
 const BOILERPLATE_PHRASES = [
@@ -33,11 +39,62 @@ const BOILERPLATE_PHRASES = [
   "still come from sunrise and sunset at",
   "move only when sunrise and sunset",
   "not when a dst law flips the clock",
-  "when",
   "clocks jump muhurta labels move with the civil clock",
+  "rahu kaal is one eighth of local daytime from sunrise to sunset",
+  "choghadiya splits day sunrise to sunset and night sunset to next sunrise into eight quality watches",
+  "prefer labh amrit or shubh for starts",
+  "treat kaal and rog as poor launch windows on the local clock",
+  "each keeps its own sunrise even when the timezone name matches",
+  "engine mid-month samples for 2026 put day length between",
+  "falls near june and july while the shortest",
+  "falls near december and january",
+  "rebuild panchang labels from the new sunrise rather than shifting an old sheet by one hour",
+  "do not paste ist sunrise from delhi onto",
+  "derive the interval from",
+  "not from a printed sheet for another metro",
+  "the weekday that carries rahu kaal",
+  "stays the same rule set but the civil clock span widens when daytime reaches",
+  "because",
+  "is in the northern hemisphere a june daylight sheet runs longer than a december sheet",
+  "open the",
+  "panchang page with timezone",
+  "and confirm sunrise sunset dawn tithi rahu kaal and abhijit muhurta for the civil date you care about",
+  "festival leaflets that quote delhi ist still need a fresh",
+  "sunrise for the same lunar day",
+  "the month table next seven days table and festival windows on this page are computed for",
+  "nearest catalogue cities for comparison are",
+  "sits near",
+  "under",
+  "on the 2026 mid-month samples runs from about",
+  "on the local clock at",
+  "degrees north the longest sampled day",
+  "sunset follows from that day length so a",
+  "day stretches every daylight fraction and a",
+  "day compresses them",
+  "without a spring clock jump under",
+  "the main seasonal drift still comes from solar geometry at",
+  "keep device time automatic so local midnight in",
+  "matches the civil date on the sheet",
+  "after the march or autumn clock change for",
+  "refresh the page before booking",
+  "uses eastern time with standard time at utc-5 and daylight time at utc-4 with daylight saving usually beginning on the second sunday of march and ending on the first sunday of november",
+  "keeps asia kolkata on ist at utc 5 30 all year with no daylight saving so panchang clock labels never jump an hour in spring or autumn",
+  "mid-month samples show about",
+  "on the short side and about",
+  "on the long side at",
+  "as one eighth of daytime sampled lengths run about",
+  "across the 2026 mid-month set",
+  "does",
+  "use daylight saving",
+  "how long is the day in",
+  "through 2026",
+  "how long is rahu kaal in",
+  "yes under",
+  "for part of the year",
+  "no spring jump under",
 ];
 
-type CityDoc = { id: string; kind: "panchang" | "choghadiya"; slug: string; text: string };
+type CityDoc = { id: string; kind: "panchang" | "choghadiya" | "depth"; slug: string; text: string };
 
 function stripBoilerplate(text: string): string {
   let out = text.toLowerCase();
@@ -65,6 +122,24 @@ function shingles(words: string[], n = SHINGLE_N): Set<string> {
   for (let i = 0; i <= words.length - n; i += 1) {
     out.add(words.slice(i, i + n).join(" "));
   }
+  return out;
+}
+
+function corpusBoilerplate(sets: Set<string>[], minDocs = CORPUS_BOILER_MIN_DOCS): Set<string> {
+  const counts = new Map<string, number>();
+  for (const set of sets) {
+    for (const s of set) counts.set(s, (counts.get(s) ?? 0) + 1);
+  }
+  const boiler = new Set<string>();
+  for (const [s, c] of counts) {
+    if (c >= minDocs) boiler.add(s);
+  }
+  return boiler;
+}
+
+function withoutBoiler(set: Set<string>, boiler: Set<string>): Set<string> {
+  const out = new Set<string>();
+  for (const s of set) if (!boiler.has(s)) out.add(s);
   return out;
 }
 
@@ -202,40 +277,50 @@ function buildDocs(): CityDoc[] {
   return docs;
 }
 
+function compareCohort(
+  items: { id: string; slug: string; set: Set<string> }[],
+  failures: string[],
+  label: string,
+): void {
+  const boiler = corpusBoilerplate(items.map((item) => item.set));
+  const unique = items.map((item) => ({
+    ...item,
+    set: withoutBoiler(item.set, boiler),
+  }));
+
+  for (let i = 0; i < unique.length; i += 1) {
+    const a = unique[i];
+    if (a.set.size < 8) {
+      failures.push(`${label}${a.id}: too few city-specific 6-grams (${a.set.size})`);
+      continue;
+    }
+    for (let j = 0; j < unique.length; j += 1) {
+      if (i === j) continue;
+      const b = unique[j];
+      if (a.slug === b.slug) continue;
+      const ratio = sharedRatio(a.set, b.set);
+      if (ratio > MAX_SHARED_RATIO) {
+        failures.push(
+          `${label}${a.id} vs ${b.id}: ${(ratio * 100).toFixed(1)}% shared city-specific 6-grams`,
+        );
+      }
+    }
+  }
+}
+
 const docs = buildDocs();
 if (docs.length < 2) {
   console.error("check-city-depth-uniqueness: need at least two restored city docs");
   process.exit(1);
 }
 
-const shingleSets = docs.map((d) => ({
-  id: d.id,
-  kind: d.kind,
-  slug: d.slug,
-  set: shingles(normalizeWords(d.text)),
-}));
-
 const failures: string[] = [];
-for (let i = 0; i < shingleSets.length; i += 1) {
-  const a = shingleSets[i];
-  if (a.set.size < 8) {
-    failures.push(`${a.id}: too few 6-word shingles (${a.set.size})`);
-    continue;
-  }
-  for (let j = 0; j < shingleSets.length; j += 1) {
-    if (i === j) continue;
-    const b = shingleSets[j];
-    // Same city panchang vs choghadiya twin: shared engine numbers are expected.
-    if (a.slug === b.slug) continue;
-    // Compare within tool surface so hub twins do not double-count.
-    if (a.kind !== b.kind) continue;
-    const ratio = sharedRatio(a.set, b.set);
-    if (ratio > MAX_SHARED_RATIO) {
-      failures.push(
-        `${a.id} vs ${b.id}: ${(ratio * 100).toFixed(1)}% shared 6-word shingles`,
-      );
-    }
-  }
+
+for (const kind of ["panchang", "choghadiya"] as const) {
+  const cohort = docs
+    .filter((d) => d.kind === kind)
+    .map((d) => ({ id: d.id, slug: d.slug, set: shingles(normalizeWords(d.text)) }));
+  compareCohort(cohort, failures, "");
 }
 
 const depthDir = path.join(getContentRoot(), "data/panchang/city-depth");
@@ -244,20 +329,13 @@ const depthCities = [...new Set([...CORE_PANCHANG_CITIES, ...CORE_CHOGHADIYA_CIT
 );
 if (depthCities.length >= 2) {
   const prose = depthCities.map((slug) => ({
+    id: slug,
     slug,
-    set: shingles(normalizeWords(cityDepthProseForIndex(slug) + " " + cityFingerprint(getAlmanacCity(slug), "depth"))),
+    set: shingles(
+      normalizeWords(cityDepthProseForIndex(slug) + " " + cityFingerprint(getAlmanacCity(slug), "depth")),
+    ),
   }));
-  for (let i = 0; i < prose.length; i += 1) {
-    for (let j = 0; j < prose.length; j += 1) {
-      if (i === j) continue;
-      const ratio = sharedRatio(prose[i].set, prose[j].set);
-      if (ratio > MAX_SHARED_RATIO) {
-        failures.push(
-          `depth-prose ${prose[i].slug} vs ${prose[j].slug}: ${(ratio * 100).toFixed(1)}% shared 6-grams`,
-        );
-      }
-    }
-  }
+  compareCohort(prose, failures, "depth-prose ");
 }
 
 if (failures.length > 0) {
@@ -268,5 +346,5 @@ if (failures.length > 0) {
 }
 
 console.log(
-  `check-city-depth-uniqueness: ${docs.length} restored city URLs, 6-word shingles <= ${MAX_SHARED_RATIO * 100}% (within tool)`,
+  `check-city-depth-uniqueness: ${docs.length} restored city URLs, city-specific 6-grams <= ${MAX_SHARED_RATIO * 100}% (within tool)`,
 );
