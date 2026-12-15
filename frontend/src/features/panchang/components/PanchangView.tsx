@@ -140,6 +140,7 @@ export function PanchangView({
       return;
     }
     autoPlaceStarted.current = true;
+    const pagePath = pathname;
     let cancelled = false;
     void (async () => {
       const { place, source } = await resolveVisitorPlace({
@@ -151,6 +152,8 @@ export function PanchangView({
         },
       });
       if (cancelled || !place) return;
+      // Skip if App Router already left this page (header/footer Link).
+      if (typeof window !== "undefined" && window.location.pathname !== pagePath) return;
       if (source === "default" && toPanchangQuery(defaults)) {
         // URL/default already drives the form; nothing to apply.
         return;
@@ -168,7 +171,7 @@ export function PanchangView({
     return () => {
       cancelled = true;
     };
-  }, [citySlug, commit, defaults]);
+  }, [citySlug, commit, defaults, pathname]);
 
   const onSubmit = useCallback(
     (next: PanchangFormValue) => {

@@ -138,6 +138,7 @@ export function ChoghadiyaView({
       return;
     }
     autoPlaceStarted.current = true;
+    const pagePath = pathname;
     let cancelled = false;
     void (async () => {
       const { place, source } = await resolveVisitorPlace({
@@ -149,6 +150,8 @@ export function ChoghadiyaView({
         },
       });
       if (cancelled || !place) return;
+      // Skip if App Router already left this page (header/footer Link).
+      if (typeof window !== "undefined" && window.location.pathname !== pagePath) return;
       if (source === "default") return;
       const next: PanchangFormValue = {
         ...defaults,
@@ -162,7 +165,7 @@ export function ChoghadiyaView({
     return () => {
       cancelled = true;
     };
-  }, [citySlug, commit, defaults]);
+  }, [citySlug, commit, defaults, pathname]);
 
   const onSubmit = useCallback(
     (next: PanchangFormValue) => {

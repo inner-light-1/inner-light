@@ -16,12 +16,19 @@ import {
   cityAlmanacFormValue,
 } from "@/features/panchang/lib/cityAlmanacDate";
 import { choghadiyaCityFaqs } from "@/features/panchang/lib/cityFaqs";
-import { loadCityChoghadiya, almanacGenerateStaticParams } from "@/features/panchang/lib/fetchCityAlmanac";
 import { CityAlmanacPlaceSection } from "@/features/panchang/components/CityAlmanacPlaceSection";
+import { CityServerAlmanacFacts } from "@/features/panchang/components/CityServerAlmanacFacts";
+import { loadCityDepthTables } from "@/features/panchang/lib/cityDepthTables";
+import {
+  almanacGenerateStaticParams,
+  loadCityChoghadiya,
+  loadCityPanchang,
+} from "@/features/panchang/lib/fetchCityAlmanac";
 import { loadCityYearAlmanacStats } from "@/features/panchang/lib/cityYearAlmanacStats";
 import { choghadiyaCityJsonLd } from "@/lib/seo/jsonld";
 import { choghadiyaCityFallbackMetadata } from "@/lib/seo/fallbackMetadata";
 import { fitTitle } from "@/lib/seo/fitTitle";
+import { isChoghadiyaIndexCity } from "@/lib/seo/indexPolicy";
 import { pageMetadata } from "@/lib/seo/pageMetadata";
 import { formatSkyDateShort } from "@/features/sky/lib/today";
 
@@ -70,7 +77,13 @@ export default async function ChoghadiyaCityPage({ params: paramsPromise }: City
   const date = cityAlmanacDate(city);
   const year = Number(date.slice(0, 4));
   const periods = await loadCityChoghadiya(city, date, false, { requirePrebuilt: true });
+  const panchang = isChoghadiyaIndexCity(city.slug)
+    ? await loadCityPanchang(city, date, false, { requirePrebuilt: true })
+    : null;
   const yearStats = periods ? await loadCityYearAlmanacStats(city, year) : null;
+  const depthTables = isChoghadiyaIndexCity(city.slug)
+    ? await loadCityDepthTables(city, date)
+    : null;
   const copy = cityPageCopy("Choghadiya", city, date);
   const faq = periods ? choghadiyaCityFaqs(city, date, periods) : [];
   const enrichment = getCoreEnrichment(basePath);
@@ -86,6 +99,19 @@ export default async function ChoghadiyaCityPage({ params: paramsPromise }: City
       explainerBody={<ChoghadiyaExplainerBody citySlug={city.slug} />}
       faq={faq}
       placeSection={placeSection}
+      serverFacts={
+        isChoghadiyaIndexCity(city.slug) ? (
+          <CityServerAlmanacFacts
+            current="choghadiya"
+            city={city}
+            date={date}
+            panchang={panchang}
+            periods={periods}
+            stats={yearStats}
+            tables={depthTables}
+          />
+        ) : undefined
+      }
       enrichment={
         enrichment ? (
           <CoreEnrichment content={enrichment} faqJsonLd={!periods} />

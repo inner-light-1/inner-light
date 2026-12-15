@@ -2,6 +2,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Copyright (C) 2026 Inner Light
 
+// SEO FROZEN until 2027-02-15 — changes require seo-manifest + SEO-CHANGELOG entry.
+
 /**
  * Generates public/_redirects and public/_headers (Cloudflare Workers static
  * assets format) from the frozen legacy next.config definitions in

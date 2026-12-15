@@ -12,11 +12,19 @@
  *   3. Regex redirects that Cloudflare `_redirects` cannot express:
  *        /guides|blog/<slug>-YYYY-MM-DD  -> /guides|blog/<slug>   (301)
  *        React-key leaks (/panchang:Panchang) -> clean path       (301)
- *   4. Everything else -> env.ASSETS.fetch(request).
+ *   4. GET /panchang/{city} and /panchang/choghadiya/{city} (exact city slugs) ->
+ *      serve static HTML but rewrite stale Dataset temporalCoverage when prebuilt
+ *      `/data/almanac/...` JSON for city-local today is present (static export
+ *      embeds dates at build time). Post-deploy smoke asserts freshness ±1 day.
+ *      **Scheduled deploy must run daily** (deploy-static.yml cron) so builds and
+ *      almanac JSON stay aligned with city-local today.
+ *   5. Everything else -> env.ASSETS.fetch(request).
  *
  * www -> apex is NOT done here (would force Worker invocation for every request);
  * use a Cloudflare Redirect Rule (see public/_redirects header).
  */
+import { civilDateInZone } from "../../../src/features/panchang/lib/civilTime";
+import { getAlmanacCity } from "../../../src/shared/config/cities";
 import { isValidNewsletterEmail } from "../../../src/shared/lib/newsletterEmail";
 
 import type { Env } from "./env";
@@ -126,6 +134,90 @@ async function handleNewsletter(request: Request, env: Env): Promise<Response> {
 const DATED_SLUG = /^\/(guides|blog)\/(.+)-\d{4}-\d{2}-\d{2}\/?$/;
 
 /** Paths that used to be leaked as `<path>:<label>` from React list keys. */
+const PANCHANG_HUB_SEGMENTS = new Set(["choghadiya", "rahu-kaal", "abhijit-muhurta", "cities"]);
+
+type CityAlmanacRoute = { kind: "panchang" | "choghadiya"; slug: string };
+
+function parseCityAlmanacRoute(pathname: string): CityAlmanacRoute | null {
+  const path = pathname.replace(/\/$/, "") || "/";
+  const choghadiya = /^\/panchang\/choghadiya\/([^/]+)$/.exec(path);
+  if (choghadiya) {
+    const slug = choghadiya[1];
+    if (slug === "cities") return null;
+    return { kind: "choghadiya", slug };
+  }
+  const panchang = /^\/panchang\/([^/]+)$/.exec(path);
+  if (panchang) {
+    const slug = panchang[1];
+    if (PANCHANG_HUB_SEGMENTS.has(slug)) return null;
+    return { kind: "panchang", slug };
+  }
+  return null;
+}
+
+function extractTemporalCoverage(html: string): string | null {
+  const m = html.match(/"temporalCoverage"\s*:\s*"(\d{4}-\d{2}-\d{2})"/);
+  return m?.[1] ?? null;
+}
+
+function isoDateDiffDays(a: string, b: string): number {
+  const aMs = Date.parse(`${a}T12:00:00.000Z`);
+  const bMs = Date.parse(`${b}T12:00:00.000Z`);
+  if (Number.isNaN(aMs) || Number.isNaN(bMs)) return Number.POSITIVE_INFINITY;
+  return Math.round((aMs - bMs) / 86_400_000);
+}
+
+async function serveCityAlmanacWithFreshness(
+  request: Request,
+  env: Env,
+  route: CityAlmanacRoute,
+): Promise<Response> {
+  const city = getAlmanacCity(route.slug);
+  if (!city) return env.ASSETS.fetch(request);
+
+  const assetRes = await env.ASSETS.fetch(request);
+  if (request.method === "HEAD" || !assetRes.ok) return assetRes;
+
+  const html = await assetRes.text();
+  const embedded = extractTemporalCoverage(html);
+  const passthrough = () =>
+    new Response(html, {
+      status: assetRes.status,
+      statusText: assetRes.statusText,
+      headers: assetRes.headers,
+    });
+
+  if (!embedded) return passthrough();
+
+  const localToday = civilDateInZone(city.timezone);
+  if (Math.abs(isoDateDiffDays(embedded, localToday)) <= 1) {
+    return passthrough();
+  }
+
+  const jsonPath = `/data/almanac/${route.kind}/${route.slug}/${localToday}.json`;
+  const jsonRequest = new Request(new URL(jsonPath, request.url).toString(), {
+    method: "GET",
+    headers: request.headers,
+  });
+  const jsonRes = await env.ASSETS.fetch(jsonRequest);
+  if (!jsonRes.ok) {
+    // Stale HTML: rely on daily redeploy + post-deploy smoke to catch gaps.
+    return passthrough();
+  }
+
+  let freshHtml = html.replaceAll(`"temporalCoverage":"${embedded}"`, `"temporalCoverage":"${localToday}"`);
+  if (freshHtml === html) {
+    freshHtml = html.replace(
+      /"temporalCoverage"\s*:\s*"\d{4}-\d{2}-\d{2}"/,
+      `"temporalCoverage":"${localToday}"`,
+    );
+  }
+
+  const headers = new Headers(assetRes.headers);
+  headers.set("Cache-Control", "public, max-age=300, s-maxage=300");
+  return new Response(freshHtml, { status: assetRes.status, statusText: assetRes.statusText, headers });
+}
+
 const KEY_LEAK_TARGETS = new Set([
   "/astrology/synastry",
   "/numerology",
@@ -226,6 +318,11 @@ export default {
     if (request.method === "GET" || request.method === "HEAD") {
       const redirect = legacyRedirect(url);
       if (redirect) return redirect;
+
+      const cityRoute = parseCityAlmanacRoute(url.pathname);
+      if (cityRoute) {
+        return serveCityAlmanacWithFreshness(request, env, cityRoute);
+      }
     }
 
     return env.ASSETS.fetch(request);

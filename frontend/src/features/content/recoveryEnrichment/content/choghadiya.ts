@@ -72,7 +72,7 @@ export const CHOGHADIYA_HUB_ENRICHMENT: CoreEnrichmentContent = {
   path: "/panchang/choghadiya",
   id: "choghadiya-hub",
   kicker: "How the times are calculated",
-  intro: `Every Choghadiya table on Inner Light comes from two numbers per city per day: local sunrise and local sunset. The engine splits daylight into eight equal slots and night into eight equal slots, then names each slot from the weekday sequence. ${AUTHOR_LINE}`,
+  intro: `Every Choghadiya table on Inner Light comes from two numbers per city per day: local sunrise and local sunset. The engine splits daylight into eight equal slots and night into eight equal slots, then names each slot from the weekday sequence. Slot length follows the season and the latitude: a December day slot in Hamilton (43° N) is near 68 minutes, while the same Friday in Sharjah (25° N) is about 80 minutes. The names do not change with latitude. To choose a watch, use the row that contains the hour you can keep, prefer Amrit, Shubh, or Labh for a beginning, and treat Chal as the travel watch. ${AUTHOR_LINE}`,
   method: {
     steps: [
       "Compute sunrise and sunset for the city’s latitude and longitude with the Swiss Ephemeris (upper limb, standard refraction).",

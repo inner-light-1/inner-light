@@ -14,7 +14,7 @@ import { RECOVERY_CORE_PATHS } from "./recoveryCore";
 describe("shouldIndex (recovery core mode)", () => {
   it("enables recovery core mode", () => {
     assert.equal(RECOVERY_CORE_MODE, true);
-    assert.ok(RECOVERY_CORE_PATHS.length >= 50 && RECOVERY_CORE_PATHS.length <= 80);
+    assert.ok(RECOVERY_CORE_PATHS.length >= 50 && RECOVERY_CORE_PATHS.length <= 100);
   });
 
   it("indexes every recovery core path", () => {

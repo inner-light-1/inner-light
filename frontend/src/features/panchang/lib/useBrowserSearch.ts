@@ -8,7 +8,12 @@ import { useSyncExternalStore } from "react";
 /**
  * Source of truth for almanac ?date= on static export.
  * Next useSearchParams() is unreliable here; we keep an explicit cache and
- * always emit after history updates so React re-renders.
+ * always emit after same-path history updates so React re-renders.
+ *
+ * softNavigate must never change the pathname — only query/hash on the current
+ * page. Otherwise in-flight visitor-place / date-sync replaceState races App
+ * Router (header/footer Link) and yanks the URL back to /panchang after
+ * /about.txt was already fetched.
  */
 let cachedSearch = "";
 let patched = false;
@@ -26,6 +31,11 @@ function syncCacheFromWindow() {
   cachedSearch = readWindowSearch();
 }
 
+function normalizePath(pathname: string): string {
+  const trimmed = pathname.replace(/\/+$/, "");
+  return trimmed.length > 0 ? trimmed : "/";
+}
+
 function ensureHistoryPatch() {
   if (patched || typeof window === "undefined") return;
   patched = true;
@@ -33,15 +43,22 @@ function ensureHistoryPatch() {
 
   const { pushState, replaceState } = window.history;
   window.history.pushState = function pushStatePatched(...args) {
+    const beforePath = window.location.pathname;
     const result = pushState.apply(this, args);
     syncCacheFromWindow();
-    emit();
+    // Path changes belong to App Router — do not wake almanac subscribers mid-nav.
+    if (normalizePath(beforePath) === normalizePath(window.location.pathname)) {
+      emit();
+    }
     return result;
   };
   window.history.replaceState = function replaceStatePatched(...args) {
+    const beforePath = window.location.pathname;
     const result = replaceState.apply(this, args);
     syncCacheFromWindow();
-    emit();
+    if (normalizePath(beforePath) === normalizePath(window.location.pathname)) {
+      emit();
+    }
     return result;
   };
   window.addEventListener("popstate", () => {
@@ -58,14 +75,18 @@ export function notifyBrowserSearchChanged(): void {
 }
 
 /**
- * Update the address bar and notify subscribers.
- * Always emits — do not rely on history monkey-patches alone.
+ * Update the address bar query/hash on the *current* pathname and notify subscribers.
+ * Never changes pathname — App Router owns cross-page navigation.
  */
 export function softNavigate(href: string, mode: "push" | "replace" = "push"): void {
   if (typeof window === "undefined") return;
   ensureHistoryPatch();
   const url = new URL(href, window.location.origin);
-  const next = `${url.pathname}${url.search}${url.hash}`;
+  if (normalizePath(url.pathname) !== normalizePath(window.location.pathname)) {
+    return;
+  }
+  // Keep the live pathname (trailing-slash style); only swap search + hash.
+  const next = `${window.location.pathname}${url.search}${url.hash}`;
   const cur = `${window.location.pathname}${window.location.search}${window.location.hash}`;
   if (next !== cur) {
     if (mode === "replace") {

@@ -4,31 +4,77 @@
 /**
  * Post-deploy smoke: fetch key URLs as Googlebot smartphone and assert the
  * initial HTML is indexable (200, h1, self-canonical, no noindex, no Vercel
- * challenge / paused page). Does not change any page.
+ * challenge / paused page). City almanac URLs also assert Dataset
+ * temporalCoverage is within ±1 day of city-local today.
  *
  *   SMOKE_BASE_URL=https://inner-light.live npm run smoke:googlebot
  */
+import { civilDateInZone } from "@/features/panchang/lib/civilTime";
 import { CANONICAL_ORIGIN } from "@/lib/seo/pageMetadata";
+import { getAlmanacCity } from "@/shared/config/cities";
 
 /** Googlebot smartphone UA (Search Console mobile crawler). */
 export const GOOGLEBOT_SMARTPHONE_UA =
   "Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/W.X.Y.Z Mobile Safari/537.36 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)";
 
-/** Twelve high-traffic indexable routes. Keep paths absolute from site root. */
+export const SMOKE_CHOGHADIYA_CITY_SLUGS = [
+  "sharjah",
+  "hamilton",
+  "las-vegas",
+  "nottingham",
+  "los-angeles",
+  "gold-coast",
+  "muscat",
+  "irving",
+  "houston",
+  "jodhpur",
+  "varanasi",
+  "delhi",
+  "sugar-land",
+  "markham",
+  "milton-keynes",
+  "ottawa",
+] as const;
+
+export const SMOKE_PANCHANG_CITY_SLUGS = [
+  "hamilton",
+  "delhi",
+  "sharjah",
+  "los-angeles",
+  "gurugram",
+  "mumbai",
+  "london",
+  "new-york",
+  "kolkata",
+  "leeds",
+  "sacramento",
+  "orlando",
+] as const;
+
+const SMOKE_CHOGHADIYA_CITY_PATHS = SMOKE_CHOGHADIYA_CITY_SLUGS.map(
+  (slug) => `/panchang/choghadiya/${slug}` as const,
+);
+
+const SMOKE_PANCHANG_CITY_PATHS = SMOKE_PANCHANG_CITY_SLUGS.map(
+  (slug) => `/panchang/${slug}` as const,
+);
+
+/** Indexable routes exercised after each production deploy. */
 export const SMOKE_PATHS = [
   "/",
-  "/learn",
-  "/numerology",
-  "/astrology/moon-phase",
-  "/astrology/birth-chart",
-  "/astrology/synastry",
-  "/astrology/retrogrades-today",
-  "/astrology/horoscope",
   "/panchang",
-  "/festivals",
-  "/blog/diwali-2026-lakshmi-puja-time-by-city",
-  "/guides/dhanteras",
+  "/astrology/horoscope",
+  "/astrology/compatibility/libra-pisces",
+  "/astrology/compatibility/aries-aquarius",
+  "/learn/yoga",
+  "/astrology/ascendant-calculator",
+  "/panchang/choghadiya",
+  "/panchang/choghadiya/cities",
+  ...SMOKE_CHOGHADIYA_CITY_PATHS,
+  ...SMOKE_PANCHANG_CITY_PATHS,
 ] as const;
+
+const PANCHANG_HUB_SEGMENTS = new Set(["choghadiya", "rahu-kaal", "abhijit-muhurta", "cities"]);
 
 const CHALLENGE_MARKERS = [
   /vercel.*security.*checkpoint/i,
@@ -42,6 +88,25 @@ const CHALLENGE_MARKERS = [
 ];
 
 type SmokeFailure = { path: string; reason: string };
+
+export type CityAlmanacRoute = { kind: "panchang" | "choghadiya"; slug: string };
+
+export function parseCityAlmanacSmokePath(path: string): CityAlmanacRoute | null {
+  const normalized = path.replace(/\/$/, "") || "/";
+  const choghadiya = /^\/panchang\/choghadiya\/([^/]+)$/.exec(normalized);
+  if (choghadiya) {
+    const slug = choghadiya[1];
+    if (slug === "cities") return null;
+    return { kind: "choghadiya", slug };
+  }
+  const panchang = /^\/panchang\/([^/]+)$/.exec(normalized);
+  if (panchang) {
+    const slug = panchang[1];
+    if (PANCHANG_HUB_SEGMENTS.has(slug)) return null;
+    return { kind: "panchang", slug };
+  }
+  return null;
+}
 
 function stripTags(html: string): string {
   return html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
@@ -66,6 +131,18 @@ function extractH1(html: string): string {
   return m ? stripTags(m[1]) : "";
 }
 
+export function extractTemporalCoverage(html: string): string | null {
+  const m = html.match(/"temporalCoverage"\s*:\s*"(\d{4}-\d{2}-\d{2})"/);
+  return m?.[1] ?? null;
+}
+
+export function isoDateDiffDays(a: string, b: string): number {
+  const aMs = Date.parse(`${a}T12:00:00.000Z`);
+  const bMs = Date.parse(`${b}T12:00:00.000Z`);
+  if (Number.isNaN(aMs) || Number.isNaN(bMs)) return Number.POSITIVE_INFINITY;
+  return Math.round((aMs - bMs) / 86_400_000);
+}
+
 function hasNoindex(html: string): boolean {
   if (/name="robots"[^>]*content="[^"]*noindex/i.test(html)) return true;
   if (/content="[^"]*noindex[^"]*"[^>]*name="robots"/i.test(html)) return true;
@@ -88,10 +165,37 @@ function canonicalMatches(found: string, expected: string): boolean {
   return normalize(found) === normalize(expected);
 }
 
+function assertCityTemporalCoverage(
+  path: string,
+  html: string,
+  at: Date = new Date(),
+): SmokeFailure | null {
+  const route = parseCityAlmanacSmokePath(path);
+  if (!route) return null;
+  const city = getAlmanacCity(route.slug);
+  if (!city) {
+    return { path, reason: `unknown almanac city slug ${route.slug}` };
+  }
+  const embedded = extractTemporalCoverage(html);
+  if (!embedded) {
+    return { path, reason: "missing temporalCoverage (YYYY-MM-DD) in initial HTML" };
+  }
+  const localToday = civilDateInZone(city.timezone, at);
+  const diff = Math.abs(isoDateDiffDays(embedded, localToday));
+  if (diff > 1) {
+    return {
+      path,
+      reason: `temporalCoverage ${embedded} (want ${localToday} ±1 day for ${city.timezone})`,
+    };
+  }
+  return null;
+}
+
 export async function smokeOne(
   baseOrigin: string,
   path: string,
   fetchImpl: typeof fetch = fetch,
+  at: Date = new Date(),
 ): Promise<SmokeFailure | null> {
   const url = path === "/" ? `${baseOrigin}/` : `${baseOrigin}${path}`;
   let res: Response;
@@ -126,8 +230,10 @@ export async function smokeOne(
     return { path, reason: `canonical ${canonical} (want ${expected})` };
   }
   if (hasNoindex(html)) {
-    return { path, reason: "robots noindex present" };
+    return { path, reason: "robots noindex present (want indexable)" };
   }
+  const freshness = assertCityTemporalCoverage(path, html, at);
+  if (freshness) return freshness;
   return null;
 }
 
