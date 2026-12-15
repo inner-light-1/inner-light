@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Copyright (C) 2026 Inner Light
 
+// SEO FROZEN until 2027-02-15 — changes require seo-manifest + SEO-CHANGELOG entry.
+
 import type { MetadataRoute } from "next";
 
 import { CANONICAL_ORIGIN } from "@/lib/seo/pageMetadata";

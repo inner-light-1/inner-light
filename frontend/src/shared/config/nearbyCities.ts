@@ -1,12 +1,15 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Copyright (C) 2026 Inner Light
 
-import { isIndexableAlmanacCity } from "@/lib/seo/indexPolicy";
+import {
+  isChoghadiyaIndexCity,
+  isPanchangIndexCity,
+} from "@/lib/seo/indexPolicy";
 
 import { ALMANAC_CITIES, type AlmanacCity } from "./cities";
 
 /** Closest other almanac cities shown on a city page. */
-export const NEARBY_CITY_COUNT = 6;
+export const NEARBY_CITY_COUNT = 3;
 
 const EARTH_RADIUS_KM = 6371;
 
@@ -26,24 +29,24 @@ export function haversineKm(from: AlmanacCity, to: AlmanacCity): number {
 }
 
 /**
- * 4–6 geographically closest cities from ALMANAC_CITIES.
- * Prefers indexable neighbours so internal links pass equity to pages Google
- * is allowed to keep, then fills with the rest of the catalogue.
+ * Geographically closest cities from ALMANAC_CITIES.
+ * Prefers indexable neighbours (recovery-core aware via isPanchangIndexCity /
+ * isChoghadiyaIndexCity) so internal links stay on indexable URLs.
  */
 export function nearbyAlmanacCities(
   city: AlmanacCity,
   count: number = NEARBY_CITY_COUNT,
+  kind: "panchang" | "choghadiya" = "panchang",
 ): AlmanacCity[] {
-  const take = Math.min(6, Math.max(4, count));
+  const take = Math.max(1, count);
+  const isIndexable =
+    kind === "choghadiya" ? isChoghadiyaIndexCity : isPanchangIndexCity;
   const ranked = ALMANAC_CITIES.filter((other) => other.slug !== city.slug)
     .map((other) => ({ other, km: haversineKm(city, other) }))
     .sort((left, right) => {
       if (left.km !== right.km) return left.km - right.km;
       return left.other.slug.localeCompare(right.other.slug);
     });
-  const indexable = ranked.filter((row) => isIndexableAlmanacCity(row.other.slug));
-  const rest = ranked.filter((row) => !isIndexableAlmanacCity(row.other.slug));
-  return [...indexable, ...rest]
-    .slice(0, Math.min(take, ALMANAC_CITIES.length - 1))
-    .map((row) => row.other);
+  const indexable = ranked.filter((row) => isIndexable(row.other.slug));
+  return indexable.slice(0, Math.min(take, indexable.length)).map((row) => row.other);
 }

@@ -2,20 +2,19 @@
 // Copyright (C) 2026 Inner Light
 
 import type { Metadata } from "next";
-import { pageMetadata } from "@/lib/seo/pageMetadata";
 
+import { AscendantGuide, ASCENDANT_GUIDE_FAQS } from "@/features/chart/components/AscendantGuide";
 import { BirthChartView } from "@/features/chart/components/BirthChartView";
 import { CalculatorRobotsNoindex } from "@/features/chart/components/CalculatorRobotsNoindex";
-import { ASCENDANT_FAQS } from "@/features/chart/lib/explainer";
 import { emptyBirthChartDefaults } from "@/features/chart/lib/parseBirthChartSearch";
 import { JsonLd } from "@/lib/seo/JsonLdTag";
 import { ascendantJsonLd } from "@/lib/seo/jsonld";
+import { pageMetadata } from "@/lib/seo/pageMetadata";
 
-const TITLE = "Ascendant Calculator";
+const TITLE = "Ascendant Calculator — Rising Sign & Lagna from Birth Time";
 const DESCRIPTION =
-  "Calculate your Ascendant (Lagna) from birth date, time, and place: Vedic Lagna with Nakshatra, and the tropical rising sign from the same birth.";
+  "Compute your Ascendant (Rising sign / Lagna) from birth date, time, and place. Covers sidereal time, tropical vs Vedic naming, latitude timing tables, a Delhi worked example, and accuracy limits.";
 
-// Static export: no searchParams. Share/query URLs are noindexed client-side.
 export function generateMetadata(): Metadata {
   return pageMetadata({
     title: { absolute: TITLE },
@@ -27,10 +26,10 @@ export function generateMetadata(): Metadata {
 export default function AscendantCalculatorPage() {
   return (
     <>
-      <JsonLd data={ascendantJsonLd(ASCENDANT_FAQS)} />
+      <JsonLd data={ascendantJsonLd(ASCENDANT_GUIDE_FAQS)} />
       <CalculatorRobotsNoindex />
-      {/* BirthChartView applies share-link query from window.location after mount. */}
       <BirthChartView defaults={emptyBirthChartDefaults("vedic")} variant="ascendant" />
+      <AscendantGuide />
     </>
   );
 }

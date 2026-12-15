@@ -279,10 +279,10 @@ export function sunSignJsonLd(faq?: FaqItem[]): JsonLdNode {
 export function ascendantJsonLd(faq?: FaqItem[]): JsonLdNode {
   const nodes = [
     webApplicationJsonLd({
-      name: `${site.name} Ascendant Calculator`,
+      name: `${site.name} Ascendant Calculator — Rising Sign & Lagna`,
       url: pageUrl("/astrology/ascendant-calculator"),
       description:
-        "Ascendant (Lagna) from a birth date, time, and place: Vedic Lagna with Nakshatra, and the tropical rising sign from the same birth.",
+        "Compute Ascendant (Rising sign / Lagna) from birth date, time, and place: sidereal time, tropical vs Vedic naming, latitude timing, and accuracy limits.",
     }),
   ];
   if (faq?.length) nodes.push(faqPageJsonLd(faq));
@@ -453,15 +453,18 @@ export function cityIndexJsonLd(input: {
   description: string;
   path: string;
   items: { name: string; url: string }[];
+  faq?: FaqItem[];
 }): JsonLdNode {
-  return jsonLdDocument([
+  const nodes: JsonLdNode[] = [
     itemListJsonLd({
       name: input.name,
       description: input.description,
       url: pageUrl(input.path),
       items: input.items,
     }),
-  ]);
+  ];
+  if (input.faq && input.faq.length > 0) nodes.push(faqPageJsonLd(input.faq));
+  return jsonLdDocument(nodes);
 }
 
 export function homeJsonLd(faq?: FaqItem[]): JsonLdNode {

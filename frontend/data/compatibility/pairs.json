@@ -40,5 +40,47 @@
       "bhakoot": "0 of 7",
       "bhakootNote": "Traditional Bhakoot dosha, softened because the two signs share a ruler or have friendly rulers"
     }
+  },
+  "aries-aquarius": {
+    "a": "aries",
+    "b": "aquarius",
+    "headline": "Sample pairing",
+    "summary": "Sample summary text for aries-aquarius. This is sample text shipped with the public AGPL source so the site builds without the private editorial content. Production replaces it with the Inner Light content package before each build.",
+    "feels": "Sample feels text for aries-aquarius. This is sample text shipped with the public AGPL source so the site builds without the private editorial content. Production replaces it with the Inner Light content package before each build.",
+    "works": "Sample works text for aries-aquarius. This is sample text shipped with the public AGPL source so the site builds without the private editorial content. Production replaces it with the Inner Light content package before each build.",
+    "strains": "Sample strains text for aries-aquarius. This is sample text shipped with the public AGPL source so the site builds without the private editorial content. Production replaces it with the Inner Light content package before each build.",
+    "helps": "Sample helps text for aries-aquarius. This is sample text shipped with the public AGPL source so the site builds without the private editorial content. Production replaces it with the Inner Light content package before each build.",
+    "facts": {
+      "angle": 60,
+      "aspect": "Sextile",
+      "elements": "Fire and air",
+      "modalities": "Cardinal and fixed",
+      "rulers": "Mars and Saturn",
+      "houses": "Aries counts Aquarius as its 11th sign; Aquarius counts Aries as its 3rd",
+      "relationType": "3rd and 11th",
+      "bhakoot": "7 of 7",
+      "bhakootNote": "No Bhakoot dosha"
+    }
+  },
+  "libra-pisces": {
+    "a": "libra",
+    "b": "pisces",
+    "headline": "Sample pairing",
+    "summary": "Sample summary text for libra-pisces. This is sample text shipped with the public AGPL source so the site builds without the private editorial content. Production replaces it with the Inner Light content package before each build.",
+    "feels": "Sample feels text for libra-pisces. This is sample text shipped with the public AGPL source so the site builds without the private editorial content. Production replaces it with the Inner Light content package before each build.",
+    "works": "Sample works text for libra-pisces. This is sample text shipped with the public AGPL source so the site builds without the private editorial content. Production replaces it with the Inner Light content package before each build.",
+    "strains": "Sample strains text for libra-pisces. This is sample text shipped with the public AGPL source so the site builds without the private editorial content. Production replaces it with the Inner Light content package before each build.",
+    "helps": "Sample helps text for libra-pisces. This is sample text shipped with the public AGPL source so the site builds without the private editorial content. Production replaces it with the Inner Light content package before each build.",
+    "facts": {
+      "angle": 150,
+      "aspect": "Quincunx",
+      "elements": "Air and water",
+      "modalities": "Cardinal and mutable",
+      "rulers": "Venus and Jupiter",
+      "houses": "Libra counts Pisces as its 6th sign; Pisces counts Libra as its 8th",
+      "relationType": "6th and 8th",
+      "bhakoot": "0 of 7",
+      "bhakootNote": "Traditional Bhakoot dosha"
+    }
   }
 }

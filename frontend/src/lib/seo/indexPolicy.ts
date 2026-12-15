@@ -1,4 +1,6 @@
 /**
+ * SEO FROZEN until 2027-02-15 — changes require seo-manifest + SEO-CHANGELOG entry.
+ *
  * Single source of truth for indexability.
  * Sitemap generators and pageMetadata both call shouldIndex(path).
  *
@@ -17,7 +19,12 @@ import {
   GSC_IMPRESSION_CITY_SET,
   GSC_IMPRESSION_PATH_SET,
 } from "@/lib/seo/gscImpressionAllowlist";
-import { RECOVERY_CORE_MODE, isRecoveryCorePath } from "@/lib/seo/recoveryCore";
+import {
+  CORE_CHOGHADIYA_CITIES,
+  CORE_PANCHANG_CITIES,
+  RECOVERY_CORE_MODE,
+  isRecoveryCorePath,
+} from "@/lib/seo/recoveryCore";
 import { WORD_COUNT_FLOORS } from "@/lib/seo/wordCountFloors";
 import { isThinTemplate } from "@/lib/seo/wordFloorPolicy";
 
@@ -77,6 +84,9 @@ export const INDEXABLE_CITIES = [
   "sydney",
   "melbourne",
   "brisbane",
+  "sugar-land",
+  "sacramento",
+  "orlando",
 ] as const;
 
 /** All pair keys with a complete pairs.json reading (sorted). */
@@ -226,11 +236,16 @@ function shouldIndexByPolicy(p: string): boolean {
   return true;
 }
 
+const CORE_PANCHANG_CITY_SET = new Set<string>(CORE_PANCHANG_CITIES);
+const CORE_CHOGHADIYA_CITY_SET = new Set<string>(CORE_CHOGHADIYA_CITIES);
+
 export function isPanchangIndexCity(slug: string): boolean {
+  if (RECOVERY_CORE_MODE) return CORE_PANCHANG_CITY_SET.has(slug);
   return isIndexableAlmanacCity(slug);
 }
 
 export function isChoghadiyaIndexCity(slug: string): boolean {
+  if (RECOVERY_CORE_MODE) return CORE_CHOGHADIYA_CITY_SET.has(slug);
   return isIndexableAlmanacCity(slug);
 }
 

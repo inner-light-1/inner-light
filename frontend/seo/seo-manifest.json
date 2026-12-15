@@ -1,0 +1,1131 @@
+{
+  "version": 1,
+  "indexable": [
+    {
+      "path": "/",
+      "canonical": "https://inner-light.live",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/about",
+      "canonical": "https://inner-light.live/about",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/astrology/2027-calendar",
+      "canonical": "https://inner-light.live/astrology/2027-calendar",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/astrology/ascendant-calculator",
+      "canonical": "https://inner-light.live/astrology/ascendant-calculator",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/astrology/birth-chart",
+      "canonical": "https://inner-light.live/astrology/birth-chart",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/astrology/compatibility",
+      "canonical": "https://inner-light.live/astrology/compatibility",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/astrology/compatibility/aries-aquarius",
+      "canonical": "https://inner-light.live/astrology/compatibility/aries-aquarius",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/astrology/compatibility/aries-leo",
+      "canonical": "https://inner-light.live/astrology/compatibility/aries-leo",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/astrology/compatibility/leo-sagittarius",
+      "canonical": "https://inner-light.live/astrology/compatibility/leo-sagittarius",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/astrology/compatibility/libra-pisces",
+      "canonical": "https://inner-light.live/astrology/compatibility/libra-pisces",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/astrology/horoscope",
+      "canonical": "https://inner-light.live/astrology/horoscope",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/astrology/horoscope/aries",
+      "canonical": "https://inner-light.live/astrology/horoscope/aries",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/astrology/horoscope/pisces",
+      "canonical": "https://inner-light.live/astrology/horoscope/pisces",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/astrology/horoscope/sagittarius",
+      "canonical": "https://inner-light.live/astrology/horoscope/sagittarius",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/astrology/horoscope/sagittarius/weekly",
+      "canonical": "https://inner-light.live/astrology/horoscope/sagittarius/weekly",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/astrology/horoscope/virgo",
+      "canonical": "https://inner-light.live/astrology/horoscope/virgo",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/astrology/horoscope/virgo/weekly",
+      "canonical": "https://inner-light.live/astrology/horoscope/virgo/weekly",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/astrology/moon-phase",
+      "canonical": "https://inner-light.live/astrology/moon-phase",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/astrology/moon-sign-calculator",
+      "canonical": "https://inner-light.live/astrology/moon-sign-calculator",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/astrology/retrogrades-today",
+      "canonical": "https://inner-light.live/astrology/retrogrades-today",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/astrology/signs/aries",
+      "canonical": "https://inner-light.live/astrology/signs/aries",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/astrology/signs/leo",
+      "canonical": "https://inner-light.live/astrology/signs/leo",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/astrology/signs/pisces",
+      "canonical": "https://inner-light.live/astrology/signs/pisces",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/astrology/signs/sagittarius",
+      "canonical": "https://inner-light.live/astrology/signs/sagittarius",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/astrology/signs/scorpio",
+      "canonical": "https://inner-light.live/astrology/signs/scorpio",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/astrology/signs/virgo",
+      "canonical": "https://inner-light.live/astrology/signs/virgo",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/astrology/sun-sign-calculator",
+      "canonical": "https://inner-light.live/astrology/sun-sign-calculator",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/astrology/transit-calendar",
+      "canonical": "https://inner-light.live/astrology/transit-calendar",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/astrology/western-natal-chart",
+      "canonical": "https://inner-light.live/astrology/western-natal-chart",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/author/aanukul-mishra",
+      "canonical": "https://inner-light.live/author/aanukul-mishra",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/blog",
+      "canonical": "https://inner-light.live/blog",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/blog/mercury-retrograde-2026-full-calendar",
+      "canonical": "https://inner-light.live/blog/mercury-retrograde-2026-full-calendar",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/blog/mercury-retrograde-october-2026",
+      "canonical": "https://inner-light.live/blog/mercury-retrograde-october-2026",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/blog/mercury-retrograde-scorpio-each-sign",
+      "canonical": "https://inner-light.live/blog/mercury-retrograde-scorpio-each-sign",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/contact",
+      "canonical": "https://inner-light.live/contact",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/embed",
+      "canonical": "https://inner-light.live/embed",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/festivals",
+      "canonical": "https://inner-light.live/festivals",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/learn",
+      "canonical": "https://inner-light.live/learn",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/learn/choghadiya",
+      "canonical": "https://inner-light.live/learn/choghadiya",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/learn/houses",
+      "canonical": "https://inner-light.live/learn/houses",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/learn/how-to-read-a-vedic-chart",
+      "canonical": "https://inner-light.live/learn/how-to-read-a-vedic-chart",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/learn/nakshatras",
+      "canonical": "https://inner-light.live/learn/nakshatras",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/learn/panchang",
+      "canonical": "https://inner-light.live/learn/panchang",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/learn/sidereal-vs-tropical",
+      "canonical": "https://inner-light.live/learn/sidereal-vs-tropical",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/learn/transits",
+      "canonical": "https://inner-light.live/learn/transits",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/learn/yoga",
+      "canonical": "https://inner-light.live/learn/yoga",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/methodology",
+      "canonical": "https://inner-light.live/methodology",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/numerology",
+      "canonical": "https://inner-light.live/numerology",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/numerology/life-path-calculator",
+      "canonical": "https://inner-light.live/numerology/life-path-calculator",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/panchang",
+      "canonical": "https://inner-light.live/panchang",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/panchang/abhijit-muhurta",
+      "canonical": "https://inner-light.live/panchang/abhijit-muhurta",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/panchang/choghadiya",
+      "canonical": "https://inner-light.live/panchang/choghadiya",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/panchang/choghadiya/cities",
+      "canonical": "https://inner-light.live/panchang/choghadiya/cities",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/panchang/choghadiya/delhi",
+      "canonical": "https://inner-light.live/panchang/choghadiya/delhi",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/panchang/choghadiya/gold-coast",
+      "canonical": "https://inner-light.live/panchang/choghadiya/gold-coast",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/panchang/choghadiya/hamilton",
+      "canonical": "https://inner-light.live/panchang/choghadiya/hamilton",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/panchang/choghadiya/houston",
+      "canonical": "https://inner-light.live/panchang/choghadiya/houston",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/panchang/choghadiya/irving",
+      "canonical": "https://inner-light.live/panchang/choghadiya/irving",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/panchang/choghadiya/jodhpur",
+      "canonical": "https://inner-light.live/panchang/choghadiya/jodhpur",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/panchang/choghadiya/las-vegas",
+      "canonical": "https://inner-light.live/panchang/choghadiya/las-vegas",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/panchang/choghadiya/los-angeles",
+      "canonical": "https://inner-light.live/panchang/choghadiya/los-angeles",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/panchang/choghadiya/markham",
+      "canonical": "https://inner-light.live/panchang/choghadiya/markham",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/panchang/choghadiya/milton-keynes",
+      "canonical": "https://inner-light.live/panchang/choghadiya/milton-keynes",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/panchang/choghadiya/muscat",
+      "canonical": "https://inner-light.live/panchang/choghadiya/muscat",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/panchang/choghadiya/nottingham",
+      "canonical": "https://inner-light.live/panchang/choghadiya/nottingham",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/panchang/choghadiya/ottawa",
+      "canonical": "https://inner-light.live/panchang/choghadiya/ottawa",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/panchang/choghadiya/sharjah",
+      "canonical": "https://inner-light.live/panchang/choghadiya/sharjah",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/panchang/choghadiya/sugar-land",
+      "canonical": "https://inner-light.live/panchang/choghadiya/sugar-land",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/panchang/choghadiya/varanasi",
+      "canonical": "https://inner-light.live/panchang/choghadiya/varanasi",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/panchang/cities",
+      "canonical": "https://inner-light.live/panchang/cities",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/panchang/delhi",
+      "canonical": "https://inner-light.live/panchang/delhi",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/panchang/gurugram",
+      "canonical": "https://inner-light.live/panchang/gurugram",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/panchang/hamilton",
+      "canonical": "https://inner-light.live/panchang/hamilton",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/panchang/kolkata",
+      "canonical": "https://inner-light.live/panchang/kolkata",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/panchang/leeds",
+      "canonical": "https://inner-light.live/panchang/leeds",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/panchang/london",
+      "canonical": "https://inner-light.live/panchang/london",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/panchang/los-angeles",
+      "canonical": "https://inner-light.live/panchang/los-angeles",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/panchang/mumbai",
+      "canonical": "https://inner-light.live/panchang/mumbai",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/panchang/new-york",
+      "canonical": "https://inner-light.live/panchang/new-york",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/panchang/orlando",
+      "canonical": "https://inner-light.live/panchang/orlando",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/panchang/rahu-kaal",
+      "canonical": "https://inner-light.live/panchang/rahu-kaal",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/panchang/sacramento",
+      "canonical": "https://inner-light.live/panchang/sacramento",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/panchang/sharjah",
+      "canonical": "https://inner-light.live/panchang/sharjah",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/tools/degrees-to-nakshatra",
+      "canonical": "https://inner-light.live/tools/degrees-to-nakshatra",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/tools/moon-nakshatra",
+      "canonical": "https://inner-light.live/tools/moon-nakshatra",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/tools/planetary-positions",
+      "canonical": "https://inner-light.live/tools/planetary-positions",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/tools/vimshottari-dasha",
+      "canonical": "https://inner-light.live/tools/vimshottari-dasha",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/widgets",
+      "canonical": "https://inner-light.live/widgets",
+      "robots": "index, follow"
+    }
+  ],
+  "noindexSamples": [
+    {
+      "path": "/astrology/horoscope/pisces/personality",
+      "canonical": "https://inner-light.live/astrology/signs/pisces"
+    },
+    {
+      "path": "/astrology/horoscope/sagittarius/personality",
+      "canonical": "https://inner-light.live/astrology/signs/sagittarius"
+    },
+    {
+      "path": "/learn/lagna",
+      "canonical": "https://inner-light.live/learn"
+    },
+    {
+      "path": "/learn/moon-sign",
+      "canonical": "https://inner-light.live/learn"
+    },
+    {
+      "path": "/learn/nakshatra/uttara-ashadha",
+      "canonical": "https://inner-light.live/learn/nakshatras"
+    },
+    {
+      "path": "/learn/natal-chart",
+      "canonical": "https://inner-light.live/learn"
+    },
+    {
+      "path": "/panchang/agra/tomorrow",
+      "canonical": "https://inner-light.live/panchang"
+    },
+    {
+      "path": "/panchang/choghadiya/gold-coast/yesterday",
+      "canonical": "https://inner-light.live/panchang/choghadiya/gold-coast"
+    },
+    {
+      "path": "/panchang/choghadiya/houston/yesterday",
+      "canonical": "https://inner-light.live/panchang/choghadiya/houston"
+    },
+    {
+      "path": "/panchang/choghadiya/jaipur/yesterday",
+      "canonical": "https://inner-light.live/panchang/choghadiya"
+    },
+    {
+      "path": "/panchang/choghadiya/kanpur",
+      "canonical": "https://inner-light.live/panchang/choghadiya"
+    },
+    {
+      "path": "/panchang/choghadiya/leicester/tomorrow",
+      "canonical": "https://inner-light.live/panchang/choghadiya"
+    },
+    {
+      "path": "/panchang/choghadiya/markham/tomorrow",
+      "canonical": "https://inner-light.live/panchang/choghadiya/markham"
+    },
+    {
+      "path": "/panchang/choghadiya/milton-keynes/yesterday",
+      "canonical": "https://inner-light.live/panchang/choghadiya/milton-keynes"
+    },
+    {
+      "path": "/panchang/choghadiya/montreal/yesterday",
+      "canonical": "https://inner-light.live/panchang/choghadiya"
+    },
+    {
+      "path": "/panchang/choghadiya/muscat/tomorrow",
+      "canonical": "https://inner-light.live/panchang/choghadiya/muscat"
+    },
+    {
+      "path": "/panchang/choghadiya/newcastle",
+      "canonical": "https://inner-light.live/panchang/choghadiya"
+    },
+    {
+      "path": "/panchang/choghadiya/nottingham/yesterday",
+      "canonical": "https://inner-light.live/panchang/choghadiya/nottingham"
+    },
+    {
+      "path": "/panchang/choghadiya/ottawa/tomorrow",
+      "canonical": "https://inner-light.live/panchang/choghadiya/ottawa"
+    },
+    {
+      "path": "/panchang/choghadiya/patna/tomorrow",
+      "canonical": "https://inner-light.live/panchang/choghadiya"
+    },
+    {
+      "path": "/panchang/choghadiya/sugar-land/tomorrow",
+      "canonical": "https://inner-light.live/panchang/choghadiya/sugar-land"
+    },
+    {
+      "path": "/panchang/choghadiya/sunnyvale",
+      "canonical": "https://inner-light.live/panchang/choghadiya"
+    },
+    {
+      "path": "/panchang/edmonton/tomorrow",
+      "canonical": "https://inner-light.live/panchang"
+    },
+    {
+      "path": "/panchang/jeddah/yesterday",
+      "canonical": "https://inner-light.live/panchang"
+    },
+    {
+      "path": "/panchang/leeds/tomorrow",
+      "canonical": "https://inner-light.live/panchang/leeds"
+    },
+    {
+      "path": "/panchang/luton/tomorrow",
+      "canonical": "https://inner-light.live/panchang"
+    },
+    {
+      "path": "/panchang/orlando/tomorrow",
+      "canonical": "https://inner-light.live/panchang/orlando"
+    },
+    {
+      "path": "/panchang/sacramento/yesterday",
+      "canonical": "https://inner-light.live/panchang/sacramento"
+    },
+    {
+      "path": "/panchang/sunnyvale",
+      "canonical": "https://inner-light.live/panchang"
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/:path*::reactKey",
+      "destination": "/:path*",
+      "status": 301
+    },
+    {
+      "source": "/abhijit-muhurta",
+      "destination": "/panchang/abhijit-muhurta",
+      "status": 301
+    },
+    {
+      "source": "/abhijit-muhurta/",
+      "destination": "/panchang/abhijit-muhurta",
+      "status": 301
+    },
+    {
+      "source": "/ascendant-calculator",
+      "destination": "/astrology/ascendant-calculator",
+      "status": 301
+    },
+    {
+      "source": "/ascendant-calculator/",
+      "destination": "/astrology/ascendant-calculator",
+      "status": 301
+    },
+    {
+      "source": "/astrology/calendar-2027",
+      "destination": "/astrology/2027-calendar",
+      "status": 301
+    },
+    {
+      "source": "/astrology/calendar-2027.ics",
+      "destination": "/astrology/2027-calendar.ics",
+      "status": 301
+    },
+    {
+      "source": "/astrology/calendar-2027/",
+      "destination": "/astrology/2027-calendar",
+      "status": 301
+    },
+    {
+      "source": "/astrology/horoscope/:sign/dates",
+      "destination": "/astrology/signs/:sign",
+      "status": 301
+    },
+    {
+      "source": "/astrology/horoscope/:sign/dates/",
+      "destination": "/astrology/signs/:sign",
+      "status": 301
+    },
+    {
+      "source": "/astrology/horoscope/:sign/friendship",
+      "destination": "/astrology/signs/:sign",
+      "status": 301
+    },
+    {
+      "source": "/astrology/horoscope/:sign/friendship/",
+      "destination": "/astrology/signs/:sign",
+      "status": 301
+    },
+    {
+      "source": "/astrology/horoscope/:sign/lifestyle",
+      "destination": "/astrology/signs/:sign",
+      "status": 301
+    },
+    {
+      "source": "/astrology/horoscope/:sign/lifestyle/",
+      "destination": "/astrology/signs/:sign",
+      "status": 301
+    },
+    {
+      "source": "/astrology/horoscope/:sign/personality",
+      "destination": "/astrology/signs/:sign",
+      "status": 301
+    },
+    {
+      "source": "/astrology/horoscope/:sign/personality/",
+      "destination": "/astrology/signs/:sign",
+      "status": 301
+    },
+    {
+      "source": "/astrology/horoscope/:sign/spirituality",
+      "destination": "/astrology/signs/:sign",
+      "status": 301
+    },
+    {
+      "source": "/astrology/horoscope/:sign/spirituality/",
+      "destination": "/astrology/signs/:sign",
+      "status": 301
+    },
+    {
+      "source": "/astrology/horoscope/:sign/today",
+      "destination": "/astrology/horoscope/:sign",
+      "status": 301
+    },
+    {
+      "source": "/astrology/horoscope/:sign/today/",
+      "destination": "/astrology/horoscope/:sign",
+      "status": 301
+    },
+    {
+      "source": "/astrology/horoscope/:sign/tomorrow",
+      "destination": "/astrology/horoscope/:sign",
+      "status": 301
+    },
+    {
+      "source": "/astrology/horoscope/:sign/tomorrow/",
+      "destination": "/astrology/horoscope/:sign",
+      "status": 301
+    },
+    {
+      "source": "/astrology/horoscope/:sign/yesterday",
+      "destination": "/astrology/horoscope/:sign",
+      "status": 301
+    },
+    {
+      "source": "/astrology/horoscope/:sign/yesterday/",
+      "destination": "/astrology/horoscope/:sign",
+      "status": 301
+    },
+    {
+      "source": "/astrology/panchang",
+      "destination": "/panchang",
+      "status": 301
+    },
+    {
+      "source": "/astrology/panchang/",
+      "destination": "/panchang",
+      "status": 301
+    },
+    {
+      "source": "/astrology/panchang/*",
+      "destination": "/panchang/:splat",
+      "status": 301
+    },
+    {
+      "source": "/birth-chart",
+      "destination": "/astrology/birth-chart",
+      "status": 301
+    },
+    {
+      "source": "/birth-chart/",
+      "destination": "/astrology/birth-chart",
+      "status": 301
+    },
+    {
+      "source": "/blog/:slug-:yyyy-:mm-:dd",
+      "destination": "/blog/:slug",
+      "status": 301
+    },
+    {
+      "source": "/choghadiya",
+      "destination": "/panchang/choghadiya",
+      "status": 301
+    },
+    {
+      "source": "/choghadiya/",
+      "destination": "/panchang/choghadiya",
+      "status": 301
+    },
+    {
+      "source": "/choghadiya/:city",
+      "destination": "/panchang/choghadiya/:city",
+      "status": 301
+    },
+    {
+      "source": "/choghadiya/:city/",
+      "destination": "/panchang/choghadiya/:city",
+      "status": 301
+    },
+    {
+      "source": "/choghadiya/cities",
+      "destination": "/panchang/choghadiya/cities",
+      "status": 301
+    },
+    {
+      "source": "/choghadiya/cities/",
+      "destination": "/panchang/choghadiya/cities",
+      "status": 301
+    },
+    {
+      "source": "/guides/:slug-:yyyy-:mm-:dd",
+      "destination": "/guides/:slug",
+      "status": 301
+    },
+    {
+      "source": "/guides/akshaya-tritiya",
+      "destination": "/festivals",
+      "status": 301
+    },
+    {
+      "source": "/guides/akshaya-tritiya/",
+      "destination": "/festivals",
+      "status": 301
+    },
+    {
+      "source": "/guides/buddha-purnima",
+      "destination": "/festivals",
+      "status": 301
+    },
+    {
+      "source": "/guides/buddha-purnima/",
+      "destination": "/festivals",
+      "status": 301
+    },
+    {
+      "source": "/guides/diwali",
+      "destination": "/blog/diwali-2026-lakshmi-puja-time-by-city",
+      "status": 301
+    },
+    {
+      "source": "/guides/diwali-muhurat-2026",
+      "destination": "/blog/diwali-2026-lakshmi-puja-time-by-city",
+      "status": 301
+    },
+    {
+      "source": "/guides/diwali-muhurat-2026/",
+      "destination": "/blog/diwali-2026-lakshmi-puja-time-by-city",
+      "status": 301
+    },
+    {
+      "source": "/guides/diwali/",
+      "destination": "/blog/diwali-2026-lakshmi-puja-time-by-city",
+      "status": 301
+    },
+    {
+      "source": "/guides/dussehra",
+      "destination": "/blog/navratri-2026-dates-ghatasthapana-by-city",
+      "status": 301
+    },
+    {
+      "source": "/guides/dussehra/",
+      "destination": "/blog/navratri-2026-dates-ghatasthapana-by-city",
+      "status": 301
+    },
+    {
+      "source": "/guides/ganesh-chaturthi",
+      "destination": "/festivals",
+      "status": 301
+    },
+    {
+      "source": "/guides/ganesh-chaturthi/",
+      "destination": "/festivals",
+      "status": 301
+    },
+    {
+      "source": "/guides/guru-purnima",
+      "destination": "/festivals",
+      "status": 301
+    },
+    {
+      "source": "/guides/guru-purnima/",
+      "destination": "/festivals",
+      "status": 301
+    },
+    {
+      "source": "/guides/holi",
+      "destination": "/festivals",
+      "status": 301
+    },
+    {
+      "source": "/guides/holi/",
+      "destination": "/festivals",
+      "status": 301
+    },
+    {
+      "source": "/guides/holika-dahan",
+      "destination": "/festivals",
+      "status": 301
+    },
+    {
+      "source": "/guides/holika-dahan/",
+      "destination": "/festivals",
+      "status": 301
+    },
+    {
+      "source": "/guides/janmashtami",
+      "destination": "/festivals",
+      "status": 301
+    },
+    {
+      "source": "/guides/janmashtami/",
+      "destination": "/festivals",
+      "status": 301
+    },
+    {
+      "source": "/guides/maha-shivaratri",
+      "destination": "/festivals",
+      "status": 301
+    },
+    {
+      "source": "/guides/maha-shivaratri/",
+      "destination": "/festivals",
+      "status": 301
+    },
+    {
+      "source": "/guides/navratri-end",
+      "destination": "/blog/navratri-2026-dates-ghatasthapana-by-city",
+      "status": 301
+    },
+    {
+      "source": "/guides/navratri-end/",
+      "destination": "/blog/navratri-2026-dates-ghatasthapana-by-city",
+      "status": 301
+    },
+    {
+      "source": "/guides/navratri-start",
+      "destination": "/blog/navratri-2026-dates-ghatasthapana-by-city",
+      "status": 301
+    },
+    {
+      "source": "/guides/navratri-start/",
+      "destination": "/blog/navratri-2026-dates-ghatasthapana-by-city",
+      "status": 301
+    },
+    {
+      "source": "/guides/raksha-bandhan",
+      "destination": "/festivals",
+      "status": 301
+    },
+    {
+      "source": "/guides/raksha-bandhan/",
+      "destination": "/festivals",
+      "status": 301
+    },
+    {
+      "source": "/guides/ram-navami",
+      "destination": "/festivals",
+      "status": 301
+    },
+    {
+      "source": "/guides/ram-navami/",
+      "destination": "/festivals",
+      "status": 301
+    },
+    {
+      "source": "/kundli",
+      "destination": "/learn/kundli",
+      "status": 301
+    },
+    {
+      "source": "/kundli/",
+      "destination": "/learn/kundli",
+      "status": 301
+    },
+    {
+      "source": "/life-path-calculator",
+      "destination": "/numerology/life-path-calculator",
+      "status": 301
+    },
+    {
+      "source": "/life-path-calculator/",
+      "destination": "/numerology/life-path-calculator",
+      "status": 301
+    },
+    {
+      "source": "/moon-sign-calculator",
+      "destination": "/astrology/moon-sign-calculator",
+      "status": 301
+    },
+    {
+      "source": "/moon-sign-calculator/",
+      "destination": "/astrology/moon-sign-calculator",
+      "status": 301
+    },
+    {
+      "source": "/navamsha-chart",
+      "destination": "/astrology/navamsha-chart",
+      "status": 301
+    },
+    {
+      "source": "/navamsha-chart/",
+      "destination": "/astrology/navamsha-chart",
+      "status": 301
+    },
+    {
+      "source": "/panchang/:city/today",
+      "destination": "/panchang/:city",
+      "status": 301
+    },
+    {
+      "source": "/panchang/:city/today/",
+      "destination": "/panchang/:city",
+      "status": 301
+    },
+    {
+      "source": "/panchang/:city/tomorrow",
+      "destination": "/panchang/:city",
+      "status": 301
+    },
+    {
+      "source": "/panchang/:city/tomorrow/",
+      "destination": "/panchang/:city",
+      "status": 301
+    },
+    {
+      "source": "/panchang/:city/yesterday",
+      "destination": "/panchang/:city",
+      "status": 301
+    },
+    {
+      "source": "/panchang/:city/yesterday/",
+      "destination": "/panchang/:city",
+      "status": 301
+    },
+    {
+      "source": "/panchang/choghadiya/:city/today",
+      "destination": "/panchang/choghadiya/:city",
+      "status": 301
+    },
+    {
+      "source": "/panchang/choghadiya/:city/today/",
+      "destination": "/panchang/choghadiya/:city",
+      "status": 301
+    },
+    {
+      "source": "/panchang/choghadiya/:city/tomorrow",
+      "destination": "/panchang/choghadiya/:city",
+      "status": 301
+    },
+    {
+      "source": "/panchang/choghadiya/:city/tomorrow/",
+      "destination": "/panchang/choghadiya/:city",
+      "status": 301
+    },
+    {
+      "source": "/panchang/choghadiya/:city/yesterday",
+      "destination": "/panchang/choghadiya/:city",
+      "status": 301
+    },
+    {
+      "source": "/panchang/choghadiya/:city/yesterday/",
+      "destination": "/panchang/choghadiya/:city",
+      "status": 301
+    },
+    {
+      "source": "/rahu-kaal",
+      "destination": "/panchang/rahu-kaal",
+      "status": 301
+    },
+    {
+      "source": "/rahu-kaal/",
+      "destination": "/panchang/rahu-kaal",
+      "status": 301
+    },
+    {
+      "source": "/sun-sign-calculator",
+      "destination": "/astrology/sun-sign-calculator",
+      "status": 301
+    },
+    {
+      "source": "/sun-sign-calculator/",
+      "destination": "/astrology/sun-sign-calculator",
+      "status": 301
+    },
+    {
+      "source": "/synastry",
+      "destination": "/astrology/synastry",
+      "status": 301
+    },
+    {
+      "source": "/synastry/",
+      "destination": "/astrology/synastry",
+      "status": 301
+    },
+    {
+      "source": "/western-natal-chart",
+      "destination": "/astrology/western-natal-chart",
+      "status": 301
+    },
+    {
+      "source": "/western-natal-chart/",
+      "destination": "/astrology/western-natal-chart",
+      "status": 301
+    }
+  ],
+  "robotsTxt": "User-agent: *\nAllow: /\nDisallow: /api/\nCrawl-delay: 10\n\nUser-agent: GPTBot\nAllow: /\nDisallow: /api/\nCrawl-delay: 10\n\nUser-agent: OAI-SearchBot\nAllow: /\nDisallow: /api/\nCrawl-delay: 10\n\nUser-agent: ChatGPT-User\nAllow: /\nDisallow: /api/\nCrawl-delay: 10\n\nUser-agent: ClaudeBot\nAllow: /\nDisallow: /api/\nCrawl-delay: 10\n\nUser-agent: Claude-SearchBot\nAllow: /\nDisallow: /api/\nCrawl-delay: 10\n\nUser-agent: PerplexityBot\nAllow: /\nDisallow: /api/\nCrawl-delay: 10\n\nUser-agent: Google-Extended\nAllow: /\nDisallow: /api/\nCrawl-delay: 10\n\nUser-agent: GoogleOther\nAllow: /\nDisallow: /api/\nCrawl-delay: 10\n\nUser-agent: Applebot-Extended\nAllow: /\nDisallow: /api/\nCrawl-delay: 10\n\nUser-agent: Bingbot\nAllow: /\nDisallow: /api/\nCrawl-delay: 10\n\nUser-agent: AhrefsBot\nAllow: /\nDisallow: /api/\nDisallow: /*?*date=\nDisallow: /*?*city=\nDisallow: /*?*latitude=\nCrawl-delay: 30\n\nUser-agent: SemrushBot\nAllow: /\nDisallow: /api/\nDisallow: /*?*date=\nDisallow: /*?*city=\nDisallow: /*?*latitude=\nCrawl-delay: 30\n\nUser-agent: DotBot\nAllow: /\nDisallow: /api/\nDisallow: /*?*date=\nDisallow: /*?*city=\nDisallow: /*?*latitude=\nCrawl-delay: 60\n\nSitemap: https://inner-light.live/sitemap.xml\n",
+  "sitemap": [
+    "https://inner-light.live",
+    "https://inner-light.live/about",
+    "https://inner-light.live/astrology/2027-calendar",
+    "https://inner-light.live/astrology/ascendant-calculator",
+    "https://inner-light.live/astrology/birth-chart",
+    "https://inner-light.live/astrology/compatibility",
+    "https://inner-light.live/astrology/compatibility/aries-aquarius",
+    "https://inner-light.live/astrology/compatibility/aries-leo",
+    "https://inner-light.live/astrology/compatibility/leo-sagittarius",
+    "https://inner-light.live/astrology/compatibility/libra-pisces",
+    "https://inner-light.live/astrology/horoscope",
+    "https://inner-light.live/astrology/horoscope/aries",
+    "https://inner-light.live/astrology/horoscope/pisces",
+    "https://inner-light.live/astrology/horoscope/sagittarius",
+    "https://inner-light.live/astrology/horoscope/sagittarius/weekly",
+    "https://inner-light.live/astrology/horoscope/virgo",
+    "https://inner-light.live/astrology/horoscope/virgo/weekly",
+    "https://inner-light.live/astrology/moon-phase",
+    "https://inner-light.live/astrology/moon-sign-calculator",
+    "https://inner-light.live/astrology/retrogrades-today",
+    "https://inner-light.live/astrology/signs/aries",
+    "https://inner-light.live/astrology/signs/leo",
+    "https://inner-light.live/astrology/signs/pisces",
+    "https://inner-light.live/astrology/signs/sagittarius",
+    "https://inner-light.live/astrology/signs/scorpio",
+    "https://inner-light.live/astrology/signs/virgo",
+    "https://inner-light.live/astrology/sun-sign-calculator",
+    "https://inner-light.live/astrology/transit-calendar",
+    "https://inner-light.live/astrology/western-natal-chart",
+    "https://inner-light.live/author/aanukul-mishra",
+    "https://inner-light.live/blog",
+    "https://inner-light.live/blog/mercury-retrograde-2026-full-calendar",
+    "https://inner-light.live/blog/mercury-retrograde-october-2026",
+    "https://inner-light.live/blog/mercury-retrograde-scorpio-each-sign",
+    "https://inner-light.live/contact",
+    "https://inner-light.live/embed",
+    "https://inner-light.live/festivals",
+    "https://inner-light.live/learn",
+    "https://inner-light.live/learn/choghadiya",
+    "https://inner-light.live/learn/houses",
+    "https://inner-light.live/learn/how-to-read-a-vedic-chart",
+    "https://inner-light.live/learn/nakshatras",
+    "https://inner-light.live/learn/panchang",
+    "https://inner-light.live/learn/sidereal-vs-tropical",
+    "https://inner-light.live/learn/transits",
+    "https://inner-light.live/learn/yoga",
+    "https://inner-light.live/methodology",
+    "https://inner-light.live/numerology",
+    "https://inner-light.live/numerology/life-path-calculator",
+    "https://inner-light.live/panchang",
+    "https://inner-light.live/panchang/abhijit-muhurta",
+    "https://inner-light.live/panchang/choghadiya",
+    "https://inner-light.live/panchang/choghadiya/cities",
+    "https://inner-light.live/panchang/choghadiya/delhi",
+    "https://inner-light.live/panchang/choghadiya/gold-coast",
+    "https://inner-light.live/panchang/choghadiya/hamilton",
+    "https://inner-light.live/panchang/choghadiya/houston",
+    "https://inner-light.live/panchang/choghadiya/irving",
+    "https://inner-light.live/panchang/choghadiya/jodhpur",
+    "https://inner-light.live/panchang/choghadiya/las-vegas",
+    "https://inner-light.live/panchang/choghadiya/los-angeles",
+    "https://inner-light.live/panchang/choghadiya/markham",
+    "https://inner-light.live/panchang/choghadiya/milton-keynes",
+    "https://inner-light.live/panchang/choghadiya/muscat",
+    "https://inner-light.live/panchang/choghadiya/nottingham",
+    "https://inner-light.live/panchang/choghadiya/ottawa",
+    "https://inner-light.live/panchang/choghadiya/sharjah",
+    "https://inner-light.live/panchang/choghadiya/sugar-land",
+    "https://inner-light.live/panchang/choghadiya/varanasi",
+    "https://inner-light.live/panchang/cities",
+    "https://inner-light.live/panchang/delhi",
+    "https://inner-light.live/panchang/gurugram",
+    "https://inner-light.live/panchang/hamilton",
+    "https://inner-light.live/panchang/kolkata",
+    "https://inner-light.live/panchang/leeds",
+    "https://inner-light.live/panchang/london",
+    "https://inner-light.live/panchang/los-angeles",
+    "https://inner-light.live/panchang/mumbai",
+    "https://inner-light.live/panchang/new-york",
+    "https://inner-light.live/panchang/orlando",
+    "https://inner-light.live/panchang/rahu-kaal",
+    "https://inner-light.live/panchang/sacramento",
+    "https://inner-light.live/panchang/sharjah",
+    "https://inner-light.live/tools/degrees-to-nakshatra",
+    "https://inner-light.live/tools/moon-nakshatra",
+    "https://inner-light.live/tools/planetary-positions",
+    "https://inner-light.live/tools/vimshottari-dasha",
+    "https://inner-light.live/widgets"
+  ]
+}

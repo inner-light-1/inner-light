@@ -12,6 +12,8 @@ import {
   cityCopyCombo,
   cityPageCopy,
 } from "./cityPageCopy";
+import { isPanchangIndexCity } from "@/lib/seo/indexPolicy";
+
 import { nearbyAlmanacCities } from "./nearbyCities";
 
 describe("ALMANAC_CITIES", () => {
@@ -102,26 +104,31 @@ describe("ALMANAC_CITIES", () => {
 });
 
 describe("nearbyAlmanacCities", () => {
-  it("returns 6 other cities and never includes self", () => {
+  it("returns 3 indexable panchang cities and never includes self", () => {
     for (const city of ALMANAC_CITIES) {
       const nearby = nearbyAlmanacCities(city);
-      assert.equal(nearby.length, 6);
+      assert.equal(nearby.length, 3);
       assert.equal(
         nearby.some((item) => item.slug === city.slug),
         false,
       );
+      for (const item of nearby) {
+        assert.equal(isPanchangIndexCity(item.slug), true, item.slug);
+      }
     }
   });
 
-  it("picks geographic neighbours for Mumbai and London", () => {
+  it("picks indexable neighbours for Mumbai and London", () => {
     const mumbai = getAlmanacCity("mumbai");
     const london = getAlmanacCity("london");
     assert.ok(mumbai && london);
-    const mumbaiNear = nearbyAlmanacCities(mumbai).map((city) => city.slug);
-    const londonNear = nearbyAlmanacCities(london).map((city) => city.slug);
-    assert.ok(mumbaiNear.includes("pune") || mumbaiNear.includes("nashik") || mumbaiNear.includes("surat"));
+    const mumbaiNear = nearbyAlmanacCities(mumbai, 3, "panchang").map((city) => city.slug);
+    const londonNear = nearbyAlmanacCities(london, 3, "panchang").map((city) => city.slug);
+    assert.ok(mumbaiNear.includes("delhi") || mumbaiNear.includes("gurugram"));
+    assert.ok(londonNear.includes("leeds"));
+    const londonChoghadiya = nearbyAlmanacCities(london, 3, "choghadiya").map((city) => city.slug);
     assert.ok(
-      londonNear.includes("southall") || londonNear.includes("slough") || londonNear.includes("birmingham"),
+      londonChoghadiya.includes("milton-keynes") || londonChoghadiya.includes("nottingham"),
     );
   });
 });

@@ -41,6 +41,8 @@ type AlmanacCityFrameProps = {
   placeSection?: ReactNode;
   /** Recovery-core enrichment block, rendered after the city FAQ. */
   enrichment?: ReactNode;
+  /** Server-rendered city-specific numbers (visible to Googlebot without JS). */
+  serverFacts?: ReactNode;
   children: ReactNode;
 };
 
@@ -55,6 +57,7 @@ export async function AlmanacCityFrame({
   faq,
   placeSection,
   enrichment,
+  serverFacts,
   children,
 }: AlmanacCityFrameProps) {
   const toolLabel = current === "panchang" ? "Panchang" : "Choghadiya";
@@ -143,6 +146,7 @@ export async function AlmanacCityFrame({
       </header>
       <PageAd slot="upper" />
       {children}
+      {serverFacts}
       <PageAd slot="middle" />
       {placeSection}
       {depth || depthTables ? (

@@ -1,8 +1,10 @@
 /**
+ * SEO FROZEN until 2027-02-15 — changes require seo-manifest + SEO-CHANGELOG entry.
+ *
  * Recovery core: only these paths are indexable and in the sitemap.
  * Everything else is noindex (canonical to parent) or 301-merged.
  * Built from GSC Pages.csv winners + unique-value tools/guides (2026-12-05).
- * Count target: 50–80.
+ * 2026-12-15 seo-freeze: restored curated city URLs that previously ranked.
  *
  * Pure module (no fs / data imports) so client components can filter links.
  */
@@ -26,6 +28,10 @@ export const CORE_CHOGHADIYA_CITIES = [
   "varanasi",
   "jodhpur",
   "delhi",
+  "sugar-land",
+  "markham",
+  "milton-keynes",
+  "ottawa",
 ] as const;
 
 /** Panchang city today pages — GSC + primary metros. */
@@ -38,6 +44,10 @@ export const CORE_PANCHANG_CITIES = [
   "mumbai",
   "london",
   "new-york",
+  "kolkata",
+  "leeds",
+  "sacramento",
+  "orlando",
 ] as const;
 
 /** Exact pathnames that remain indexable (no trailing slash). */
@@ -93,6 +103,10 @@ export const RECOVERY_CORE_PATHS = [
 
   "/astrology/compatibility/leo-sagittarius",
   "/astrology/compatibility/aries-leo",
+  "/astrology/compatibility/libra-pisces",
+  "/astrology/compatibility/aries-aquarius",
+
+  "/learn/yoga",
 
   "/astrology/horoscope/virgo",
   "/astrology/horoscope/virgo/weekly",

@@ -19,10 +19,13 @@ import { PanchangExplainerBody } from "@/features/panchang/components/PanchangEx
 import { PANCHANG_EXPLAINER_HEADING } from "@/features/panchang/lib/explainer";
 import { loadCityPanchang, almanacGenerateStaticParams } from "@/features/panchang/lib/fetchCityAlmanac";
 import { CityAlmanacPlaceSection } from "@/features/panchang/components/CityAlmanacPlaceSection";
+import { CityServerAlmanacFacts } from "@/features/panchang/components/CityServerAlmanacFacts";
+import { loadCityDepthTables } from "@/features/panchang/lib/cityDepthTables";
 import { loadCityYearAlmanacStats } from "@/features/panchang/lib/cityYearAlmanacStats";
 import { panchangCityJsonLd } from "@/lib/seo/jsonld";
 import { panchangCityFallbackMetadata } from "@/lib/seo/fallbackMetadata";
 import { fitTitle } from "@/lib/seo/fitTitle";
+import { isPanchangIndexCity } from "@/lib/seo/indexPolicy";
 import { pageMetadata } from "@/lib/seo/pageMetadata";
 import { formatSkyDateShort } from "@/features/sky/lib/today";
 
@@ -66,6 +69,9 @@ export default async function PanchangCityPage({ params: paramsPromise }: CityPa
   // Year stats only when today data loads — avoids 12× cold API under crawler load.
   const data = await loadCityPanchang(city, date, false, { requirePrebuilt: true });
   const yearStats = data ? await loadCityYearAlmanacStats(city, year) : null;
+  const depthTables = isPanchangIndexCity(city.slug)
+    ? await loadCityDepthTables(city, date)
+    : null;
   const copy = cityPageCopy("Panchang", city, date);
   const faq = data ? panchangCityFaqs(city, data) : [];
   const placeSection = <CityAlmanacPlaceSection current="panchang" city={city} stats={yearStats} />;
@@ -80,6 +86,18 @@ export default async function PanchangCityPage({ params: paramsPromise }: CityPa
       explainerBody={<PanchangExplainerBody citySlug={city.slug} />}
       faq={faq}
       placeSection={placeSection}
+      serverFacts={
+        isPanchangIndexCity(city.slug) ? (
+          <CityServerAlmanacFacts
+            current="panchang"
+            city={city}
+            date={date}
+            panchang={data}
+            stats={yearStats}
+            tables={depthTables}
+          />
+        ) : undefined
+      }
       jsonLd={
         data
           ? panchangCityJsonLd({

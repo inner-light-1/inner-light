@@ -12,7 +12,7 @@ type NearbyCitiesProps = {
 };
 
 export function NearbyCities({ current, city }: NearbyCitiesProps) {
-  const nearby = nearbyAlmanacCities(city);
+  const nearby = nearbyAlmanacCities(city, 3, current);
   if (nearby.length === 0) return null;
 
   const hrefFor = (slug: string) =>
