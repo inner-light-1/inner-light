@@ -37,3 +37,5 @@ sitemap count; `shouldIndex` / `RECOVERY_CORE_PATHS` on this branch measure **88
   `scripts/check-seo-freeze.ts` (wired into `prebuild` + CI).
 - Day-variant URLs remain single-hop 301s onto the undated city today page.
 - `RECOVERY_CORE_MODE` stays `true`; no other route/slug/robots decisions changed.
+- DST notes: treat `Australia/Brisbane` (Gold Coast) as no-DST; report the next
+  transition after the page’s local date (not the first spring change of the year).

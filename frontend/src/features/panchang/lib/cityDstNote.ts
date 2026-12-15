@@ -14,7 +14,8 @@ const DST_ZONE_PREFIXES = [
   "Pacific/Auckland",
 ] as const;
 
-const NO_DST_ZONE_PREFIXES = [
+/** Fixed-offset zones (no DST), including AU states that stay on standard time. */
+const NO_DST_ZONES = new Set([
   "Asia/Dubai",
   "Asia/Muscat",
   "Asia/Kolkata",
@@ -23,10 +24,18 @@ const NO_DST_ZONE_PREFIXES = [
   "Asia/Kathmandu",
   "Asia/Dhaka",
   "Asia/Colombo",
-  "Indian/",
-] as const;
+  // Queensland / Gold Coast — Australia/ prefix alone would mis-label these.
+  "Australia/Brisbane",
+  "Australia/Lindeman",
+  "Australia/Perth",
+  "Australia/Eucla",
+  "Australia/Darwin",
+]);
+
+const NO_DST_ZONE_PREFIXES = ["Indian/"] as const;
 
 export function cityObservesDst(timezone: string): boolean {
+  if (NO_DST_ZONES.has(timezone)) return false;
   if (NO_DST_ZONE_PREFIXES.some((p) => timezone === p || timezone.startsWith(p))) {
     return false;
   }
@@ -56,15 +65,15 @@ export function cityDstNote(city: AlmanacCity, aroundIsoDate: string): string {
     );
   }
 
-  const year = Number(aroundIsoDate.slice(0, 4));
-  const probe = findApproxTransition(tz, year);
+  const probe = findNextTransition(tz, aroundIsoDate);
   if (probe) {
     const shift =
       probe.deltaMinutes > 0
         ? `spring forward by ${probe.deltaMinutes} minutes`
         : `fall back by ${Math.abs(probe.deltaMinutes)} minutes`;
     return (
-      `${where} observes daylight saving. Around ${probe.isoDate}, ${city.name} clocks ${shift}. ` +
+      `${where} observes daylight saving. The next change after ${aroundIsoDate} is around ` +
+      `${probe.isoDate}, when ${city.name} clocks ${shift}. ` +
       `Amrit, Rahu Kaal, Yamaganda, Gulika and Abhijit labels for ${city.name} on ${aroundIsoDate} ` +
       `shift by that civil step while slot lengths still follow sunrise and sunset at ${coords(city)}.`
     );
@@ -76,20 +85,22 @@ export function cityDstNote(city: AlmanacCity, aroundIsoDate: string): string {
   );
 }
 
-function findApproxTransition(
+/** First offset change strictly after `afterIso` (scans ~18 months ahead). */
+function findNextTransition(
   timeZone: string,
-  year: number,
+  afterIso: string,
 ): { isoDate: string; deltaMinutes: number } | null {
-  let prevOffset: number | null = null;
-  for (let month = 1; month <= 12; month += 1) {
-    for (let day = 1; day <= 28; day += 1) {
-      const iso = `${year}-${String(month).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
-      const offset = offsetMinutesAt(timeZone, iso);
-      if (prevOffset != null && offset !== prevOffset) {
-        return { isoDate: iso, deltaMinutes: offset - prevOffset };
-      }
-      prevOffset = offset;
+  const start = new Date(`${afterIso}T12:00:00Z`);
+  let prevOffset = offsetMinutesAt(timeZone, afterIso);
+  for (let i = 1; i <= 560; i += 1) {
+    const d = new Date(start.getTime());
+    d.setUTCDate(d.getUTCDate() + i);
+    const iso = d.toISOString().slice(0, 10);
+    const offset = offsetMinutesAt(timeZone, iso);
+    if (offset !== prevOffset) {
+      return { isoDate: iso, deltaMinutes: offset - prevOffset };
     }
+    prevOffset = offset;
   }
   return null;
 }
