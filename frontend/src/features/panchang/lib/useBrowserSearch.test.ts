@@ -82,4 +82,18 @@ describe("softNavigate", () => {
     notifyBrowserSearchChanged();
     assert.equal(dateParamFromSearch(window.location.search, parseAlmanacDateParam), undefined);
   });
+
+  it("does not steal App Router navigations to another pathname", () => {
+    softNavigate("/panchang/choghadiya/kanpur?date=2026-12-03", "push");
+    // Simulate header/footer Link already updating the URL (e.g. /about).
+    window.history.pushState(null, "", "https://inner-light.live/about");
+    softNavigate("/panchang/choghadiya/kanpur?date=2026-12-03", "replace");
+    assert.equal(window.location.pathname, "/about");
+    assert.equal(window.location.search, "");
+  });
+
+  it("ignores softNavigate targets whose pathname differs from the current page", () => {
+    softNavigate("/about", "push");
+    assert.equal(window.location.pathname, "/panchang/choghadiya/kanpur");
+  });
 });
