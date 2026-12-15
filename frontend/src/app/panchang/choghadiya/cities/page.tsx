@@ -129,8 +129,10 @@ export default async function ChoghadiyaCitiesPage() {
         <h1 className="font-serif text-display-sm text-on-surface">{TITLE}</h1>
         <p className="text-body-md leading-relaxed text-on-surface-variant">{DESCRIPTION}</p>
         <p className="text-body-md leading-relaxed text-on-surface-variant">
-          Only recovery-core cities are linked here. Each row uses that city’s IANA time zone for
-          “today.” Open a city for the full day and night table, Rahu Kaal, and festival windows.
+          Only the sixteen indexable city pages are linked. Each row uses that city’s IANA time zone
+          for “today.” Sunrise and the first Amrit watch appear when the daily almanac is loaded;
+          otherwise the cell is a dash and the city is still listed. Open a city for the full day
+          and night table.
         </p>
       </header>
 
