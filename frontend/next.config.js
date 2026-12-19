@@ -11,6 +11,9 @@ const nextConfig = {
   images: { unoptimized: true },
   poweredByHeader: false,
   transpilePackages: ["next-mdx-remote"],
+  experimental: {
+    optimizePackageImports: ["@tanstack/react-query"],
+  },
   // Small CI builders (2-core) need more than the default 60s per SSG page
   // before restart (home + horoscope still avoid live API at build).
   staticPageGenerationTimeout: 180,

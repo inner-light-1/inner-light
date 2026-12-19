@@ -19,9 +19,14 @@ type ChoghadiyaTablesProps = {
   currentKey?: string | null;
 };
 
-function NowBadge() {
+function NowBadge({ current }: { current: boolean }) {
   return (
-    <span className="shrink-0 bg-primary px-1.5 py-0.5 font-mono text-label-sm uppercase tracking-wider text-on-primary">
+    <span
+      className={`inline-flex min-h-[1.25rem] min-w-[2.25rem] shrink-0 items-center justify-center px-1.5 py-0.5 font-mono text-label-sm uppercase tracking-wider ${
+        current ? "bg-primary text-on-primary" : "invisible"
+      }`}
+      aria-hidden={!current}
+    >
       Now
     </span>
   );
@@ -58,13 +63,13 @@ function SessionTable({
             return (
               <li
                 key={`${period.session}-${period.start}`}
-                className={`flex flex-col gap-2 px-3 py-3 ${qualityRowClass(quality, current)}`}
+                className={`flex flex-col gap-2 px-3 py-3 ${qualityRowClass(quality, current)}${current ? " is-live-period" : ""}`}
               >
                 <div className="flex items-center justify-between gap-2">
                   <span className="font-mono text-label-sm text-secondary">
                     {String(index + 1).padStart(2, "0")}
                   </span>
-                  {current ? <NowBadge /> : null}
+                  <NowBadge current={current} />
                 </div>
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className={`inline-flex px-2 py-1 font-mono text-label-sm ${qualitySurfaceClass(quality)}`}>
@@ -104,7 +109,7 @@ function SessionTable({
               return (
                 <tr
                   key={`${period.session}-${period.start}`}
-                  className={`border-t border-outline-variant ${qualityRowClass(quality, current)}`}
+                  className={`border-t border-outline-variant ${qualityRowClass(quality, current)}${current ? " is-live-period" : ""}`}
                 >
                   <td className="px-3 py-3 font-mono text-body-md text-secondary">
                     {String(index + 1).padStart(2, "0")}
@@ -112,7 +117,7 @@ function SessionTable({
                   <td className="px-3 py-3 font-mono text-body-md text-on-surface">
                     <span className="flex flex-wrap items-center gap-2">
                       {formatTimeWindow(period.start, period.end)}
-                      {current ? <NowBadge /> : null}
+                      <NowBadge current={current} />
                     </span>
                   </td>
                   <td className="px-3 py-3">

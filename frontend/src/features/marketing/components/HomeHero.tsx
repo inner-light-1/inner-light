@@ -13,7 +13,7 @@ const STANDARD_CHIPS = [
 /** Home hero: editorial column plus natal form card. */
 export function HomeHero() {
   return (
-    <section className="grid grid-cols-1 items-start gap-10 pt-2 lg:grid-cols-12 lg:gap-12">
+    <section className="celestial-hero grid grid-cols-1 items-start gap-10 pt-2 lg:grid-cols-12 lg:gap-12">
       <div className="space-y-6 lg:col-span-7">
         <h1 className="font-display-lg text-display-lg-mobile text-ink-primary md:text-display-lg">
           Your chart, calculated exactly.
@@ -32,8 +32,8 @@ export function HomeHero() {
                 <span
                   className={
                     index < 2
-                      ? "il-chip"
-                      : "il-chip bg-surface-container-low text-ink-secondary"
+                      ? "il-chip celestial-badge"
+                      : "il-chip celestial-badge bg-surface-container-low text-ink-secondary"
                   }
                 >
                   {label}

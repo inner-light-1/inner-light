@@ -91,12 +91,11 @@ export function PanchangWindows({ date, timezone, windows, kinds }: PanchangWind
                 ),
               ),
             )}
-            {nowPct != null ? (
-              <div
-                className="absolute inset-y-0 z-10 w-px bg-primary"
-                style={{ left: `${nowPct}%` }}
-              />
-            ) : null}
+            <div
+              className={`is-live-now absolute inset-y-0 z-10 w-px bg-primary ${nowPct == null ? "opacity-0" : ""}`}
+              style={{ left: `${nowPct ?? 0}%` }}
+              aria-hidden={nowPct == null}
+            />
           </div>
           <div className="mt-2 flex justify-between font-mono text-label-sm text-secondary">
             <span>00:00</span>

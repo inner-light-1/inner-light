@@ -1,0 +1,239 @@
+/* GPU-composited motion. Content stays visible until JS opts in.
+   prefers-reduced-motion disables every animation and transition below. */
+
+.celestial-hero {
+  position: relative;
+  isolation: isolate;
+}
+
+.celestial-hero::before {
+  content: "";
+  position: absolute;
+  inset: -1.5rem -1rem auto;
+  height: 14rem;
+  pointer-events: none;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse 70% 80% at 12% 20%, rgb(122 46 12 / 0.10), transparent 62%),
+    radial-gradient(ellipse 50% 70% at 88% 0%, rgb(153 69 34 / 0.08), transparent 58%);
+  opacity: 0.9;
+  transform: translateZ(0);
+}
+
+.celestial-badge {
+  transform: translateZ(0);
+}
+
+.il-card,
+.sign-card,
+.article-header {
+  transform: translateZ(0);
+  transition:
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.28s ease,
+    background-color 0.28s ease;
+}
+
+.site-header {
+  transition:
+    box-shadow 0.25s ease,
+    background-color 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.site-header.is-scrolled {
+  box-shadow: 0 8px 24px rgb(26 25 24 / 0.06);
+  background-color: rgb(253 248 245 / 0.92);
+}
+
+.nav-dropdown-panel {
+  transform-origin: top left;
+  transition:
+    opacity 0.18s ease,
+    transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav-dropdown-panel[data-open="false"] {
+  opacity: 0;
+  transform: translateY(-0.35rem) scale(0.98);
+  pointer-events: none;
+}
+
+.nav-dropdown-panel[data-open="true"] {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.mobile-nav-panel {
+  transform-origin: top center;
+  animation: mobile-nav-in 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+details.faq-item > p {
+  transform-origin: top center;
+}
+
+details.faq-item[open] > p {
+  animation: faq-open 0.22s ease both;
+}
+
+.is-live-period {
+  position: relative;
+}
+
+.is-live-now {
+  box-shadow: 0 0 0 0 rgb(122 46 12 / 0.35);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  .celestial-hero::before {
+    animation: celestial-drift 18s ease-in-out infinite alternate;
+  }
+
+  .celestial-badge {
+    animation: badge-glow 4.8s ease-in-out infinite;
+  }
+
+  .il-card:hover,
+  .il-card:focus-within,
+  .sign-card:hover,
+  .sign-card:focus-visible,
+  .article-header:hover {
+    transform: translateY(-3px);
+    box-shadow:
+      0 10px 24px rgb(26 25 24 / 0.08),
+      0 0 0 1px rgb(122 46 12 / 0.10);
+  }
+
+  .sign-card:hover .sign-card__glyph,
+  .sign-card:focus-visible .sign-card__glyph {
+    transform: translateY(-1px) scale(1.04);
+  }
+
+  .sign-card__glyph,
+  .sign-card__more,
+  .il-card a,
+  button,
+  .cta-card a {
+    transition:
+      transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.2s ease,
+      background-color 0.2s ease,
+      color 0.2s ease,
+      border-color 0.2s ease;
+  }
+
+  button:active,
+  .cta-card a:active,
+  a.bg-primary:active {
+    transform: translateY(1px) scale(0.985);
+  }
+
+  .is-live-period {
+    animation: live-period-pulse 2.4s ease-in-out infinite;
+  }
+
+  .is-live-now {
+    animation: live-now-glow 1.8s ease-in-out infinite;
+  }
+
+  body.js-reveal .reveal-ready:not(.is-inview) {
+    opacity: 0;
+  }
+
+  body.js-reveal .reveal-ready {
+    transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+
+  body.js-reveal .reveal-ready.is-inview {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .celestial-hero::before,
+  .celestial-badge,
+  .is-live-period,
+  .is-live-now,
+  .mobile-nav-panel,
+  details.faq-item[open] > p,
+  body.js-reveal .reveal-ready {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+@keyframes celestial-drift {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(1.25rem, 0.6rem, 0) scale(1.04);
+  }
+}
+
+@keyframes badge-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgb(122 46 12 / 0);
+  }
+  50% {
+    box-shadow: 0 0 0 4px rgb(122 46 12 / 0.08);
+  }
+}
+
+@keyframes live-period-pulse {
+  0%,
+  100% {
+    box-shadow: inset 0 0 0 0 rgb(122 46 12 / 0);
+  }
+  50% {
+    box-shadow: inset 0 0 0 1px rgb(122 46 12 / 0.28);
+  }
+}
+
+@keyframes live-now-glow {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+  50% {
+    opacity: 0.55;
+    transform: scaleY(1.08);
+  }
+}
+
+@keyframes mobile-nav-in {
+  from {
+    opacity: 0;
+    transform: translateY(-0.4rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes faq-open {
+  from {
+    opacity: 0;
+    transform: translateY(-0.25rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

@@ -11,6 +11,7 @@ import type { ApiFetchInit } from "@/shared/api/request";
 import type { LocationSearchParams } from "@/shared/api/types";
 import { API_DEBOUNCE_MS } from "@/shared/lib/useDebouncedValue";
 import {
+  findExactCandidateMatch,
   loadLocalPlaces,
   localPlacesReady,
   searchLocalPlaces,
@@ -109,10 +110,14 @@ export function useLocationSearch(
     return searchLocalPlaces(trimmed, 8);
   }, [localReady, trimmed]);
 
+  const localRemoteProbe = localReady
+    ? searchLocalPlaces(debouncedRemote, REMOTE_WHEN_LOCAL_BELOW)
+    : [];
   const needRemote =
     debouncedRemote.length >= REMOTE_MIN_CHARS &&
     localReady &&
-    searchLocalPlaces(debouncedRemote, REMOTE_WHEN_LOCAL_BELOW).length < REMOTE_WHEN_LOCAL_BELOW;
+    localRemoteProbe.length < REMOTE_WHEN_LOCAL_BELOW &&
+    findExactCandidateMatch(debouncedRemote, localRemoteProbe) == null;
 
   const remote = useQuery<LocationCandidate[], Error>({
     queryKey: ["location-search", debouncedRemote],

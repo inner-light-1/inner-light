@@ -34,7 +34,7 @@ const PERIOD_ICON: Record<HoroscopePeriod, ExploreIconName> = {
 
 export function PeriodNav({ slug, current }: { slug: TropicalSignSlug; current: HoroscopePeriod }) {
   return (
-    <nav aria-label="Horoscope period" className="flex w-full gap-1 overflow-x-auto bg-surface-container-high p-1">
+    <nav aria-label="Horoscope period" className="period-tabs flex w-full gap-1 overflow-x-auto bg-surface-container-high p-1">
       {PERIOD_NAV.map((item) => {
         // Yesterday/tomorrow → bare sign URL (no /yesterday|/tomorrow redirect hop).
         const href = horoscopePath(slug, item.section);
@@ -46,8 +46,8 @@ export function PeriodNav({ slug, current }: { slug: TropicalSignSlug; current: 
             aria-current={active ? "page" : undefined}
             className={
               active
-                ? "inline-flex min-h-11 shrink-0 items-center gap-1.5 bg-surface-container-lowest px-3 py-2 text-label-sm text-primary"
-                : "inline-flex min-h-11 shrink-0 items-center gap-1.5 px-3 py-2 text-label-sm text-on-surface-variant hover:text-on-surface"
+                ? "inline-flex min-h-11 shrink-0 items-center gap-1.5 bg-surface-container-lowest px-3 py-2 text-label-sm text-primary transition-[background-color,color,transform] duration-200"
+                : "inline-flex min-h-11 shrink-0 items-center gap-1.5 px-3 py-2 text-label-sm text-on-surface-variant transition-[background-color,color,transform] duration-200 hover:text-on-surface"
             }
           >
             <MarkIcon name={PERIOD_ICON[item.section]} size="sm" />

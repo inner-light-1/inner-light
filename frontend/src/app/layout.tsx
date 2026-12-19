@@ -14,12 +14,15 @@ import { AUTHOR_ABOUT_PATH, AUTHOR_NAME } from "@/shared/config/author";
 import { BRAND_ASSETS } from "@/shared/config/brandAssets";
 import { site } from "@/shared/config/site";
 import { ConditionalSiteExtras } from "@/features/marketing/components/ConditionalSiteExtras";
+import { SiteFooter } from "@/features/marketing/components/SiteFooter";
+import { SiteFooterGate } from "@/features/marketing/components/SiteFooterGate";
 import { SiteHeaderBlock } from "@/features/marketing/components/SiteHeaderBlock";
 import { SiteHeaderGate } from "@/features/marketing/components/SiteHeaderGate";
 import { JsonLd } from "@/lib/seo/JsonLdTag";
 import { jsonLdDocument, personJsonLd, webSiteJsonLd } from "@/lib/seo/jsonld";
 import { MicrosoftClarity } from "@/lib/monitoring/MicrosoftClarity";
 import { initSentry } from "@/lib/monitoring/sentry";
+import { SiteMotion } from "@/shared/components/SiteMotion";
 
 import "./globals.css";
 
@@ -44,9 +47,10 @@ const newsreader = Newsreader({
 
 const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
+  weight: ["400", "500", "600"],
   variable: "--font-jetbrains",
   display: "swap",
-  preload: false,
+  preload: true,
   adjustFontFallback: true,
 });
 
@@ -146,7 +150,11 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <div id="main-content" tabIndex={-1} className="outline-none">
           <QueryProvider>{children}</QueryProvider>
         </div>
+        <SiteFooterGate>
+          <SiteFooter />
+        </SiteFooterGate>
         <ConditionalSiteExtras />
+        <SiteMotion />
         <MicrosoftClarity />
       </body>
     </html>

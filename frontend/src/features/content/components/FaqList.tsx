@@ -19,7 +19,7 @@ export function FaqList({ heading = "Common questions", items }: FaqListProps) {
         {items.map((item) => (
           <details
             key={item.question}
-            className="group rounded-xl border border-outline-variant/70 bg-surface-container-lowest open:border-outline-variant open:bg-surface-container-low"
+            className="faq-item group rounded-xl border border-outline-variant/70 bg-surface-container-lowest open:border-outline-variant open:bg-surface-container-low"
           >
             <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 px-4 py-3.5 marker:content-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary [&::-webkit-details-marker]:hidden">
               <span className="font-serif text-title-md text-on-surface text-pretty">

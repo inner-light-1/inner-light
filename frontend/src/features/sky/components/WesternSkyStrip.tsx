@@ -33,6 +33,7 @@ export async function WesternSkyStrip({ date }: WesternSkyStripProps) {
             {index > 0 ? <span className="text-ink-muted"> · </span> : null}
             <Link
               href={link.href}
+              prefetch={false}
               className="inline-flex min-h-11 items-center text-primary hover:underline"
             >
               {link.label}
@@ -56,6 +57,7 @@ export async function WesternSkyStrip({ date }: WesternSkyStripProps) {
             {index > 0 ? <span className="text-ink-muted"> · </span> : null}
             <Link
               href={link.href}
+              prefetch={false}
               className="inline-flex min-h-11 items-center text-primary hover:underline"
             >
               {link.label}
