@@ -131,13 +131,14 @@ function DesktopMenu({
   // leaves while the trigger still has focus from a click.
   return (
     <div
-      className={`absolute left-0 top-full z-40 pt-1 ${open ? "block" : "hidden"}`}
+      className="absolute left-0 top-full z-40 pt-1"
       inert={!open ? true : undefined}
     >
       <div
         role="menu"
         aria-labelledby={labelledBy}
-        className="flex w-60 flex-col rounded-md border border-outline-variant/60 bg-surface-container-lowest p-2 shadow-lg"
+        data-open={open ? "true" : "false"}
+        className="nav-dropdown-panel flex w-60 flex-col rounded-md border border-outline-variant/60 bg-surface-container-lowest p-2 shadow-lg"
       >
         {children}
       </div>
@@ -260,7 +261,7 @@ export function SiteHeader() {
             aria-label={`${site.name} home`}
             className="inline-flex min-h-11 shrink-0 items-center gap-1 rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
           >
-            <BrandLogo className="h-8 w-auto" />
+            <BrandLogo className="h-8 w-auto" priority />
             <span className="font-headline-md text-headline-md tracking-tight text-ink-primary">
               {site.name}
             </span>
@@ -440,7 +441,7 @@ export function SiteHeader() {
         <nav
           id={mobileNavId}
           aria-label="Primary"
-          className="mt-4 max-h-[min(70vh,32rem)] overflow-y-auto rounded-xl border border-outline-variant/60 bg-surface-container-lowest p-4 shadow-lg lg:hidden"
+          className="mobile-nav-panel mt-4 max-h-[min(70vh,32rem)] overflow-y-auto rounded-xl border border-outline-variant/60 bg-surface-container-lowest p-4 shadow-lg lg:hidden"
         >
           <div className="flex flex-col gap-4 font-mono text-label-sm uppercase tracking-wider">
             <div className="border-b border-outline-variant/50 pb-3">

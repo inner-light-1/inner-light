@@ -42,7 +42,7 @@ export function ChoghadiyaRibbon({ periods, currentKey, nowPct }: ChoghadiyaRibb
             return (
               <div
                 key={`${period.session}-${period.start}-${period.name}`}
-                className={`flex min-w-0 items-center justify-center overflow-hidden px-1 font-mono text-label-sm ${qualitySurfaceClass(quality)} ${current ? "ring-1 ring-inset ring-primary" : ""}`}
+                className={`flex min-w-0 items-center justify-center overflow-hidden px-1 font-mono text-label-sm ${qualitySurfaceClass(quality)} ${current ? "is-live-period ring-1 ring-inset ring-primary" : ""}`}
                 style={{ flexGrow: durationMinutes(period.start, period.end), flexBasis: 0 }}
                 title={`${resolveLabel("choghadiya", period.name)?.transliteration ?? period.name} ${formatTimeWindow(period.start, period.end)}`}
               >
@@ -58,7 +58,7 @@ export function ChoghadiyaRibbon({ periods, currentKey, nowPct }: ChoghadiyaRibb
             className="pointer-events-none absolute inset-y-0 z-10"
             style={{ left: `${nowPct}%` }}
           >
-            <div className="h-full w-px bg-primary" />
+            <div className="is-live-now h-full w-px bg-primary" />
             <span className="absolute left-1/2 top-0 -translate-x-1/2 -translate-y-full bg-primary px-1 py-0.5 font-mono text-[0.65rem] uppercase tracking-wider text-on-primary">
               Now
             </span>

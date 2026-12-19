@@ -39,5 +39,16 @@ if (!fs.existsSync(path.join(out, "404.html"))) {
   process.exit(1);
 }
 
+// Sample trees ship places.json without the production .gz. Emit gzip so the
+// autocomplete loader does not 404 before falling back to the JSON file.
+const zlib = require("node:zlib");
+const placesJson = path.join(out, "data", "places.json");
+const placesGz = path.join(out, "data", "places.json.gz");
+if (fs.existsSync(placesJson) && !fs.existsSync(placesGz)) {
+  fs.mkdirSync(path.dirname(placesGz), { recursive: true });
+  fs.writeFileSync(placesGz, zlib.gzipSync(fs.readFileSync(placesJson)));
+  console.log("postbuild: wrote out/data/places.json.gz");
+}
+
 // Placeholder for batch 2: generated sitemap shards / almanac manifests that must land in out/.
 console.log("postbuild: static export OK");

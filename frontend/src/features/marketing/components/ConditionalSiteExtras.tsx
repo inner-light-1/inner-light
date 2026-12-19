@@ -8,7 +8,6 @@ import { usePathname } from "next/navigation";
 import { AnalyticsConsent } from "@/features/marketing/components/AnalyticsConsent";
 import { AdsenseConsent } from "@/features/marketing/components/AdsenseConsent";
 import { NewsletterSlideIn } from "@/features/marketing/components/NewsletterSlideIn";
-import { SiteFooter } from "@/features/marketing/components/SiteFooter";
 
 /**
  * Hide footer + consent on every /widgets/* embed route.
@@ -24,7 +23,6 @@ export function ConditionalSiteExtras() {
   return (
     <>
       <AdsenseConsent />
-      <SiteFooter />
       <AnalyticsConsent />
       <NewsletterSlideIn />
     </>

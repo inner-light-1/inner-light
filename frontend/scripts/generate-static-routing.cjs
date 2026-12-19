@@ -125,6 +125,9 @@ async function buildHeaders() {
   const SWR_1H = cacheOf("/blog");
   const EDGE_1D = "public, s-maxage=86400, stale-while-revalidate=86400"; // pre-existing public/_headers policy
   const IMMUTABLE = "public, max-age=31536000, immutable";
+  // Daily almanac HTML/JSON must not sit on a 1-day edge cache.
+  const ALMANAC_HTML = "public, max-age=60, s-maxage=300, stale-while-revalidate=120";
+  const ALMANAC_JSON = "public, max-age=60, s-maxage=120, must-revalidate";
 
   /** Blocks must not overlap on Cache-Control: CF joins duplicate headers with commas. */
   const blocks = [
@@ -174,7 +177,7 @@ async function buildHeaders() {
       path: "/",
       headers: [["Cache-Control", EDGE_1D]],
     },
-    { path: "/panchang*", headers: [["Cache-Control", EDGE_1D]] },
+    { path: "/panchang*", headers: [["Cache-Control", ALMANAC_HTML]] },
     { path: "/astrology/horoscope*", headers: [["Cache-Control", EDGE_1D]] },
     { path: "/guides*", headers: [["Cache-Control", EDGE_1D]] },
     { path: "/learn*", headers: [["Cache-Control", EDGE_1D]] },
@@ -204,6 +207,14 @@ async function buildHeaders() {
       path: "/data/places.json",
       headers: [
         ["Cache-Control", IMMUTABLE],
+        ["Content-Type", "application/json"],
+      ],
+    },
+    {
+      comment: "Daily almanac JSON: short cache so city-local today cannot go stale.",
+      path: "/data/almanac/*",
+      headers: [
+        ["Cache-Control", ALMANAC_JSON],
         ["Content-Type", "application/json"],
       ],
     },

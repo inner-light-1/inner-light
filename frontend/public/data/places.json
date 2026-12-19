@@ -1,6 +1,6 @@
 {
   "attribution": "Place index derived from GeoNames cities5000 (CC BY 4.0). https://www.geonames.org/",
-  "count": 5,
+  "count": 6,
   "places": [
     [
       "Mumbai",
@@ -36,6 +36,13 @@
       -33.86785,
       151.20732,
       "Australia/Sydney"
+    ],
+    [
+      "Sharjah",
+      "United Arab Emirates",
+      25.3461498,
+      55.4210633,
+      "Asia/Dubai"
     ]
   ]
 }

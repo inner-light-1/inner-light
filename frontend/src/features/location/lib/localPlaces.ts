@@ -96,12 +96,15 @@ export function localPlaceToCandidate(place: LocalPlaceRow): LocationCandidate {
 
 function matchesPrefix(place: LocalPlaceRow, needle: string): boolean {
   const name = place.name.toLowerCase();
+  const country = place.country.toLowerCase();
   if (name.startsWith(needle)) return true;
+  if (`${name}, ${country}`.startsWith(needle) || `${name} ${country}`.startsWith(needle)) return true;
   if (place.district) {
     const district = place.district.toLowerCase();
     if (district.startsWith(needle)) return true;
     if (`${name} ${district}`.startsWith(needle)) return true;
     if (`${name}, ${district}`.startsWith(needle)) return true;
+    if (`${name}, ${district}, ${country}`.startsWith(needle)) return true;
   }
   return false;
 }

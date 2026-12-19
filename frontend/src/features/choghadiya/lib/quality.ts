@@ -27,14 +27,15 @@ export function qualitySurfaceClass(quality: ChoghadiyaQuality): string {
 }
 
 export function qualityRowClass(quality: ChoghadiyaQuality, current: boolean): string {
-  if (!current) return "";
-  const accent =
-    quality === "favorable"
+  // Always reserve the 4px accent so the live "now" highlight cannot shift layout.
+  const accent = !current
+    ? "border-l-transparent"
+    : quality === "favorable"
       ? "border-l-planet-mercury"
       : quality === "caution"
         ? "border-l-error"
         : "border-l-secondary";
-  return `border-l-4 ${accent} bg-surface-container-low`;
+  return `border-l-4 ${accent}${current ? " bg-surface-container-low" : ""}`;
 }
 
 export const QUALITY_LEGEND: { name: string; quality: ChoghadiyaQuality }[] = [
