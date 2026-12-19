@@ -60,7 +60,9 @@ export async function generateMetadata({ params: paramsPromise }: CityPageProps)
   return pageMetadata({
     title: {
       absolute: fitTitle(
-        usCity ? `${city.name} Choghadiya Today — USA` : `${city.name} Choghadiya Today`,
+        usCity
+          ? `${city.name} Choghadiya Today — USA · Inner Light`
+          : `${city.name} Choghadiya Today · Inner Light`,
       ),
     },
     description: `Today’s Choghadiya day and night windows for ${place} on ${formatSkyDateShort(date)}, timed from local sunrise and sunset. Check Auspicious and Inauspicious slots before you start.`,

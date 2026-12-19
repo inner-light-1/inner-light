@@ -18,7 +18,7 @@ import { LIFE_PATH_RELATED } from "@/features/learn/related";
 import { JsonLd } from "@/lib/seo/JsonLdTag";
 import { lifePathJsonLd } from "@/lib/seo/jsonld";
 
-const TITLE = "Life Path Calculator";
+const TITLE = "Life Path Calculator · Inner Light";
 const DESCRIPTION =
   "Calculate your Life Path number (Bhagyank) from your birth date: the digit sum of the full date, with master numbers 11, 22, and 33 kept when they appear.";
 

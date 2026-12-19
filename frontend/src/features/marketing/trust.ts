@@ -5,7 +5,7 @@
  * Trust / contact copy. Keep claims aligned with About and Methodology.
  */
 
-export const CONTACT_TITLE = "Contact";
+export const CONTACT_TITLE = "Contact Inner Light";
 export const CONTACT_DESCRIPTION =
   "Reach Inner Light about calculation errors, privacy questions, or editorial feedback.";
 

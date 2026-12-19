@@ -9,7 +9,7 @@ import { pageMetadata } from "@/lib/seo/pageMetadata";
 
 export function generateMetadata(): Metadata {
   return pageMetadata({
-    title: CONTACT_TITLE,
+    title: { absolute: "Contact Inner Light Support" },
     description: CONTACT_DESCRIPTION,
     canonical: "/contact",
   });

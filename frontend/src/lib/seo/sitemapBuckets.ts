@@ -149,16 +149,25 @@ export function lastModifiedForPath(pagePath: string): Date | undefined {
   return undefined;
 }
 
+export function uniqueSitemapPaths(paths: readonly string[]): string[] {
+  return Array.from(new Set(paths));
+}
+
 export function filterPathsForBucket(paths: readonly string[], id: SitemapBucketId): string[] {
-  return paths.filter((path) => bucketForPath(path) === id);
+  return uniqueSitemapPaths(paths).filter((path) => bucketForPath(path) === id);
 }
 
 export function sitemapEntriesForPaths(paths: readonly string[]): MetadataRoute.Sitemap {
-  return paths.map((path) => {
+  const seen = new Set<string>();
+  const entries: MetadataRoute.Sitemap = [];
+  for (const path of paths) {
     const lastModified = lastModifiedForPath(path);
     const url = `${CANONICAL_ORIGIN}${path === "/" ? "" : path}`;
-    return lastModified ? { url, lastModified } : { url };
-  });
+    if (seen.has(url)) continue;
+    seen.add(url);
+    entries.push(lastModified ? { url, lastModified } : { url });
+  }
+  return entries;
 }
 
 export function sitemapIndexLocs(): string[] {

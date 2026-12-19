@@ -12,7 +12,7 @@ import { emptyBirthChartDefaults } from "@/features/chart/lib/parseBirthChartSea
 import { JsonLd } from "@/lib/seo/JsonLdTag";
 import { moonSignJsonLd } from "@/lib/seo/jsonld";
 
-const TITLE = "Moon Sign Calculator";
+const TITLE = "Moon Sign Calculator · Inner Light";
 const DESCRIPTION =
   "Calculate your Moon sign and Nakshatra from birth date, time, and place: sidereal Moon from the Vedic Kundli, with the tropical Moon for comparison.";
 

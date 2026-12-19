@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "prebuild": "node scripts/generate-static-routing.cjs && npx --yes tsx@4 scripts/check-legal-placeholders.ts && npx --yes tsx@4 scripts/check-blog-frontmatter.ts && npx --yes tsx@4 scripts/check-festival-dates.ts && npx --yes tsx@4 scripts/check-blog-engine-tables.ts && npx --yes tsx@4 scripts/check-indexable.ts && npx --yes tsx@4 scripts/check-seo-freeze.ts && npx --yes tsx@4 scripts/check-city-depth-uniqueness.ts && npx --yes tsx@4 scripts/check-horoscope-bank.ts && npx --yes tsx@4 scripts/check-sky-events-coverage.ts && npx --yes tsx@4 scripts/generate-seo-files.ts",
+    "prebuild": "node scripts/prebuild.mjs",
     "seo:generate": "npx --yes tsx@4 scripts/generate-seo-files.ts",
     "seo:manifest": "npx --yes tsx@4 scripts/build-seo-manifest.ts",
     "check:seo-freeze": "npx --yes tsx@4 scripts/check-seo-freeze.ts",

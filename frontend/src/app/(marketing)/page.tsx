@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Suspense } from "react";
 
 import { listBlogMeta } from "@/features/blog/posts";
 import { HomeCoreTopics } from "@/features/marketing/components/HomeCoreTopics";
@@ -17,7 +16,6 @@ import { JsonLd } from "@/lib/seo/JsonLdTag";
 import { homeJsonLd } from "@/lib/seo/jsonld";
 import { pageMetadata } from "@/lib/seo/pageMetadata";
 import { PageAd } from "@/shared/components/PageAd";
-import { SkeletonCard } from "@/shared/components/Skeletons";
 import { NavigationProgress } from "@/shared/components/NavigationProgress";
 
 export function generateMetadata(): Metadata {
@@ -31,16 +29,6 @@ export function generateMetadata(): Metadata {
   });
 }
 
-function SignScrollerFallback() {
-  return (
-    <div className="sign-grid" aria-busy="true">
-      {Array.from({ length: 8 }, (_, index) => (
-        <SkeletonCard key={index} />
-      ))}
-    </div>
-  );
-}
-
 export default async function HomePage() {
   const [skyCards, latestPosts] = await Promise.all([
     Promise.resolve(nextSkyEventCards(3)),
@@ -52,20 +40,12 @@ export default async function HomePage() {
       <JsonLd data={homeJsonLd(HOME_FAQS)} />
       <div className="shell-container space-y-10 pb-10 pt-6 md:space-y-12">
         <div className="space-y-4">
-          {/* Hero first: Newsreader H1 is the LCP candidate; sky strip must not block it. */}
+          {/* Hero first: Newsreader H1 is the LCP candidate. */}
           <HomeHero />
-          <Suspense
-            fallback={
-              <p className="font-body-sm text-body-sm text-ink-secondary">Loading today’s sky…</p>
-            }
-          >
-            <WesternSkyStrip />
-          </Suspense>
+          <WesternSkyStrip />
         </div>
         <PageAd slot="upper" />
-        <Suspense fallback={<SignScrollerFallback />}>
-          <HomeSignScroller />
-        </Suspense>
+        <HomeSignScroller />
         <ThisWeekInTheSky events={skyCards} />
         <ToolDirectory />
         <HomeCoreTopics />

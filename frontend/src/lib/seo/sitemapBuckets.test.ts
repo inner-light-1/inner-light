@@ -15,6 +15,7 @@ import {
   renderUrlSetXml,
   sitemapEntriesForPaths,
   sitemapIndexLocs,
+  uniqueSitemapPaths,
   utcDayLastmod,
 } from "./sitemapBuckets";
 
@@ -42,6 +43,24 @@ describe("sitemapBuckets", () => {
     for (const id of SITEMAP_BUCKET_IDS) {
       assert.match(xml, new RegExp(`/sitemap/${id}\\.xml`));
     }
+  });
+
+  it("drops duplicate sitemap paths and locs", () => {
+    assert.deepEqual(
+      uniqueSitemapPaths([
+        "/astrology/horoscope/aries",
+        "/astrology/horoscope/aries",
+        "/astrology/horoscope/virgo",
+      ]),
+      ["/astrology/horoscope/aries", "/astrology/horoscope/virgo"],
+    );
+    const entries = sitemapEntriesForPaths([
+      "/astrology/horoscope/aries",
+      "/astrology/horoscope/aries",
+      "/astrology/horoscope/aries",
+    ]);
+    assert.equal(entries.length, 1);
+    assert.equal(entries[0]?.url, "https://inner-light.live/astrology/horoscope/aries");
   });
 
   it("renders a urlset without changefreq or priority", () => {

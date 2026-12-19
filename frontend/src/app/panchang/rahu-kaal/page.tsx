@@ -21,7 +21,7 @@ import { todayInKolkata } from "@/features/sky/lib/today";
 import { JsonLd } from "@/lib/seo/JsonLdTag";
 import { rahuKaalJsonLd } from "@/lib/seo/jsonld";
 
-const TITLE = "Rahu Kaal Calculator";
+const TITLE = "Rahu Kaal Calculator · Inner Light";
 const DESCRIPTION =
   "Calculate Rahu Kaal (Rahu Kala) for a date and place: the inauspicious weekday window from the same daily Panchang as sunrise and the other muhurta timings.";
 

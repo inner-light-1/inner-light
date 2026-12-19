@@ -157,8 +157,68 @@
       "robots": "index, follow"
     },
     {
+      "path": "/blog/ashta-koota-bhakoot-from-moon-signs",
+      "canonical": "https://inner-light.live/blog/ashta-koota-bhakoot-from-moon-signs",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/blog/best-free-natal-chart-calculators-2026",
+      "canonical": "https://inner-light.live/blog/best-free-natal-chart-calculators-2026",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/blog/choghadiya-latitude-day-length",
+      "canonical": "https://inner-light.live/blog/choghadiya-latitude-day-length",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/blog/christmas-2026-astrology-capricorn-season",
+      "canonical": "https://inner-light.live/blog/christmas-2026-astrology-capricorn-season",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/blog/dhanteras-2026-puja-time-by-city",
+      "canonical": "https://inner-light.live/blog/dhanteras-2026-puja-time-by-city",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/blog/diwali-2026-lakshmi-puja-time-by-city",
+      "canonical": "https://inner-light.live/blog/diwali-2026-lakshmi-puja-time-by-city",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/blog/eclipses-2026-dates-visibility",
+      "canonical": "https://inner-light.live/blog/eclipses-2026-dates-visibility",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/blog/eclipses-2027-dates-visibility",
+      "canonical": "https://inner-light.live/blog/eclipses-2027-dates-visibility",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/blog/how-to-read-a-panchang",
+      "canonical": "https://inner-light.live/blog/how-to-read-a-panchang",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/blog/how-to-use-choghadiya-today",
+      "canonical": "https://inner-light.live/blog/how-to-use-choghadiya-today",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/blog/life-path-numbers-guide",
+      "canonical": "https://inner-light.live/blog/life-path-numbers-guide",
+      "robots": "index, follow"
+    },
+    {
       "path": "/blog/mercury-retrograde-2026-full-calendar",
       "canonical": "https://inner-light.live/blog/mercury-retrograde-2026-full-calendar",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/blog/mercury-retrograde-2027",
+      "canonical": "https://inner-light.live/blog/mercury-retrograde-2027",
       "robots": "index, follow"
     },
     {
@@ -169,6 +229,56 @@
     {
       "path": "/blog/mercury-retrograde-scorpio-each-sign",
       "canonical": "https://inner-light.live/blog/mercury-retrograde-scorpio-each-sign",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/blog/moon-nakshatra-from-longitude",
+      "canonical": "https://inner-light.live/blog/moon-nakshatra-from-longitude",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/blog/muhurat-basics-rahu-kaal-and-abhijit",
+      "canonical": "https://inner-light.live/blog/muhurat-basics-rahu-kaal-and-abhijit",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/blog/navratri-2026-dates-ghatasthapana-by-city",
+      "canonical": "https://inner-light.live/blog/navratri-2026-dates-ghatasthapana-by-city",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/blog/new-year-2027-astrology-intentions-muhurta",
+      "canonical": "https://inner-light.live/blog/new-year-2027-astrology-intentions-muhurta",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/blog/rahu-kaal-weekday-vs-city-sunrise",
+      "canonical": "https://inner-light.live/blog/rahu-kaal-weekday-vs-city-sunrise",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/blog/rahu-ketu-transit-2026-2028",
+      "canonical": "https://inner-light.live/blog/rahu-ketu-transit-2026-2028",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/blog/sade-sati-explained-with-saturn-stations",
+      "canonical": "https://inner-light.live/blog/sade-sati-explained-with-saturn-stations",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/blog/scorpio-season-2026",
+      "canonical": "https://inner-light.live/blog/scorpio-season-2026",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/blog/vedic-scorpio-season-2026-dates",
+      "canonical": "https://inner-light.live/blog/vedic-scorpio-season-2026-dates",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/blog/vedic-western-sun-sign-difference",
+      "canonical": "https://inner-light.live/blog/vedic-western-sun-sign-difference",
       "robots": "index, follow"
     },
     {
@@ -1037,7 +1147,7 @@
       "status": 301
     }
   ],
-  "robotsTxt": "User-agent: *\nAllow: /\nDisallow: /api/\nCrawl-delay: 10\n\nUser-agent: GPTBot\nAllow: /\nDisallow: /api/\nCrawl-delay: 10\n\nUser-agent: OAI-SearchBot\nAllow: /\nDisallow: /api/\nCrawl-delay: 10\n\nUser-agent: ChatGPT-User\nAllow: /\nDisallow: /api/\nCrawl-delay: 10\n\nUser-agent: ClaudeBot\nAllow: /\nDisallow: /api/\nCrawl-delay: 10\n\nUser-agent: Claude-SearchBot\nAllow: /\nDisallow: /api/\nCrawl-delay: 10\n\nUser-agent: PerplexityBot\nAllow: /\nDisallow: /api/\nCrawl-delay: 10\n\nUser-agent: Google-Extended\nAllow: /\nDisallow: /api/\nCrawl-delay: 10\n\nUser-agent: GoogleOther\nAllow: /\nDisallow: /api/\nCrawl-delay: 10\n\nUser-agent: Applebot-Extended\nAllow: /\nDisallow: /api/\nCrawl-delay: 10\n\nUser-agent: Bingbot\nAllow: /\nDisallow: /api/\nCrawl-delay: 10\n\nUser-agent: AhrefsBot\nAllow: /\nDisallow: /api/\nDisallow: /*?*date=\nDisallow: /*?*city=\nDisallow: /*?*latitude=\nCrawl-delay: 30\n\nUser-agent: SemrushBot\nAllow: /\nDisallow: /api/\nDisallow: /*?*date=\nDisallow: /*?*city=\nDisallow: /*?*latitude=\nCrawl-delay: 30\n\nUser-agent: DotBot\nAllow: /\nDisallow: /api/\nDisallow: /*?*date=\nDisallow: /*?*city=\nDisallow: /*?*latitude=\nCrawl-delay: 60\n\nSitemap: https://inner-light.live/sitemap.xml\n",
+  "robotsTxt": "User-agent: *\nAllow: /\nDisallow: /api/\n\nUser-agent: GPTBot\nAllow: /\nDisallow: /api/\n\nUser-agent: OAI-SearchBot\nAllow: /\nDisallow: /api/\n\nUser-agent: ChatGPT-User\nAllow: /\nDisallow: /api/\n\nUser-agent: ClaudeBot\nAllow: /\nDisallow: /api/\n\nUser-agent: Claude-SearchBot\nAllow: /\nDisallow: /api/\n\nUser-agent: PerplexityBot\nAllow: /\nDisallow: /api/\n\nUser-agent: Google-Extended\nAllow: /\nDisallow: /api/\n\nUser-agent: GoogleOther\nAllow: /\nDisallow: /api/\n\nUser-agent: Applebot-Extended\nAllow: /\nDisallow: /api/\n\nUser-agent: Bingbot\nAllow: /\nDisallow: /api/\n\nUser-agent: AhrefsBot\nAllow: /\nDisallow: /api/\nDisallow: /*?*date=\nDisallow: /*?*city=\nDisallow: /*?*latitude=\nCrawl-delay: 30\n\nUser-agent: SemrushBot\nAllow: /\nDisallow: /api/\nDisallow: /*?*date=\nDisallow: /*?*city=\nDisallow: /*?*latitude=\nCrawl-delay: 30\n\nUser-agent: DotBot\nAllow: /\nDisallow: /api/\nDisallow: /*?*date=\nDisallow: /*?*city=\nDisallow: /*?*latitude=\nCrawl-delay: 60\n\nSitemap: https://inner-light.live/sitemap.xml\n",
   "sitemap": [
     "https://inner-light.live",
     "https://inner-light.live/about",
@@ -1070,9 +1180,31 @@
     "https://inner-light.live/astrology/western-natal-chart",
     "https://inner-light.live/author/aanukul-mishra",
     "https://inner-light.live/blog",
+    "https://inner-light.live/blog/ashta-koota-bhakoot-from-moon-signs",
+    "https://inner-light.live/blog/best-free-natal-chart-calculators-2026",
+    "https://inner-light.live/blog/choghadiya-latitude-day-length",
+    "https://inner-light.live/blog/christmas-2026-astrology-capricorn-season",
+    "https://inner-light.live/blog/dhanteras-2026-puja-time-by-city",
+    "https://inner-light.live/blog/diwali-2026-lakshmi-puja-time-by-city",
+    "https://inner-light.live/blog/eclipses-2026-dates-visibility",
+    "https://inner-light.live/blog/eclipses-2027-dates-visibility",
+    "https://inner-light.live/blog/how-to-read-a-panchang",
+    "https://inner-light.live/blog/how-to-use-choghadiya-today",
+    "https://inner-light.live/blog/life-path-numbers-guide",
     "https://inner-light.live/blog/mercury-retrograde-2026-full-calendar",
+    "https://inner-light.live/blog/mercury-retrograde-2027",
     "https://inner-light.live/blog/mercury-retrograde-october-2026",
     "https://inner-light.live/blog/mercury-retrograde-scorpio-each-sign",
+    "https://inner-light.live/blog/moon-nakshatra-from-longitude",
+    "https://inner-light.live/blog/muhurat-basics-rahu-kaal-and-abhijit",
+    "https://inner-light.live/blog/navratri-2026-dates-ghatasthapana-by-city",
+    "https://inner-light.live/blog/new-year-2027-astrology-intentions-muhurta",
+    "https://inner-light.live/blog/rahu-kaal-weekday-vs-city-sunrise",
+    "https://inner-light.live/blog/rahu-ketu-transit-2026-2028",
+    "https://inner-light.live/blog/sade-sati-explained-with-saturn-stations",
+    "https://inner-light.live/blog/scorpio-season-2026",
+    "https://inner-light.live/blog/vedic-scorpio-season-2026-dates",
+    "https://inner-light.live/blog/vedic-western-sun-sign-difference",
     "https://inner-light.live/contact",
     "https://inner-light.live/embed",
     "https://inner-light.live/festivals",

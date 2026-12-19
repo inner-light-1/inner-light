@@ -9,17 +9,16 @@ import { CANONICAL_ORIGIN } from "@/lib/seo/pageMetadata";
 
 /**
  * Allow normal search + AI search crawlers on public HTML.
- * Keep /api/ out of the index surface. Crawl-delay is advisory (honored by
- * some bots only); Cloudflare rate limiting should also cover /api/*.
+ * Keep /api/ out of the index surface. Do not set Crawl-delay for * or
+ * Bingbot: Bing obeys it and would fetch at most one URL every 10 seconds.
+ * Cloudflare rate limiting should cover /api/*.
  */
 const CRAWL_POLICY: {
   allow: string;
   disallow: string[];
-  crawlDelay?: number;
 } = {
   allow: "/",
   disallow: ["/api/"],
-  crawlDelay: 10,
 };
 
 /** Heavy dynamic calculator share URLs — discourage aggressive recrawl. */
@@ -30,7 +29,7 @@ const DYNAMIC_PATH_DISALLOW = [
   "/*?*latitude=",
 ];
 
-/** Explicit AI / search bots: same allow as "*", with crawl-delay. */
+/** Explicit AI / search bots: same allow as "*". */
 const AI_USER_AGENTS = [
   "GPTBot",
   "OAI-SearchBot",

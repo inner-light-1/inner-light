@@ -30,7 +30,7 @@ export async function generateMetadata({ params: paramsPromise }: BlogSlugPagePr
     description: post.description,
     canonical: `/blog/${post.slug}`,
     ogType: "article",
-    noindex: isPlaceholderBlogPost(post.slug),
+    noindex: isPlaceholderBlogPost(post.slug) ? true : undefined,
     includePortraitOg: true,
   });
 }
