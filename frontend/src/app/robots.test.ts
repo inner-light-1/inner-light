@@ -16,17 +16,19 @@ describe("robots", () => {
     assert.doesNotMatch(String(doc.sitemap), /localhost|www\.inner-light/);
   });
 
-  it("allows crawling, disallows /api/, and sets a crawl-delay on every rule", () => {
+  it("allows crawling and disallows /api/ without throttling * or Bingbot", () => {
     const doc = robots();
     const rules = Array.isArray(doc.rules) ? doc.rules : [doc.rules];
     for (const rule of rules) {
       assert.equal(rule.allow, "/");
       assert.ok(Array.isArray(rule.disallow) && rule.disallow.includes("/api/"));
-      assert.ok(typeof rule.crawlDelay === "number" && rule.crawlDelay > 0);
     }
     const star = rules.find((rule) => rule.userAgent === "*");
     assert.deepEqual(star?.disallow, ["/api/"]);
-    assert.equal(star?.crawlDelay, 10);
+    assert.equal(star?.crawlDelay, undefined);
+    const bing = rules.find((rule) => rule.userAgent === "Bingbot");
+    assert.deepEqual(bing?.disallow, ["/api/"]);
+    assert.equal(bing?.crawlDelay, undefined);
   });
 
   it("throttles aggressive SEO scrapers and soft-blocks query variants", () => {

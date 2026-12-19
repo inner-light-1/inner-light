@@ -21,7 +21,7 @@ import { PageAd } from "@/shared/components/PageAd";
 import { site } from "@/shared/config/site";
 import type { FaqItem } from "@/lib/seo/jsonld";
 
-const TITLE = "Moon Nakshatra by Date";
+const TITLE = "Moon Nakshatra by Date · Inner Light";
 const DESCRIPTION =
   "Find the Moon’s sidereal nakshatra and pada for any date, time, and timezone. Lahiri ayanamsha, Swiss Ephemeris, with a worked birth-time example.";
 

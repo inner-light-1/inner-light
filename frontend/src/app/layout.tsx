@@ -4,7 +4,7 @@
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
 import { Inter, JetBrains_Mono, Newsreader } from "next/font/google";
-import { Suspense, type ReactNode } from "react";
+import type { ReactNode } from "react";
 
 import { QueryProvider } from "@/shared/api/QueryProvider";
 import { buildSha } from "@/lib/buildInfo";
@@ -141,9 +141,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         ) : null}
 
         <SiteHeaderGate>
-          <Suspense fallback={null}>
-            <SiteHeaderBlock />
-          </Suspense>
+          <SiteHeaderBlock />
         </SiteHeaderGate>
         <div id="main-content" tabIndex={-1} className="outline-none">
           <QueryProvider>{children}</QueryProvider>

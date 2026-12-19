@@ -29,6 +29,7 @@ const always = [
   `${TSX} scripts/check-legal-placeholders.ts`,
   `${TSX} scripts/check-blog-frontmatter.ts`,
   `${TSX} scripts/check-horoscope-bank.ts`,
+  `${TSX} scripts/check-seo-freeze.ts`,
 ];
 
 const productionContentOnly = [

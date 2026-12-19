@@ -5,7 +5,7 @@
  * Prebuild almanac data window for `output: 'export'`.
  *
  * For every prebuild-warm city (INDEXABLE_CITIES ∪ GSC impression cities) fetch
- * panchang + choghadiya for today (UTC) through today + 30 days and write:
+ * panchang + choghadiya from yesterday (UTC) through today + WINDOW_DAYS and write:
  *
  *   public/data/almanac/panchang/{slug}/{YYYY-MM-DD}.json
  *   public/data/almanac/choghadiya/{slug}/{YYYY-MM-DD}.json
@@ -36,6 +36,7 @@ import path from "node:path";
 import { ALMANAC_CITIES, type AlmanacCity } from "@/shared/config/cities";
 import { shouldPrebuildAlmanacCity } from "@/lib/seo/indexPolicy";
 import { PUBLIC_BACKEND_PATHS } from "@/shared/api/publicBackendPaths";
+import { almanacWindowDates } from "@/features/panchang/lib/almanacWindow";
 
 function loadEnvLocal(): void {
   try {
@@ -74,18 +75,8 @@ const OUT_ROOT = path.join(process.cwd(), "public", "data", "almanac");
 type Kind = "panchang" | "choghadiya";
 type Task = { kind: Kind; city: AlmanacCity; date: string };
 
-function utcIso(date: Date): string {
-  return date.toISOString().slice(0, 10);
-}
-
 function windowDates(): string[] {
-  const start = new Date();
-  start.setUTCHours(0, 0, 0, 0);
-  return Array.from({ length: WINDOW_DAYS + 1 }, (_, i) => {
-    const d = new Date(start);
-    d.setUTCDate(d.getUTCDate() + i);
-    return utcIso(d);
-  });
+  return almanacWindowDates(new Date(), WINDOW_DAYS);
 }
 
 function sleep(ms: number): Promise<void> {

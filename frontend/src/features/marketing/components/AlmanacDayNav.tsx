@@ -79,6 +79,7 @@ export function AlmanacDayNav({
             <a
               key={item.key}
               href={item.href}
+              rel={item.href.includes("?date=") ? "nofollow" : undefined}
               onClick={(event) => onDayClick(event, item.href)}
               aria-current={isActive ? "page" : undefined}
               className={

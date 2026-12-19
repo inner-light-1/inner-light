@@ -1,6 +1,10 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Copyright (C) 2026 Inner Light
 
+"use client";
+
+import { useEffect, useState } from "react";
+
 import type { TimeWindow } from "@/shared/api/types";
 import { resolveLabel } from "@/shared/i18n/labels";
 
@@ -36,8 +40,15 @@ function barClass(tone: WindowTone): string {
 }
 
 export function PanchangWindows({ date, timezone, windows, kinds }: PanchangWindowsProps) {
-  const isToday = civilDateInZone(timezone) === date;
-  const nowPct = isToday ? nowBarPercent(timezone) : null;
+  const [nowPct, setNowPct] = useState<number | null>(null);
+  useEffect(() => {
+    const tick = () => {
+      setNowPct(civilDateInZone(timezone) === date ? nowBarPercent(timezone) : null);
+    };
+    tick();
+    const id = window.setInterval(tick, 30_000);
+    return () => window.clearInterval(id);
+  }, [date, timezone]);
   const shown = kinds ? WINDOWS.filter((item) => kinds.includes(item.kind)) : WINDOWS;
   const inauspicious = shown.filter((item) => item.tone === "inauspicious");
   const auspicious = shown.filter((item) => item.tone === "auspicious");

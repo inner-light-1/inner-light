@@ -11,7 +11,7 @@ import { emptyBirthChartDefaults } from "@/features/chart/lib/parseBirthChartSea
 import { JsonLd } from "@/lib/seo/JsonLdTag";
 import { sunSignJsonLd } from "@/lib/seo/jsonld";
 
-const TITLE = "Sun Sign Calculator";
+const TITLE = "Sun Sign Calculator · Inner Light";
 const DESCRIPTION =
   "Calculate your Sun sign from birth date, time, and place: tropical Sun from the Western natal chart, with the sidereal Vedic Sun for comparison.";
 

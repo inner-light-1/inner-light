@@ -14,7 +14,7 @@ import { RECOVERY_CORE_PATHS } from "./recoveryCore";
 describe("shouldIndex (recovery core mode)", () => {
   it("enables recovery core mode", () => {
     assert.equal(RECOVERY_CORE_MODE, true);
-    assert.ok(RECOVERY_CORE_PATHS.length >= 50 && RECOVERY_CORE_PATHS.length <= 100);
+    assert.ok(RECOVERY_CORE_PATHS.length >= 50 && RECOVERY_CORE_PATHS.length <= 130);
   });
 
   it("indexes every recovery core path", () => {
@@ -49,6 +49,8 @@ describe("shouldIndex (recovery core mode)", () => {
     assert.equal(shouldIndex("/astrology/horoscope/sagittarius/personality"), false);
     assert.equal(shouldIndex("/guides/dhanteras"), false);
     assert.equal(shouldIndex("/blog/example"), false);
+    assert.equal(shouldIndex("/blog/how-to-read-a-panchang"), true);
+    assert.equal(shouldIndex("/blog/mercury-retrograde-2027"), true);
     assert.equal(shouldIndex("/widgets/horoscope"), false);
     assert.equal(shouldIndex("/widgets/sky-status"), false);
   });

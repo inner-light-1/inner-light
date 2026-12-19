@@ -15,9 +15,12 @@ import {
   nowOnRibbonPercent,
 } from "@/features/choghadiya/lib/currentPeriod";
 
-function useTickingNow(ms = 30_000): Date {
-  const [now, setNow] = useState(() => new Date());
+function useTickingNow(ms = 30_000): Date | null {
+  // Start unset so SSR HTML and the first client render match. The live slot
+  // depends on the visitor clock, which is not available at export time.
+  const [now, setNow] = useState<Date | null>(null);
   useEffect(() => {
+    setNow(new Date());
     const id = window.setInterval(() => setNow(new Date()), ms);
     return () => window.clearInterval(id);
   }, [ms]);
@@ -31,9 +34,9 @@ type ChoghadiyaLiveProps = {
 
 export function ChoghadiyaLive({ periods, date }: ChoghadiyaLiveProps) {
   const now = useTickingNow();
-  const live = isCurrentDate(date, now);
-  const currentKey = live ? currentPeriodKey(periods, now) : null;
-  const nowPct = live ? nowOnRibbonPercent(periods, now) : null;
+  const live = now != null && isCurrentDate(date, now);
+  const currentKey = live && now ? currentPeriodKey(periods, now) : null;
+  const nowPct = live && now ? nowOnRibbonPercent(periods, now) : null;
 
   return (
     <>

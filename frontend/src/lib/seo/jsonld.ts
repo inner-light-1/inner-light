@@ -1,4 +1,5 @@
 import { site } from "@/shared/config/site";
+import { BRAND_ASSETS } from "@/shared/config/brandAssets";
 import { AUTHOR_ABOUT_PATH, AUTHOR_BIO, AUTHOR_NAME } from "@/shared/config/author";
 import {
   BRAND_ORG_DESCRIPTION,
@@ -94,6 +95,7 @@ export function articleJsonLd(input: {
   datePublished: string;
   dateModified?: string;
   type?: "Article" | "BlogPosting";
+  image?: string;
 }): JsonLdNode {
   const published = input.datePublished;
   return {
@@ -101,6 +103,7 @@ export function articleJsonLd(input: {
     headline: input.headline,
     description: input.description,
     url: input.url,
+    image: input.image ?? pageUrl(BRAND_ASSETS.ogImage.src),
     mainEntityOfPage: { "@type": "WebPage", "@id": input.url },
     datePublished: published,
     dateModified: input.dateModified ?? published,

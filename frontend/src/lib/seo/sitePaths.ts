@@ -119,10 +119,12 @@ function blogSitemapPaths(): string[] {
 }
 
 export function collectionSitemapPaths(): string[] {
+  // yesterday/tomorrow resolve to the daily URL via horoscopePath(); listing
+  // them here would emit the same <loc> three times for each indexable sign.
   const horoscopePages = TROPICAL_SIGN_SLUGS.flatMap((sign) => [
     horoscopePath(sign),
-    ...HOROSCOPE_PERIODS.filter((section) => section !== "today").map((section) =>
-      horoscopePath(sign, section),
+    ...HOROSCOPE_PERIODS.filter((section) => section === "weekly" || section === "monthly").map(
+      (section) => horoscopePath(sign, section),
     ),
   ]);
   const signProfiles = TROPICAL_SIGN_SLUGS.map((sign) => `/astrology/signs/${sign}`);
@@ -147,7 +149,7 @@ export function allSitemapPaths(): string[] {
   } catch (error) {
     console.error("[sitemap] collectionSitemapPaths failed:", error);
   }
-  return [...STATIC_SITE_PATHS, ...collection].filter((pagePath) => {
+  const eligible = [...STATIC_SITE_PATHS, ...collection].filter((pagePath) => {
     try {
       if (pagePath === CALENDAR_2027_PATH) {
         return skyEventsFileExists() && skyEventsForYear(2027).length > 0;
@@ -160,4 +162,5 @@ export function allSitemapPaths(): string[] {
       return false;
     }
   });
+  return Array.from(new Set(eligible));
 }

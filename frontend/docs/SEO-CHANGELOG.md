@@ -6,6 +6,26 @@ and add a dated entry here that names the changed paths and the reason.
 
 ---
 
+## 2026-12-19 — robots.txt: drop Crawl-delay for * and Bingbot
+
+**Reason:** Bingbot obeys `Crawl-delay: 10`, which throttled recrawl of the
+static site to one request every 10 seconds. Search and AI user-agent groups
+keep the same `Allow: /` and `Disallow: /api/` rules. Sitemap membership,
+canonicals, redirects, and index/noindex policy are unchanged. Aggressive
+scraper delays (AhrefsBot, SemrushBot, DotBot) stay in place.
+
+**robots.txt:** removed `Crawl-delay: 10` from `User-agent: *` and the named
+search/AI bots that shared that policy, including `Bingbot`.
+
+**Sitemap XML:** unique `<loc>` set is unchanged. Child sitemaps now emit each
+URL once (horoscope yesterday/tomorrow aliases had repeated the daily sign URL).
+
+**Indexable additions (already live, index/follow, linked from `/blog`):**
+22 `/blog/*` posts that were missing from `sitemap/blog.xml` because
+`RECOVERY_CORE_MODE` excluded them while `blog/[slug]` still emitted
+`index, follow`. Added to `RECOVERY_CORE_PATHS` so sitemap and index rules match.
+No existing indexable URL was removed or noindexed. Canonicals and slugs unchanged.
+
 ## 2026-12-15 — seo-freeze: restore ranked city URLs + freeze CI
 
 **Reason:** Search Console impressions collapsed after repeated index/canonical/redirect

@@ -102,10 +102,14 @@ export const blogMdxComponents: BlogMdxComponents = {
   h3: ({ ...props }) => <h3 {...props} />,
   p: ({ ...props }) => <p {...props} />,
   a: ({ href, className, ...props }) => {
-    if (href?.startsWith("/")) {
-      return <Link href={href} className={className} {...props} />;
+    const resolved =
+      href === "/astrology/calendar-2027" || href === "/astrology/calendar-2027/"
+        ? "/astrology/2027-calendar"
+        : href;
+    if (resolved?.startsWith("/")) {
+      return <Link href={resolved} className={className} {...props} />;
     }
-    return <a href={href} className={className} rel="noopener noreferrer" {...props} />;
+    return <a href={resolved} className={className} rel="noopener noreferrer" {...props} />;
   },
   ul: ({ ...props }) => <ul {...props} />,
   ol: ({ ...props }) => <ol {...props} />,

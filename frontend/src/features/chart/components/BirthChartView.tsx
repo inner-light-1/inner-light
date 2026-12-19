@@ -202,7 +202,7 @@ export function BirthChartView({
         : "The calculation service did not respond.";
 
   return (
-    <div
+    <main
       className="mx-auto flex min-h-screen w-full max-w-6xl flex-col gap-10 px-4 py-8"
       data-chart-system={viewSystem}
     >
@@ -399,6 +399,6 @@ export function BirthChartView({
       ) : null}
 
       {!showResults && !dedicatedLanding ? <TopicGrid /> : null}
-    </div>
+    </main>
   );
 }
