@@ -14,7 +14,7 @@ export function generateMetadata(): Metadata {
   return pageMetadata({
     title: "Moon Phase Today",
     description:
-      "The Moon phase today, with illumination, age and the date of the next New Moon, Full Moon and quarter.",
+      "See today’s Moon phase, illumination and lunar age, plus the next New Moon, Full Moon and quarter dates from the Swiss Ephemeris.",
     canonical: "/astrology/moon-phase",
     ogType: "article",
   });

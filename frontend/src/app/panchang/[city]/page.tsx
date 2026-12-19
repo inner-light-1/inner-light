@@ -53,7 +53,7 @@ export async function generateMetadata({ params: paramsPromise }: CityPageProps)
   // Absolute title (no brand suffix) keeps city + primary keyword under 60 chars.
   return pageMetadata({
     title: { absolute: fitTitle(`Panchang for ${city.name} — Today’s Tithi`) },
-    description: `Tithi, Nakshatra, sunrise, and sunset for ${city.name} on ${formatSkyDateShort(date)}, in the local time zone.`,
+    description: `Today’s Panchang for ${city.name}: Tithi, Nakshatra, Yoga, Karana, sunrise and sunset on ${formatSkyDateShort(date)}, timed in the city’s own time zone.`,
     canonical: basePath,
   });
 }

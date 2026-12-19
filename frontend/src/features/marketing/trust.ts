@@ -7,7 +7,7 @@
 
 export const CONTACT_TITLE = "Contact Inner Light";
 export const CONTACT_DESCRIPTION =
-  "Reach Inner Light about calculation errors, privacy questions, or editorial feedback.";
+  "Contact Inner Light about calculation errors, privacy questions, or editorial feedback. Include the page URL and the birth or city inputs you used.";
 
 export const EDITORIAL_POLICY_TITLE = "Editorial policy";
 export const EDITORIAL_POLICY_DESCRIPTION =

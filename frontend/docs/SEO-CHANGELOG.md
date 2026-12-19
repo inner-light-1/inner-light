@@ -6,6 +6,20 @@ and add a dated entry here that names the changed paths and the reason.
 
 ---
 
+## 2026-12-19 — add five 2027 blog posts to the recovery-core index
+
+**Reason:** New `/blog/*` URLs must be `index, follow` with a self-canonical and
+appear in `sitemap/blog.xml`. Existing live URLs, redirects, canonicals, robots
+rules and hosting are unchanged. The SEO freeze still blocks index-rule changes
+on existing pages until 2027-02-15.
+
+**Indexable additions:**
+- `/blog/mercury-retrograde-february-2027-each-sign`
+- `/blog/basant-panchami-2027-saraswati-puja-muhurat-by-city`
+- `/blog/chaitra-navratri-2027-ghatasthapana-by-city`
+- `/blog/griha-pravesh-muhurat-2027-usa-uk-canada-india`
+- `/blog/akshaya-tritiya-2027-muhurat-by-city`
+
 ## 2026-12-19 — robots.txt: drop Crawl-delay for * and Bingbot
 
 **Reason:** Bingbot obeys `Crawl-delay: 10`, which throttled recrawl of the

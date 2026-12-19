@@ -8,6 +8,7 @@ import { BlogPostView } from "@/features/blog/BlogPostView";
 import { getBlogPost, isPlaceholderBlogPost, listBlogMeta } from "@/features/blog/posts";
 import { JsonLd } from "@/lib/seo/JsonLdTag";
 import { articleJsonLd, breadcrumbListJsonLd, jsonLdDocument, pageUrl } from "@/lib/seo/jsonld";
+import { fitTitle } from "@/lib/seo/fitTitle";
 import { pageMetadata } from "@/lib/seo/pageMetadata";
 
 type BlogSlugPageProps = {
@@ -26,7 +27,7 @@ export async function generateMetadata({ params: paramsPromise }: BlogSlugPagePr
   const post = getBlogPost(params.slug);
   if (!post) return {};
   return pageMetadata({
-    title: post.title,
+    title: { absolute: fitTitle(post.title) },
     description: post.description,
     canonical: `/blog/${post.slug}`,
     ogType: "article",

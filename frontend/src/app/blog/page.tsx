@@ -11,7 +11,7 @@ export function generateMetadata(): Metadata {
   return pageMetadata({
     title: "Astrology & Panchang Blog",
     description:
-      "Dated articles on astrology, panchang, and festival timing from Inner Light — separate from the evergreen guides.",
+      "Dated Inner Light articles on 2027 Mercury retrograde, festival muhurat by city, Panchang, eclipses and birth-chart tools.",
     canonical: "/blog",
   });
 }

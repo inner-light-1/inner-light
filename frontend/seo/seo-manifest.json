@@ -157,13 +157,28 @@
       "robots": "index, follow"
     },
     {
+      "path": "/blog/akshaya-tritiya-2027-muhurat-by-city",
+      "canonical": "https://inner-light.live/blog/akshaya-tritiya-2027-muhurat-by-city",
+      "robots": "index, follow"
+    },
+    {
       "path": "/blog/ashta-koota-bhakoot-from-moon-signs",
       "canonical": "https://inner-light.live/blog/ashta-koota-bhakoot-from-moon-signs",
       "robots": "index, follow"
     },
     {
+      "path": "/blog/basant-panchami-2027-saraswati-puja-muhurat-by-city",
+      "canonical": "https://inner-light.live/blog/basant-panchami-2027-saraswati-puja-muhurat-by-city",
+      "robots": "index, follow"
+    },
+    {
       "path": "/blog/best-free-natal-chart-calculators-2026",
       "canonical": "https://inner-light.live/blog/best-free-natal-chart-calculators-2026",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/blog/chaitra-navratri-2027-ghatasthapana-by-city",
+      "canonical": "https://inner-light.live/blog/chaitra-navratri-2027-ghatasthapana-by-city",
       "robots": "index, follow"
     },
     {
@@ -197,6 +212,11 @@
       "robots": "index, follow"
     },
     {
+      "path": "/blog/griha-pravesh-muhurat-2027-usa-uk-canada-india",
+      "canonical": "https://inner-light.live/blog/griha-pravesh-muhurat-2027-usa-uk-canada-india",
+      "robots": "index, follow"
+    },
+    {
       "path": "/blog/how-to-read-a-panchang",
       "canonical": "https://inner-light.live/blog/how-to-read-a-panchang",
       "robots": "index, follow"
@@ -219,6 +239,11 @@
     {
       "path": "/blog/mercury-retrograde-2027",
       "canonical": "https://inner-light.live/blog/mercury-retrograde-2027",
+      "robots": "index, follow"
+    },
+    {
+      "path": "/blog/mercury-retrograde-february-2027-each-sign",
+      "canonical": "https://inner-light.live/blog/mercury-retrograde-february-2027-each-sign",
       "robots": "index, follow"
     },
     {
@@ -1180,19 +1205,24 @@
     "https://inner-light.live/astrology/western-natal-chart",
     "https://inner-light.live/author/aanukul-mishra",
     "https://inner-light.live/blog",
+    "https://inner-light.live/blog/akshaya-tritiya-2027-muhurat-by-city",
     "https://inner-light.live/blog/ashta-koota-bhakoot-from-moon-signs",
+    "https://inner-light.live/blog/basant-panchami-2027-saraswati-puja-muhurat-by-city",
     "https://inner-light.live/blog/best-free-natal-chart-calculators-2026",
+    "https://inner-light.live/blog/chaitra-navratri-2027-ghatasthapana-by-city",
     "https://inner-light.live/blog/choghadiya-latitude-day-length",
     "https://inner-light.live/blog/christmas-2026-astrology-capricorn-season",
     "https://inner-light.live/blog/dhanteras-2026-puja-time-by-city",
     "https://inner-light.live/blog/diwali-2026-lakshmi-puja-time-by-city",
     "https://inner-light.live/blog/eclipses-2026-dates-visibility",
     "https://inner-light.live/blog/eclipses-2027-dates-visibility",
+    "https://inner-light.live/blog/griha-pravesh-muhurat-2027-usa-uk-canada-india",
     "https://inner-light.live/blog/how-to-read-a-panchang",
     "https://inner-light.live/blog/how-to-use-choghadiya-today",
     "https://inner-light.live/blog/life-path-numbers-guide",
     "https://inner-light.live/blog/mercury-retrograde-2026-full-calendar",
     "https://inner-light.live/blog/mercury-retrograde-2027",
+    "https://inner-light.live/blog/mercury-retrograde-february-2027-each-sign",
     "https://inner-light.live/blog/mercury-retrograde-october-2026",
     "https://inner-light.live/blog/mercury-retrograde-scorpio-each-sign",
     "https://inner-light.live/blog/moon-nakshatra-from-longitude",
