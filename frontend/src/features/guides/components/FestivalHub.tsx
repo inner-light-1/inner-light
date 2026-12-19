@@ -29,6 +29,33 @@ const TIMING_ARTICLES = [
     dateLabel: "8 Nov 2026",
     sortDate: "2026-11-08",
   },
+  {
+    slug: "basant-panchami-2027-blog",
+    title: "Basant Panchami 2027: Saraswati Puja muhurat by city",
+    href: "/blog/basant-panchami-2027-saraswati-puja-muhurat-by-city",
+    shortDescription:
+      "Panchami at sunrise and Saraswati Puja windows for US, UK, Canada, UAE, Australia and India.",
+    dateLabel: "11 Feb 2027",
+    sortDate: "2027-02-11",
+  },
+  {
+    slug: "chaitra-navratri-2027-blog",
+    title: "Chaitra Navratri 2027: Ghatasthapana time by city",
+    href: "/blog/chaitra-navratri-2027-ghatasthapana-by-city",
+    shortDescription:
+      "Chaitra Navratri dates, Ghatasthapana windows and Dussehra by the afternoon Dashami rule.",
+    dateLabel: "7–15 Apr 2027",
+    sortDate: "2027-04-07",
+  },
+  {
+    slug: "akshaya-tritiya-2027-blog",
+    title: "Akshaya Tritiya 2027: puja and gold-buying muhurat",
+    href: "/blog/akshaya-tritiya-2027-muhurat-by-city",
+    shortDescription:
+      "Tritiya windows for puja and gold buying in US, UK, Canada, UAE, Australia and India.",
+    dateLabel: "8–9 May 2027",
+    sortDate: "2027-05-08",
+  },
 ] as const;
 
 export function FestivalHub() {
@@ -57,10 +84,10 @@ export function FestivalHub() {
         <p className="font-mono text-label-sm uppercase tracking-wider text-secondary">Guides</p>
         <h1 className="mt-1 font-serif text-display-lg text-on-surface">Festival guides</h1>
         <p className="mt-4 text-body-md text-on-surface-variant">
-          Hindu festivals here have a confirmed civil date from the 2026 festival seed (Delhi
-          reference). Eid al-Fitr shows the Moon&apos;s position at sunset on the evenings
-          committees typically watch — official Eid dates are announced locally and can vary by
-          country.
+          2026 festival guides stay on this hub. The next 2027 windows — Basant Panchami, Chaitra
+          Navratri and Akshaya Tritiya — are listed with city muhurat from the same Panchang engine.
+          Eid al-Fitr shows the Moon&apos;s position at sunset on the evenings committees typically
+          watch; official Eid dates are announced locally and can vary by country.
         </p>
       </header>
       <PageAd slot="upper" />

@@ -12,6 +12,7 @@ import { ABHIJIT_RELATED } from "@/features/learn/related";
 import { PageAd } from "@/shared/components/PageAd";
 import type { PanchangFormValue } from "@/features/panchang/components/PanchangForm";
 import { PanchangView } from "@/features/panchang/components/PanchangView";
+import { AbhijitDiasporaBlock } from "@/features/panchang/components/DiasporaTodayTables";
 import {
   ABHIJIT_EXPLAINER_BODY,
   ABHIJIT_FAQS,
@@ -21,9 +22,9 @@ import { todayInKolkata } from "@/features/sky/lib/today";
 import { JsonLd } from "@/lib/seo/JsonLdTag";
 import { abhijitMuhurtaJsonLd } from "@/lib/seo/jsonld";
 
-const TITLE = "Abhijit Muhurta Calculator";
+const TITLE = "Abhijit Muhurta Today: USA, UK & India";
 const DESCRIPTION =
-  "Calculate Abhijit Muhurta for a date and place: the midday auspicious window from the same daily Panchang as sunrise, Rahu Kaal, and the other muhurta timings.";
+  "Today’s Abhijit Muhurta for US, UK, Canada, UAE and India cities: the midday window from local sunrise and sunset, not a converted Delhi clock.";
 
 
 export function generateMetadata(): Metadata {
@@ -49,6 +50,7 @@ export default function AbhijitMuhurtaPage() {
       <CalculatorHero kicker="Panchang" title="Abhijit Muhurta" />
       <ReservedExplainer heading="What is Abhijit Muhurta?" body={ABHIJIT_EXPLAINER_BODY} />
       <PanchangView defaults={HUB_DEFAULTS} variant="abhijit-muhurta" />
+      <AbhijitDiasporaBlock />
       <EditorialSections sections={ABHIJIT_SECTIONS} />
       <FaqList items={ABHIJIT_FAQS} />
       <PageAd slot="lower" />

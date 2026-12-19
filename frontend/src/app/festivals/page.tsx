@@ -8,9 +8,9 @@ import { pageMetadata } from "@/lib/seo/pageMetadata";
 
 export function generateMetadata(): Metadata {
   return pageMetadata({
-    title: "Festival guides",
+    title: "Festival guides 2026–2027",
     description:
-      "Confirmed tithi-based dates for Diwali, Karwa Chauth, and the Ekadashis, plus the Moon's position at sunset for Eid al-Fitr — official Eid dates are announced locally.",
+      "Hindu festival dates and city muhurat for 2026 and 2027, including Navratri, Diwali, Basant Panchami and Akshaya Tritiya. Eid dates stay local moon-sighting calls.",
     canonical: "/festivals",
   });
 }

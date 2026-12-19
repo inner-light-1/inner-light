@@ -8,9 +8,9 @@ import { CompatibilityIndexView } from "@/features/daily/CompatibilityIndexView"
 
 export function generateMetadata(): Metadata {
   return pageMetadata({
-    title: "Love Compatibility",
+    title: "Love Compatibility by Sun Sign",
     description:
-      "Seventy-eight sun-sign love pairings. For a comparison from two birth times, use synastry.",
+      "Compare 78 sun-sign love pairings, including Aries–Leo and Libra–Pisces. For two birth times and places, use the synastry chart instead.",
     canonical: "/astrology/compatibility",
   });
 }

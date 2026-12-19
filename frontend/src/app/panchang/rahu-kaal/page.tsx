@@ -12,6 +12,7 @@ import { RAHU_KAAL_RELATED } from "@/features/learn/related";
 import { PageAd } from "@/shared/components/PageAd";
 import type { PanchangFormValue } from "@/features/panchang/components/PanchangForm";
 import { PanchangView } from "@/features/panchang/components/PanchangView";
+import { RahuKaalDiasporaBlock } from "@/features/panchang/components/DiasporaTodayTables";
 import {
   RAHU_KAAL_EXPLAINER_BODY,
   RAHU_KAAL_FAQS,
@@ -21,9 +22,9 @@ import { todayInKolkata } from "@/features/sky/lib/today";
 import { JsonLd } from "@/lib/seo/JsonLdTag";
 import { rahuKaalJsonLd } from "@/lib/seo/jsonld";
 
-const TITLE = "Rahu Kaal Calculator · Inner Light";
+const TITLE = "Rahu Kaal Today: USA, UK, Canada & India";
 const DESCRIPTION =
-  "Calculate Rahu Kaal (Rahu Kala) for a date and place: the inauspicious weekday window from the same daily Panchang as sunrise and the other muhurta timings.";
+  "Today’s Rahu Kaal, Yamaganda and Gulika for US, UK, Canada, UAE, Australia and India cities, timed from local sunrise rather than a Delhi clock.";
 
 
 export function generateMetadata(): Metadata {
@@ -49,6 +50,7 @@ export default function RahuKaalPage() {
       <CalculatorHero kicker="Panchang" title="Rahu Kaal" />
       <ReservedExplainer heading="What is Rahu Kaal?" body={RAHU_KAAL_EXPLAINER_BODY} />
       <PanchangView defaults={HUB_DEFAULTS} variant="rahu-kaal" />
+      <RahuKaalDiasporaBlock />
       <EditorialSections sections={RAHU_KAAL_SECTIONS} />
       <FaqList items={RAHU_KAAL_FAQS} />
       <PageAd slot="lower" />

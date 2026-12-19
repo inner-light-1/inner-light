@@ -29,8 +29,8 @@ export const BLOG_RELATED: RelatedLink[] = [
   { href: "/astrology/2027-calendar", label: "Astrology calendar 2027" },
   { href: "/astrology/transit-calendar", label: "Transit calendar 2026-2028" },
   { href: "/blog/how-to-read-a-panchang", label: "How to read a panchang" },
-  { href: "/blog/mercury-retrograde-2026-full-calendar", label: "Mercury retrograde 2026" },
-  { href: "/blog/vedic-scorpio-season-2026-dates", label: "Vedic Scorpio season 2026" },
+  { href: "/blog/mercury-retrograde-2027", label: "Mercury retrograde 2027" },
+  { href: "/blog/mercury-retrograde-february-2027-each-sign", label: "February 2027 retrograde by sign" },
   { href: "/astrology/birth-chart", label: "Vedic Birth Chart (Kundli)" },
 ];
 

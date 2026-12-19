@@ -18,7 +18,7 @@ export function generateMetadata(): Metadata {
     return { title: "Astrology calendar 2027", robots: { index: false, follow: true } };
   }
   return pageMetadata({
-    title: "Astrology calendar 2027: retrogrades, eclipses, moons",
+    title: { absolute: "Astrology Calendar 2027: Retrogrades & Eclipses" },
     description:
       "Every 2027 retrograde station, new and full moon, eclipse, equinox and solstice, plus Diwali, Navratri and Eid dates, with UTC, US Eastern, US Pacific, UK and Australia times. Free .ics download.",
     canonical: CALENDAR_2027_PATH,

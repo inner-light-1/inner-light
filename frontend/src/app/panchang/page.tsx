@@ -18,7 +18,7 @@ import { panchangJsonLd } from "@/lib/seo/jsonld";
 
 const TITLE = "Today's Panchang: Tithi, Nakshatra, Yoga & Karana";
 const DESCRIPTION =
-  "The five limbs of the Hindu calendar for any date and place, with sunrise, sunset, and the day's muhurta windows.";
+  "Today’s Panchang for any date and place: Tithi, Nakshatra, Yoga, Karana, sunrise, sunset, Rahu Kaal and Abhijit Muhurta in local time.";
 
 const HUB_SEED_SLUG = "delhi";
 

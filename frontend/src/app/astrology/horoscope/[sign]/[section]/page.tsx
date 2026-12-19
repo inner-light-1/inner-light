@@ -106,7 +106,7 @@ export async function generateMetadata({ params: paramsPromise }: SectionPagePro
     // Match GSC queries like "virgo weekly horoscope" / "sagittarius weekly horoscope".
     return pageMetadata({
       title: { absolute: fitTitle(`${name} Weekly Horoscope — ${range}`) },
-      description: `${name} weekly horoscope for ${range}: love, work, money, and wellbeing themes in plain language.`,
+      description: `${name} weekly horoscope for ${range}: love, work, money and wellbeing, tied to the Moon’s sign and the week’s sky.`,
       canonical: horoscopePath(sign, "weekly"),
       ogType: "article",
       includePortraitOg: true,

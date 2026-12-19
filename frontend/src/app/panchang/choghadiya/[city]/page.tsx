@@ -17,6 +17,7 @@ import {
 } from "@/features/panchang/lib/cityAlmanacDate";
 import { choghadiyaCityFaqs } from "@/features/panchang/lib/cityFaqs";
 import { CityAlmanacPlaceSection } from "@/features/panchang/components/CityAlmanacPlaceSection";
+import { UsaChoghadiyaTodayBlock } from "@/features/panchang/components/DiasporaTodayTables";
 import { CityServerAlmanacFacts } from "@/features/panchang/components/CityServerAlmanacFacts";
 import { loadCityDepthTables } from "@/features/panchang/lib/cityDepthTables";
 import {
@@ -143,6 +144,7 @@ export default async function ChoghadiyaCityPage({ params: paramsPromise }: City
         citySlug={city.slug}
         initialResult={periods ?? undefined}
       />
+      {city.slug === "los-angeles" ? <UsaChoghadiyaTodayBlock /> : null}
     </AlmanacCityFrame>
   );
 }

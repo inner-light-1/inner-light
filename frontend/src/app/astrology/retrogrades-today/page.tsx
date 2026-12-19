@@ -15,7 +15,7 @@ export function generateMetadata(): Metadata {
   return pageMetadata({
     title: "Planets Retrograde Today",
     description:
-      "Which planets are retrograde today, when each turns direct, and the next retrograde dates.",
+      "See which planets are retrograde today, the next station-direct dates, and the 2027 Mercury retrograde windows in tropical signs.",
     canonical: "/astrology/retrogrades-today",
     ogType: "article",
   });

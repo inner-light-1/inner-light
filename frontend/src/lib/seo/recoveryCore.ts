@@ -122,6 +122,11 @@ export const RECOVERY_CORE_PATHS = [
   "/blog/scorpio-season-2026",
   "/blog/vedic-scorpio-season-2026-dates",
   "/blog/vedic-western-sun-sign-difference",
+  "/blog/mercury-retrograde-february-2027-each-sign",
+  "/blog/basant-panchami-2027-saraswati-puja-muhurat-by-city",
+  "/blog/chaitra-navratri-2027-ghatasthapana-by-city",
+  "/blog/griha-pravesh-muhurat-2027-usa-uk-canada-india",
+  "/blog/akshaya-tritiya-2027-muhurat-by-city",
 
   "/astrology/compatibility/leo-sagittarius",
   "/astrology/compatibility/aries-leo",

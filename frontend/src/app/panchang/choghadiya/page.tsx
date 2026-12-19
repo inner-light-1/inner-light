@@ -5,6 +5,7 @@ import { ChoghadiyaView } from "@/features/choghadiya/components/ChoghadiyaView"
 import { CHOGHADIYA_FAQS } from "@/features/choghadiya/lib/explainer";
 import { CoreEnrichment } from "@/features/content/recoveryEnrichment/CoreEnrichment";
 import { CHOGHADIYA_HUB_ENRICHMENT } from "@/features/content/recoveryEnrichment/content/choghadiya";
+import { ChoghadiyaHubDiasporaBlock } from "@/features/panchang/components/DiasporaTodayTables";
 import type { PanchangFormValue } from "@/features/panchang/components/PanchangForm";
 import { loadCityChoghadiya } from "@/features/panchang/lib/fetchCityAlmanac";
 import { todayInKolkata } from "@/features/sky/lib/today";
@@ -14,9 +15,9 @@ import { fitTitle } from "@/lib/seo/fitTitle";
 import { pageMetadata } from "@/lib/seo/pageMetadata";
 import { getAlmanacCity } from "@/shared/config/cities";
 
-const TITLE = "Choghadiya Timings for Today — Day and Night Muhurta";
+const TITLE = "Choghadiya Today: USA, UK, Canada & City Tables";
 const DESCRIPTION =
-  "Today’s Choghadiya from local sunrise and sunset: the seven names, weekday start order, how latitude changes slot length, and links to sixteen city tables.";
+  "Today’s Choghadiya from local sunrise: day and night muhurta, weekday order, and indexable city tables for the USA, UK, Canada, UAE, India and Australia.";
 
 /** Seed hub HTML with a known city so the server table is real content, not an empty shell. */
 const HUB_SEED_SLUG = "delhi";
@@ -74,6 +75,7 @@ export default async function ChoghadiyaPage() {
             : null
         }
       />
+      <ChoghadiyaHubDiasporaBlock />
       <CoreEnrichment content={CHOGHADIYA_HUB_ENRICHMENT} faqJsonLd={false} />
     </main>
   );
