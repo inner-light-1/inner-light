@@ -35,21 +35,21 @@ export function generateMetadata(): Metadata {
   });
 }
 
-const HUB_DEFAULTS: PanchangFormValue = {
-  date: todayInKolkata(),
-  city: "",
-  country: "",
-  latitude: null,
-  longitude: null,
-};
-
 export default function RahuKaalPage() {
+  const today = todayInKolkata();
+  const defaults: PanchangFormValue = {
+    date: today,
+    city: "",
+    country: "",
+    latitude: null,
+    longitude: null,
+  };
   return (
     <main className="mx-auto flex min-h-screen w-full max-w-6xl flex-col gap-10 px-4 py-8">
       <JsonLd data={rahuKaalJsonLd(RAHU_KAAL_FAQS)} />
       <CalculatorHero kicker="Panchang" title="Rahu Kaal" />
       <ReservedExplainer heading="What is Rahu Kaal?" body={RAHU_KAAL_EXPLAINER_BODY} />
-      <PanchangView defaults={HUB_DEFAULTS} variant="rahu-kaal" />
+      <PanchangView defaults={defaults} todayIso={today} variant="rahu-kaal" />
       <RahuKaalDiasporaBlock />
       <EditorialSections sections={RAHU_KAAL_SECTIONS} />
       <FaqList items={RAHU_KAAL_FAQS} />

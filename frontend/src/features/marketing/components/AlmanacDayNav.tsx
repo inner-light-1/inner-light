@@ -6,9 +6,12 @@
 import { useMemo, type MouseEvent } from "react";
 
 import {
+  cityAlmanacHref,
   dateForAlmanacDay,
   parseAlmanacDateParam,
 } from "@/features/panchang/lib/cityAlmanacDate";
+import { DEFAULT_ALMANAC_TIMEZONE } from "@/features/panchang/lib/liveAlmanacToday";
+import { useLiveAlmanacToday } from "@/features/panchang/lib/useLiveAlmanacToday";
 import {
   dateParamFromSearch,
   softNavigate,
@@ -18,6 +21,8 @@ import {
 type AlmanacDayNavProps = {
   toolLabel: string;
   today: string;
+  timezone?: string;
+  basePath?: string;
   yesterdayHref: string;
   todayHref: string;
   tomorrowHref: string;
@@ -47,24 +52,36 @@ function onDayClick(event: MouseEvent<HTMLAnchorElement>, href: string) {
   softNavigate(href, "push");
 }
 
-/** Yesterday / Today / Tomorrow — active state follows the real browser ?date=. */
+/** Yesterday / Today / Tomorrow — active state & hrefs follow live city-local today and browser ?date=. */
 export function AlmanacDayNav({
   toolLabel,
   today,
+  timezone = DEFAULT_ALMANAC_TIMEZONE,
+  basePath,
   yesterdayHref,
   todayHref,
   tomorrowHref,
 }: AlmanacDayNavProps) {
   const search = useBrowserSearch();
+  const liveToday = useLiveAlmanacToday(today, timezone);
   const active = useMemo(
-    () => resolveActiveDay(activeDate(search, today), today),
-    [search, today],
+    () => resolveActiveDay(activeDate(search, liveToday), liveToday),
+    [liveToday, search],
   );
 
+  const effectiveYesterdayHref =
+    basePath && liveToday !== today
+      ? cityAlmanacHref(basePath, dateForAlmanacDay("yesterday", liveToday), liveToday)
+      : yesterdayHref;
+  const effectiveTomorrowHref =
+    basePath && liveToday !== today
+      ? cityAlmanacHref(basePath, dateForAlmanacDay("tomorrow", liveToday), liveToday)
+      : tomorrowHref;
+
   const items: { key: DayKey; href: string; label: string }[] = [
-    { key: "yesterday", href: yesterdayHref, label: "Yesterday" },
+    { key: "yesterday", href: effectiveYesterdayHref, label: "Yesterday" },
     { key: "today", href: todayHref, label: "Today" },
-    { key: "tomorrow", href: tomorrowHref, label: "Tomorrow" },
+    { key: "tomorrow", href: effectiveTomorrowHref, label: "Tomorrow" },
   ];
 
   return (
@@ -101,6 +118,7 @@ type AlmanacCityHeadingProps = {
   current: "panchang" | "choghadiya";
   cityName: string;
   today: string;
+  timezone?: string;
   initialDate: string;
 };
 
@@ -118,17 +136,23 @@ function dayWordFor(active: DayKey | null): string | null {
   return null;
 }
 
-/** Eyebrow + H1 that follow the real browser ?date=. */
-export function AlmanacCityHeading({ current, cityName, today }: AlmanacCityHeadingProps) {
+/** Eyebrow + H1 that follow live city-local today and the real browser ?date=. */
+export function AlmanacCityHeading({
+  current,
+  cityName,
+  today,
+  timezone = DEFAULT_ALMANAC_TIMEZONE,
+}: AlmanacCityHeadingProps) {
   const search = useBrowserSearch();
+  const liveToday = useLiveAlmanacToday(today, timezone);
   const { eyebrow, heading } = useMemo(() => {
-    const date = activeDate(search, today);
-    const day = resolveActiveDay(date, today);
+    const date = activeDate(search, liveToday);
+    const day = resolveActiveDay(date, liveToday);
     return {
-      eyebrow: date === today ? "Today" : "Date",
+      eyebrow: date === liveToday ? "Today" : "Date",
       heading: headingFor(current, cityName, dayWordFor(day)),
     };
-  }, [cityName, current, search, today]);
+  }, [cityName, current, liveToday, search]);
 
   return (
     <>

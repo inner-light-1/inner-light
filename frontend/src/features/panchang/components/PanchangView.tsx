@@ -3,6 +3,7 @@
 
 "use client";
 
+import { useQueryClient } from "@tanstack/react-query";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 
@@ -19,14 +20,17 @@ import { RelatedLinks } from "@/features/content/components/RelatedLinks";
 import { NewsletterBox } from "@/features/marketing/components/NewsletterBox";
 import { resolveVisitorPlace } from "@/features/location/lib/visitorPlace";
 import { usePanchang } from "@/features/panchang/hooks/usePanchang";
+import { loadAlmanac } from "@/features/panchang/lib/almanacClientData";
 import { cityAlmanacFormHref, pairedAlmanacHref } from "@/features/panchang/lib/cityAlmanacDate";
+import { resolveAlmanacTimezone } from "@/features/panchang/lib/liveAlmanacToday";
 import {
   AlmanacDateQuerySync,
   hubUrlHasPlaceParams,
+  type AlmanacDateApplyOptions,
 } from "@/features/panchang/lib/useAlmanacDateQuery";
+import { useLiveAlmanacToday } from "@/features/panchang/lib/useLiveAlmanacToday";
 import { softNavigate } from "@/features/panchang/lib/useBrowserSearch";
 import { shiftIsoDate } from "@/features/panchang/lib/civilTime";
-import { todayInKolkata } from "@/features/sky/lib/today";
 
 function cloneForm(form: PanchangFormValue): PanchangFormValue {
   return { ...form };
@@ -73,7 +77,17 @@ export function PanchangView({
   children,
 }: PanchangViewProps) {
   const pathname = usePathname();
-  const today = todayIso ?? todayInKolkata();
+  const queryClient = useQueryClient();
+  const buildToday = todayIso ?? defaults.date;
+  const timezone = resolveAlmanacTimezone(citySlug);
+  const today = useLiveAlmanacToday(buildToday, timezone);
+  const todayRef = useRef(today);
+  todayRef.current = today;
+  const rolloverAbortRef = useRef<AbortController | null>(null);
+
+  useEffect(() => () => {
+    rolloverAbortRef.current?.abort();
+  }, []);
 
   const [form, setForm] = useState<PanchangFormValue>(defaults);
   const [submitted, setSubmitted] = useState<PanchangFormValue | null>(() =>
@@ -109,6 +123,8 @@ export function PanchangView({
   const commit = useCallback(
     (next: PanchangFormValue) => {
       if (!toPanchangQuery(next)) return;
+      rolloverAbortRef.current?.abort();
+      rolloverAbortRef.current = null;
       const snapshot = cloneForm(next);
       setForm(snapshot);
       setSubmitted(snapshot);
@@ -118,15 +134,46 @@ export function PanchangView({
   );
 
   // URL is already correct — do not router.replace again (soft day-nav).
-  const applyFromUrl = useCallback((next: PanchangFormValue) => {
-    if (!toPanchangQuery(next)) {
-      setForm(next);
-      return;
-    }
-    const snapshot = cloneForm(next);
-    setForm(snapshot);
-    setSubmitted(snapshot);
-  }, []);
+  const applyFromUrl = useCallback(
+    (next: PanchangFormValue, options?: AlmanacDateApplyOptions) => {
+      rolloverAbortRef.current?.abort();
+      rolloverAbortRef.current = null;
+
+      const nextQuery = toPanchangQuery(next);
+      if (options?.automaticTodayRollover) {
+        if (!nextQuery) {
+          setForm((prev) => (prev.date === buildToday ? { ...prev, date: next.date } : prev));
+          return;
+        }
+        const controller = new AbortController();
+        rolloverAbortRef.current = controller;
+        void loadAlmanac<PanchangResult>("panchang", nextQuery, {
+          signal: controller.signal,
+          debounce: false,
+        })
+          .then((data) => {
+            if (controller.signal.aborted) return;
+            const snapshot = cloneForm(next);
+            queryClient.setQueryData(["panchang", nextQuery], data);
+            setForm(snapshot);
+            setSubmitted(snapshot);
+          })
+          .catch(() => {
+            // Graceful fallback: keep build-day date & initialResult if outside published window.
+          });
+        return;
+      }
+
+      if (!nextQuery) {
+        setForm(next);
+        return;
+      }
+      const snapshot = cloneForm(next);
+      setForm(snapshot);
+      setSubmitted(snapshot);
+    },
+    [buildToday, queryClient],
+  );
 
   useEffect(() => {
     if (citySlug || autoPlaceStarted.current) return;
@@ -161,6 +208,7 @@ export function PanchangView({
       if (source === "default") return;
       const next: PanchangFormValue = {
         ...defaults,
+        date: todayRef.current,
         city: place.city,
         country: place.country,
         latitude: place.latitude,
@@ -213,6 +261,7 @@ export function PanchangView({
         citySlug={citySlug}
         defaults={defaults}
         today={today}
+        buildToday={buildToday}
         apply={applyFromUrl}
       />
       {focused || hideIntro ? null : (

@@ -11,12 +11,17 @@ import {
   cityAlmanacFormHref,
   parseAlmanacDateParam,
 } from "@/features/panchang/lib/cityAlmanacDate";
+import { shouldRolloverToLiveToday } from "@/features/panchang/lib/liveAlmanacToday";
 import {
   browserSearchParams,
   dateParamFromSearch,
   softNavigate,
   useBrowserSearch,
 } from "@/features/panchang/lib/useBrowserSearch";
+
+export type AlmanacDateApplyOptions = {
+  automaticTodayRollover?: boolean;
+};
 
 function hubUrlHasPlaceParams(): boolean {
   const params = new URLSearchParams(window.location.search);
@@ -26,7 +31,9 @@ function hubUrlHasPlaceParams(): boolean {
 }
 
 /**
- * Apply ?date= (and hub place params) into calculator state.
+ * Apply ?date= (and hub place params) into calculator state, and roll undated
+ * static pages forward when the client's city-local `today` advances past
+ * the build-time date.
  * Uses the real browser query string — not Next useSearchParams.
  * useLayoutEffect so the civil date updates before paint when possible.
  */
@@ -35,7 +42,8 @@ export function useAlmanacDateQuery(
   citySlug: string | undefined,
   defaults: PanchangFormValue,
   today: string,
-  apply: (next: PanchangFormValue) => void,
+  apply: (next: PanchangFormValue, options?: AlmanacDateApplyOptions) => void,
+  buildToday: string = defaults.date,
 ): void {
   const pathname = usePathname();
   const search = useBrowserSearch();
@@ -52,30 +60,52 @@ export function useAlmanacDateQuery(
 
   useLayoutEffect(() => {
     if (!citySlug) {
-      const key = `hub:${dateRaw ?? ""}:${cityRaw ?? ""}:${countryRaw ?? ""}`;
+      const key = `hub:${dateRaw ?? ""}:${cityRaw ?? ""}:${countryRaw ?? ""}:${today}`;
       if (lastKeyRef.current === key) return;
+      const parsed = dateParamFromSearch(search, parseAlmanacDateParam);
+
       if (dateRaw == null && cityRaw == null && countryRaw == null) {
         lastKeyRef.current = key;
+        if (
+          shouldRolloverToLiveToday({
+            buildToday,
+            liveToday: today,
+            urlDateParam: parsed ?? null,
+          })
+        ) {
+          applyRef.current({ ...defaultsRef.current, date: today }, { automaticTodayRollover: true });
+        }
         return;
       }
+
       lastKeyRef.current = key;
 
       const next = { ...defaultsRef.current };
-      const parsed = dateParamFromSearch(search, parseAlmanacDateParam);
-      if (parsed) next.date = parsed;
+      if (parsed) {
+        next.date = parsed;
+      } else if (today !== buildToday) {
+        next.date = today;
+      }
       if (cityRaw != null) next.city = cityRaw;
       if (countryRaw != null) next.country = countryRaw;
-      applyRef.current(next);
+      applyRef.current(next, {
+        automaticTodayRollover: parsed == null && today !== buildToday,
+      });
       return;
     }
 
-    const key = `city:${dateRaw ?? ""}`;
+    const key = `city:${dateRaw ?? ""}:${today}`;
     if (lastKeyRef.current === key) return;
     lastKeyRef.current = key;
 
     const parsed = dateParamFromSearch(search, parseAlmanacDateParam);
     if (!parsed) {
-      applyRef.current({ ...defaultsRef.current, date: today });
+      const automaticTodayRollover = shouldRolloverToLiveToday({
+        buildToday,
+        liveToday: today,
+        urlDateParam: null,
+      });
+      applyRef.current({ ...defaultsRef.current, date: today }, { automaticTodayRollover });
       return;
     }
 
@@ -92,24 +122,26 @@ export function useAlmanacDateQuery(
       softNavigate(href, "replace");
     }
     applyRef.current(next);
-  }, [cityRaw, citySlug, countryRaw, dateRaw, kind, pathname, search, today]);
+  }, [buildToday, cityRaw, citySlug, countryRaw, dateRaw, kind, pathname, search, today]);
 }
 
-/** Syncs ?date= into the calculator. */
+/** Syncs ?date= and live city-local today into the calculator. */
 export function AlmanacDateQuerySync({
   kind,
   citySlug,
   defaults,
   today,
+  buildToday,
   apply,
 }: {
   kind: "panchang" | "choghadiya";
   citySlug: string | undefined;
   defaults: PanchangFormValue;
   today: string;
-  apply: (next: PanchangFormValue) => void;
+  buildToday?: string;
+  apply: (next: PanchangFormValue, options?: AlmanacDateApplyOptions) => void;
 }) {
-  useAlmanacDateQuery(kind, citySlug, defaults, today, apply);
+  useAlmanacDateQuery(kind, citySlug, defaults, today, apply, buildToday);
   return null;
 }
 
