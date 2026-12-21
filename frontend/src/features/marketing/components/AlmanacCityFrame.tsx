@@ -131,6 +131,7 @@ export async function AlmanacCityFrame({
           current={current}
           cityName={city.name}
           today={today}
+          timezone={city.timezone}
           initialDate={date}
         />
         <p className="max-w-3xl text-body-md text-on-surface-variant">{copy.blurb}</p>
@@ -139,6 +140,8 @@ export async function AlmanacCityFrame({
         <AlmanacDayNav
           toolLabel={toolLabel}
           today={today}
+          timezone={city.timezone}
+          basePath={basePath}
           yesterdayHref={yesterdayHref}
           todayHref={todayHref}
           tomorrowHref={tomorrowHref}

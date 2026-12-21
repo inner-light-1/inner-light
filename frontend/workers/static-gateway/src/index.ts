@@ -160,13 +160,6 @@ function extractTemporalCoverage(html: string): string | null {
   return m?.[1] ?? null;
 }
 
-function isoDateDiffDays(a: string, b: string): number {
-  const aMs = Date.parse(`${a}T12:00:00.000Z`);
-  const bMs = Date.parse(`${b}T12:00:00.000Z`);
-  if (Number.isNaN(aMs) || Number.isNaN(bMs)) return Number.POSITIVE_INFINITY;
-  return Math.round((aMs - bMs) / 86_400_000);
-}
-
 async function serveCityAlmanacWithFreshness(
   request: Request,
   env: Env,
@@ -190,7 +183,7 @@ async function serveCityAlmanacWithFreshness(
   if (!embedded) return passthrough();
 
   const localToday = civilDateInZone(city.timezone);
-  if (Math.abs(isoDateDiffDays(embedded, localToday)) <= 1) {
+  if (embedded === localToday) {
     return passthrough();
   }
 

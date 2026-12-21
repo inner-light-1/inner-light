@@ -4,6 +4,13 @@
 import Link from "next/link";
 
 import {
+  AbhijitTodayTable,
+  ChoghadiyaTodayTable,
+  RahuKaalTodayTable,
+  type ChoghadiyaTodayRow,
+  type PanchangTodayRow,
+} from "@/features/panchang/components/DiasporaTodayTablesClient";
+import {
   civilDateInZone,
   formatCivilClock,
   formatTimeWindow,
@@ -41,26 +48,6 @@ const RAHU_CITY_LINKS: { slug: string; href: string }[] = [
 
 const ABHIJIT_CITY_LINKS = RAHU_CITY_LINKS;
 
-type ChoghadiyaRow = {
-  city: AlmanacCity;
-  href: string;
-  date: string;
-  sunrise: string | null;
-  firstAuspicious: string | null;
-};
-
-type PanchangRow = {
-  city: AlmanacCity;
-  href: string;
-  date: string;
-  weekday: string | null;
-  sunrise: string | null;
-  rahu: string | null;
-  yamaganda: string | null;
-  gulika: string | null;
-  abhijit: string | null;
-};
-
 function indexableHref(href: string): string | null {
   return shouldIndex(href) ? href : null;
 }
@@ -74,7 +61,7 @@ function firstAuspiciousDaySlot(periods: ChoghadiyaPeriod[] | null): string | nu
   return hit ? `${hit.name} ${formatTimeWindow(hit.start, hit.end)}` : null;
 }
 
-async function loadChoghadiyaRow(slug: string): Promise<ChoghadiyaRow | null> {
+async function loadChoghadiyaRow(slug: string): Promise<ChoghadiyaTodayRow | null> {
   const href = indexableHref(`/panchang/choghadiya/${slug}`);
   const city = getAlmanacCity(slug);
   if (!href || !city) return null;
@@ -85,7 +72,9 @@ async function loadChoghadiyaRow(slug: string): Promise<ChoghadiyaRow | null> {
   ]);
   const dayStart = periods?.find((period) => period.session === "day")?.start;
   return {
-    city,
+    slug: city.slug,
+    name: city.name,
+    timezone: city.timezone,
     href,
     date,
     sunrise: panchang?.sunrise
@@ -97,7 +86,7 @@ async function loadChoghadiyaRow(slug: string): Promise<ChoghadiyaRow | null> {
   };
 }
 
-async function loadPanchangRow(slug: string, href: string): Promise<PanchangRow | null> {
+async function loadPanchangRow(slug: string, href: string): Promise<PanchangTodayRow | null> {
   const safeHref = indexableHref(href);
   const city = getAlmanacCity(slug);
   if (!safeHref || !city) return null;
@@ -111,9 +100,11 @@ function panchangRowFromResult(
   href: string,
   date: string,
   panchang: PanchangResult | null,
-): PanchangRow {
+): PanchangTodayRow {
   return {
-    city,
+    slug: city.slug,
+    name: city.name,
+    timezone: city.timezone,
     href,
     date,
     weekday: panchang?.vaara.name ?? null,
@@ -127,43 +118,10 @@ function panchangRowFromResult(
   };
 }
 
-function ChoghadiyaTable({ rows, caption }: { rows: ChoghadiyaRow[]; caption: string }) {
-  if (!rows.length) return null;
-  return (
-    <div className="overflow-x-auto">
-      <table className="min-w-full border-collapse text-left text-body-sm">
-        <caption className="mb-2 text-left text-body-sm text-on-surface-variant">{caption}</caption>
-        <thead>
-          <tr className="border-b border-outline-variant font-mono text-label-sm uppercase tracking-wider text-secondary">
-            <th className="px-3 py-2">City</th>
-            <th className="px-3 py-2">Local date</th>
-            <th className="px-3 py-2">Sunrise</th>
-            <th className="px-3 py-2">First Amrit / Shubh / Labh</th>
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map((row) => (
-            <tr key={row.city.slug} className="border-b border-outline-variant/70">
-              <td className="px-3 py-2">
-                <Link href={row.href} className="text-primary hover:text-primary-container">
-                  {row.city.name}
-                </Link>
-              </td>
-              <td className="px-3 py-2 font-mono text-label-sm">{row.date}</td>
-              <td className="px-3 py-2 font-mono text-label-sm">{row.sunrise ?? "—"}</td>
-              <td className="px-3 py-2 font-mono text-label-sm">{row.firstAuspicious ?? "—"}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  );
-}
-
 export async function UsaChoghadiyaTodayBlock() {
   const rows = (
     await Promise.all(US_CHOGHADIYA_SLUGS.map((slug) => loadChoghadiyaRow(slug)))
-  ).filter((row): row is ChoghadiyaRow => row != null);
+  ).filter((row): row is ChoghadiyaTodayRow => row != null);
   const delhi = getAlmanacCity("delhi");
   const delhiDate = delhi ? civilDateInZone(delhi.timezone) : null;
   const delhiPanchang =
@@ -186,8 +144,8 @@ export async function UsaChoghadiyaTodayBlock() {
           from that clock will be hours off.
         </p>
       ) : null}
-      <ChoghadiyaTable
-        rows={rows}
+      <ChoghadiyaTodayTable
+        initialRows={rows}
         caption="Today’s Choghadiya for indexable US cities, timed from local sunrise"
       />
     </section>
@@ -227,7 +185,7 @@ export async function ChoghadiyaHubDiasporaBlock() {
     groups.map(async (group) => ({
       ...group,
       rows: (await Promise.all(group.slugs.map((slug) => loadChoghadiyaRow(slug)))).filter(
-        (row): row is ChoghadiyaRow => row != null,
+        (row): row is ChoghadiyaTodayRow => row != null,
       ),
     })),
   );
@@ -252,8 +210,8 @@ export async function ChoghadiyaHubDiasporaBlock() {
           <div key={group.heading} className="flex flex-col gap-3">
             <h3 className="font-serif text-title-lg text-on-surface">{group.heading}</h3>
             <p className="max-w-3xl text-body-md text-on-surface-variant">{group.note}</p>
-            <ChoghadiyaTable
-              rows={group.rows}
+            <ChoghadiyaTodayTable
+              initialRows={group.rows}
               caption={`${group.heading} — today’s sunrise and first favourable day watch`}
             />
           </div>
@@ -266,7 +224,7 @@ export async function ChoghadiyaHubDiasporaBlock() {
 export async function RahuKaalDiasporaBlock() {
   const rows = (
     await Promise.all(RAHU_CITY_LINKS.map((item) => loadPanchangRow(item.slug, item.href)))
-  ).filter((row): row is PanchangRow => row != null);
+  ).filter((row): row is PanchangTodayRow => row != null);
 
   return (
     <section className="flex flex-col gap-4">
@@ -285,41 +243,7 @@ export async function RahuKaalDiasporaBlock() {
         </Link>{" "}
         for a worked Delhi vs London example.
       </p>
-      <div className="overflow-x-auto">
-        <table className="min-w-full border-collapse text-left text-body-sm">
-          <caption className="mb-2 text-left text-body-sm text-on-surface-variant">
-            Today’s Rahu Kaal, Yamaganda and Gulika for indexable diaspora cities
-          </caption>
-          <thead>
-            <tr className="border-b border-outline-variant font-mono text-label-sm uppercase tracking-wider text-secondary">
-              <th className="px-3 py-2">City</th>
-              <th className="px-3 py-2">Local date</th>
-              <th className="px-3 py-2">Weekday</th>
-              <th className="px-3 py-2">Sunrise</th>
-              <th className="px-3 py-2">Rahu Kaal</th>
-              <th className="px-3 py-2">Yamaganda</th>
-              <th className="px-3 py-2">Gulika</th>
-            </tr>
-          </thead>
-          <tbody>
-            {rows.map((row) => (
-              <tr key={row.city.slug} className="border-b border-outline-variant/70">
-                <td className="px-3 py-2">
-                  <Link href={row.href} className="text-primary hover:text-primary-container">
-                    {row.city.name}
-                  </Link>
-                </td>
-                <td className="px-3 py-2 font-mono text-label-sm">{row.date}</td>
-                <td className="px-3 py-2">{row.weekday ?? "—"}</td>
-                <td className="px-3 py-2 font-mono text-label-sm">{row.sunrise ?? "—"}</td>
-                <td className="px-3 py-2 font-mono text-label-sm">{row.rahu ?? "—"}</td>
-                <td className="px-3 py-2 font-mono text-label-sm">{row.yamaganda ?? "—"}</td>
-                <td className="px-3 py-2 font-mono text-label-sm">{row.gulika ?? "—"}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+      <RahuKaalTodayTable initialRows={rows} />
     </section>
   );
 }
@@ -327,7 +251,7 @@ export async function RahuKaalDiasporaBlock() {
 export async function AbhijitDiasporaBlock() {
   const rows = (
     await Promise.all(ABHIJIT_CITY_LINKS.map((item) => loadPanchangRow(item.slug, item.href)))
-  ).filter((row): row is PanchangRow => row != null);
+  ).filter((row): row is PanchangTodayRow => row != null);
 
   return (
     <section className="flex flex-col gap-4">
@@ -339,35 +263,7 @@ export async function AbhijitDiasporaBlock() {
         windows sit on local clocks, so they do not match the Delhi slot. Wednesday remains the
         traditional exception even when the calculation is unchanged.
       </p>
-      <div className="overflow-x-auto">
-        <table className="min-w-full border-collapse text-left text-body-sm">
-          <caption className="mb-2 text-left text-body-sm text-on-surface-variant">
-            Today’s Abhijit Muhurta for indexable diaspora cities
-          </caption>
-          <thead>
-            <tr className="border-b border-outline-variant font-mono text-label-sm uppercase tracking-wider text-secondary">
-              <th className="px-3 py-2">City</th>
-              <th className="px-3 py-2">Local date</th>
-              <th className="px-3 py-2">Sunrise</th>
-              <th className="px-3 py-2">Abhijit Muhurta</th>
-            </tr>
-          </thead>
-          <tbody>
-            {rows.map((row) => (
-              <tr key={row.city.slug} className="border-b border-outline-variant/70">
-                <td className="px-3 py-2">
-                  <Link href={row.href} className="text-primary hover:text-primary-container">
-                    {row.city.name}
-                  </Link>
-                </td>
-                <td className="px-3 py-2 font-mono text-label-sm">{row.date}</td>
-                <td className="px-3 py-2 font-mono text-label-sm">{row.sunrise ?? "—"}</td>
-                <td className="px-3 py-2 font-mono text-label-sm">{row.abhijit ?? "—"}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+      <AbhijitTodayTable initialRows={rows} />
     </section>
   );
 }

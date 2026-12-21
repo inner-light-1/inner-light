@@ -110,6 +110,26 @@ export function clearAlmanacCache(): void {
   memory.clear();
 }
 
+/**
+ * Fetch only the same-origin prebuilt static JSON (`/data/almanac/{kind}/{slug}/{date}.json`)
+ * with memory/sessionStorage caching, returning null if unavailable.
+ */
+export async function fetchPrebuiltAlmanacJson<T>(
+  kind: AlmanacKind,
+  slug: string,
+  date: string,
+  signal?: AbortSignal,
+): Promise<T | null> {
+  const key = `${kind}:${slug}:${date}`;
+  const cached = readAlmanacCache<T>(key);
+  if (cached !== undefined) return cached;
+  const prebuilt = await fetchStaticJson<T>(kind, slug, date, signal);
+  if (prebuilt != null) {
+    writeAlmanacCache(key, prebuilt);
+  }
+  return prebuilt;
+}
+
 async function fetchStaticJson<T>(
   kind: AlmanacKind,
   slug: string,

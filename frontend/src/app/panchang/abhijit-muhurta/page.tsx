@@ -35,21 +35,21 @@ export function generateMetadata(): Metadata {
   });
 }
 
-const HUB_DEFAULTS: PanchangFormValue = {
-  date: todayInKolkata(),
-  city: "",
-  country: "",
-  latitude: null,
-  longitude: null,
-};
-
 export default function AbhijitMuhurtaPage() {
+  const today = todayInKolkata();
+  const defaults: PanchangFormValue = {
+    date: today,
+    city: "",
+    country: "",
+    latitude: null,
+    longitude: null,
+  };
   return (
     <main className="mx-auto flex min-h-screen w-full max-w-6xl flex-col gap-10 px-4 py-8">
       <JsonLd data={abhijitMuhurtaJsonLd(ABHIJIT_FAQS)} />
       <CalculatorHero kicker="Panchang" title="Abhijit Muhurta" />
       <ReservedExplainer heading="What is Abhijit Muhurta?" body={ABHIJIT_EXPLAINER_BODY} />
-      <PanchangView defaults={HUB_DEFAULTS} variant="abhijit-muhurta" />
+      <PanchangView defaults={defaults} todayIso={today} variant="abhijit-muhurta" />
       <AbhijitDiasporaBlock />
       <EditorialSections sections={ABHIJIT_SECTIONS} />
       <FaqList items={ABHIJIT_FAQS} />
